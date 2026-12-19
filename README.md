@@ -36,6 +36,7 @@ npm run storyboard -- episodios/ep-11/planta.json out/ep-11/storyboard.png
 npm run prova -- ep-11 30 0.3 && npm run folha -- out/prova-ep-11   # 1 quadro por segundo
 npm run render -- ep-11 out/ep-11-mudo.mp4
 npm run piscada -- ep-11 out/ep-11-mudo.mp4
+npm run mixar -- out/ep-11-mudo.mp4 episodios/ep-11/narracao.mp3 trilha.mp3 out/ep-11-final.mp4
 ```
 
 Cada etapa só passa com APROVADO. Validador e checagem de variação saem com código 1 quando reprovam, então servem de portão em CI ou em tarefa agendada.

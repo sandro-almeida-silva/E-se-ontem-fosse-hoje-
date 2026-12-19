@@ -12,7 +12,8 @@
     "estudio": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts --concurrency=1 --codec=h264 --crf=18 --x264-preset=veryfast --gl=angle",
     "piscada": "node ferramentas/checar-piscada.mjs",
-    "testes": "node --test ferramentas/testes/*.test.mjs"
+    "testes": "node --test ferramentas/testes/*.test.mjs",
+    "mixar": "bash ferramentas/mixar.sh"
   },
   "license": "UNLICENSED",
   "dependencies": {
