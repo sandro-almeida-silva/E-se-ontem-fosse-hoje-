@@ -1,0 +1,1874 @@
+{
+ "personagens": {
+  "nena": {
+   "tipo": "idoso",
+   "altura": 1.55,
+   "raio": 0.27
+  },
+  "tito": {
+   "tipo": "adulto",
+   "altura": 1.78,
+   "raio": 0.27
+  }
+ },
+ "cenarios": {
+  "cozinha_nena": {
+   "limites": {
+    "x": [
+     -3,
+     3
+    ],
+    "z": [
+     -2.5,
+     2.5
+    ]
+   },
+   "alturaTeto": 2.8,
+   "objetos": [
+    {
+     "id": "fogao",
+     "tipo": "fogao_lenha",
+     "centro": [
+      -1.9,
+      -2.0
+     ],
+     "tamanho": [
+      1.0,
+      0.7,
+      0.9
+     ]
+    },
+    {
+     "id": "panela_carne",
+     "tipo": "panela",
+     "centro": [
+      -2.1,
+      -2.0
+     ],
+     "tamanho": [
+      0.42,
+      0.42,
+      0.22
+     ],
+     "sobre": "fogao"
+    },
+    {
+     "id": "mesa",
+     "tipo": "mesa",
+     "centro": [
+      0.4,
+      -1.0
+     ],
+     "tamanho": [
+      1.6,
+      0.8,
+      0.76
+     ]
+    },
+    {
+     "id": "lata_carne",
+     "tipo": "lata",
+     "centro": [
+      0.3,
+      -1.0
+     ],
+     "tamanho": [
+      0.42,
+      0.42,
+      0.45
+     ],
+     "sobre": "mesa"
+    },
+    {
+     "id": "bancada",
+     "tipo": "bancada",
+     "centro": [
+      -2.7,
+      0.3
+     ],
+     "tamanho": [
+      0.5,
+      1.6,
+      0.9
+     ]
+    }
+   ]
+  },
+  "cozinha_nena_banha": {
+   "limites": {
+    "x": [
+     -3,
+     3
+    ],
+    "z": [
+     -2.5,
+     2.5
+    ]
+   },
+   "alturaTeto": 2.8,
+   "objetos": [
+    {
+     "id": "fogao",
+     "tipo": "fogao_lenha",
+     "centro": [
+      -1.9,
+      -2.0
+     ],
+     "tamanho": [
+      1.0,
+      0.7,
+      0.9
+     ]
+    },
+    {
+     "id": "panela_carne",
+     "tipo": "panela",
+     "centro": [
+      -2.1,
+      -2.0
+     ],
+     "tamanho": [
+      0.42,
+      0.42,
+      0.22
+     ],
+     "sobre": "fogao"
+    },
+    {
+     "id": "mesa",
+     "tipo": "mesa",
+     "centro": [
+      0.4,
+      -1.0
+     ],
+     "tamanho": [
+      1.6,
+      0.8,
+      0.76
+     ]
+    },
+    {
+     "id": "lata_banha",
+     "tipo": "lata",
+     "centro": [
+      0.3,
+      -1.0
+     ],
+     "tamanho": [
+      0.42,
+      0.42,
+      0.45
+     ],
+     "sobre": "mesa"
+    },
+    {
+     "id": "bancada",
+     "tipo": "bancada",
+     "centro": [
+      -2.7,
+      0.3
+     ],
+     "tamanho": [
+      0.5,
+      1.6,
+      0.9
+     ]
+    }
+   ]
+  },
+  "cozinha_nena_noite": {
+   "limites": {
+    "x": [
+     -3,
+     3
+    ],
+    "z": [
+     -2.5,
+     2.5
+    ]
+   },
+   "alturaTeto": 2.8,
+   "objetos": [
+    {
+     "id": "fogao",
+     "tipo": "fogao_lenha",
+     "centro": [
+      -1.9,
+      -2.0
+     ],
+     "tamanho": [
+      1.0,
+      0.7,
+      0.9
+     ]
+    },
+    {
+     "id": "panela_carne",
+     "tipo": "panela",
+     "centro": [
+      -2.1,
+      -2.0
+     ],
+     "tamanho": [
+      0.42,
+      0.42,
+      0.22
+     ],
+     "sobre": "fogao"
+    },
+    {
+     "id": "mesa",
+     "tipo": "mesa",
+     "centro": [
+      0.4,
+      -1.0
+     ],
+     "tamanho": [
+      1.6,
+      0.8,
+      0.76
+     ]
+    },
+    {
+     "id": "lata_banha",
+     "tipo": "lata",
+     "centro": [
+      0.3,
+      -1.0
+     ],
+     "tamanho": [
+      0.42,
+      0.42,
+      0.45
+     ],
+     "sobre": "mesa"
+    },
+    {
+     "id": "bancada",
+     "tipo": "bancada",
+     "centro": [
+      -2.7,
+      0.3
+     ],
+     "tamanho": [
+      0.5,
+      1.6,
+      0.9
+     ]
+    },
+    {
+     "id": "lampiao",
+     "tipo": "lampiao",
+     "centro": [
+      0.9,
+      -1.15
+     ],
+     "tamanho": [
+      0.18,
+      0.18,
+      0.35
+     ],
+     "sobre": "mesa"
+    }
+   ]
+  },
+  "tito_cheio": {
+   "limites": {
+    "x": [
+     -2.5,
+     2.5
+    ],
+    "z": [
+     -2.5,
+     2.5
+    ]
+   },
+   "alturaTeto": 2.8,
+   "objetos": [
+    {
+     "id": "freezer_aberto",
+     "tipo": "freezer",
+     "centro": [
+      0,
+      -1.9
+     ],
+     "tamanho": [
+      1.3,
+      0.7,
+      0.88
+     ]
+    },
+    {
+     "id": "balcao",
+     "tipo": "balcao",
+     "centro": [
+      1.9,
+      -1.9
+     ],
+     "tamanho": [
+      1.0,
+      0.6,
+      0.92
+     ]
+    }
+   ]
+  },
+  "tito_apagado": {
+   "limites": {
+    "x": [
+     -2.5,
+     2.5
+    ],
+    "z": [
+     -2.5,
+     2.5
+    ]
+   },
+   "alturaTeto": 2.8,
+   "objetos": [
+    {
+     "id": "freezer_apagado",
+     "tipo": "freezer",
+     "centro": [
+      0,
+      -1.9
+     ],
+     "tamanho": [
+      1.3,
+      0.7,
+      0.88
+     ]
+    },
+    {
+     "id": "balcao",
+     "tipo": "balcao",
+     "centro": [
+      1.9,
+      -1.9
+     ],
+     "tamanho": [
+      1.0,
+      0.6,
+      0.92
+     ]
+    }
+   ]
+  },
+  "tito_poca": {
+   "limites": {
+    "x": [
+     -2.5,
+     2.5
+    ],
+    "z": [
+     -2.5,
+     2.5
+    ]
+   },
+   "alturaTeto": 2.8,
+   "objetos": [
+    {
+     "id": "freezer_poca",
+     "tipo": "freezer",
+     "centro": [
+      0,
+      -1.9
+     ],
+     "tamanho": [
+      1.3,
+      0.7,
+      0.88
+     ]
+    },
+    {
+     "id": "balcao",
+     "tipo": "balcao",
+     "centro": [
+      1.9,
+      -1.9
+     ],
+     "tamanho": [
+      1.0,
+      0.6,
+      0.92
+     ]
+    },
+    {
+     "id": "lixeira_carne",
+     "tipo": "lixeira",
+     "alturaReal": [
+      0.4,
+      0.8
+     ],
+     "centro": [
+      -1.7,
+      -1.2
+     ],
+     "tamanho": [
+      0.5,
+      0.5,
+      0.7
+     ]
+    }
+   ]
+  },
+  "tito_final": {
+   "limites": {
+    "x": [
+     -2.5,
+     2.5
+    ],
+    "z": [
+     -2.5,
+     2.5
+    ]
+   },
+   "alturaTeto": 2.8,
+   "objetos": [
+    {
+     "id": "freezer_ligado",
+     "tipo": "freezer",
+     "centro": [
+      -0.5,
+      -1.9
+     ],
+     "tamanho": [
+      1.3,
+      0.7,
+      0.88
+     ]
+    },
+    {
+     "id": "balcao",
+     "tipo": "balcao",
+     "centro": [
+      0.7,
+      -1.9
+     ],
+     "tamanho": [
+      0.8,
+      0.6,
+      0.92
+     ]
+    },
+    {
+     "id": "lata_fechada",
+     "tipo": "lata",
+     "centro": [
+      0.7,
+      -1.9
+     ],
+     "tamanho": [
+      0.42,
+      0.42,
+      0.45
+     ],
+     "sobre": "balcao"
+    }
+   ]
+  },
+  "rua_apagao": {
+   "limites": {
+    "x": [
+     -10,
+     12
+    ],
+    "z": [
+     -9,
+     9
+    ]
+   },
+   "externo": true,
+   "objetos": [
+    {
+     "id": "casa_tito",
+     "tipo": "casa_terrea",
+     "centro": [
+      -4,
+      -2
+     ],
+     "tamanho": [
+      5,
+      6,
+      3.6
+     ]
+    },
+    {
+     "id": "casa_vizinha",
+     "tipo": "casa_terrea",
+     "centro": [
+      -4,
+      6
+     ],
+     "tamanho": [
+      5,
+      6,
+      3.6
+     ]
+    },
+    {
+     "id": "poste",
+     "tipo": "poste",
+     "centro": [
+      1.5,
+      1.5
+     ],
+     "tamanho": [
+      0.25,
+      0.25,
+      6.5
+     ]
+    }
+   ]
+  }
+ },
+ "cenas": [
+  {
+   "n": 1,
+   "frase": 1,
+   "cenario": "cozinha_nena",
+   "escala": "aberto",
+   "duracao": 4.4,
+   "principal": "nena",
+   "atores": [
+    {
+     "id": "nena",
+     "de": [
+      -1.9,
+      -1.3
+     ],
+     "acao": "mexe a carne na panela"
+    }
+   ],
+   "hud": [
+    {
+     "id": "mito",
+     "caixa": [
+      0.1,
+      0.06,
+      0.9,
+      0.17
+     ]
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.4,
+       1.9,
+       2.2
+      ],
+      "alvo": [
+       -1.2,
+       0.95,
+       -1.3
+      ],
+      "fov": 56
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.239,
+       1.804,
+       1.847
+      ],
+      "alvo": [
+       -1.2,
+       0.95,
+       -1.3
+      ],
+      "fov": 56
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "frase": 2,
+   "cenario": "cozinha_nena",
+   "escala": "medio",
+   "duracao": 2.9,
+   "principal": "nena",
+   "acaoNarrada": "frita a carne",
+   "atores": [
+    {
+     "id": "nena",
+     "de": [
+      -1.9,
+      -1.3
+     ],
+     "acao": "mexe a carne na panela"
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -0.3,
+       1.5,
+       1.2
+      ],
+      "alvo": [
+       -1.9,
+       1.0,
+       -1.4
+      ],
+      "fov": 48
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.429,
+       1.46,
+       0.99
+      ],
+      "alvo": [
+       -1.9,
+       1.0,
+       -1.4
+      ],
+      "fov": 48
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "frase": 2,
+   "cenario": "cozinha_nena",
+   "escala": "detalhe",
+   "foco": "panela_carne",
+   "duracao": 2.5,
+   "atores": [
+    {
+     "id": "nena",
+     "de": [
+      -1.9,
+      -1.3
+     ],
+     "acao": "mexe a carne na panela"
+    }
+   ],
+   "visiveis": [],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -0.4,
+       1.45,
+       -1.9
+      ],
+      "alvo": [
+       -2.1,
+       0.95,
+       -2.0
+      ],
+      "fov": 40
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.496,
+       1.422,
+       -1.906
+      ],
+      "alvo": [
+       -2.1,
+       0.95,
+       -2.0
+      ],
+      "fov": 40
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "frase": 3,
+   "cenario": "cozinha_nena",
+   "escala": "medio",
+   "duracao": 3.0,
+   "principal": "nena",
+   "acaoNarrada": "arruma a carne na lata",
+   "atores": [
+    {
+     "id": "nena",
+     "de": [
+      -1.9,
+      -1.3
+     ],
+     "ate": [
+      -0.8,
+      -1.0
+     ],
+     "acao": "tira a carne com a escumadeira"
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -0.2,
+       1.5,
+       1.8
+      ],
+      "alvo": [
+       -1.3,
+       1.0,
+       -1.1
+      ],
+      "fov": 57.0
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.27,
+       1.468,
+       1.615
+      ],
+      "alvo": [
+       -1.3,
+       1.0,
+       -1.1
+      ],
+      "fov": 57.0
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "frase": 3,
+   "cenario": "cozinha_nena",
+   "escala": "detalhe",
+   "foco": "lata_carne",
+   "duracao": 2.4,
+   "atores": [
+    {
+     "id": "nena",
+     "de": [
+      -0.8,
+      -1.0
+     ],
+     "acao": "arruma a carne na lata"
+    }
+   ],
+   "visiveis": [],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.3,
+       2.0,
+       0.4
+      ],
+      "alvo": [
+       0.3,
+       1.1,
+       -0.95
+      ],
+      "fov": 38
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.3,
+       1.945,
+       0.317
+      ],
+      "alvo": [
+       0.3,
+       1.1,
+       -0.95
+      ],
+      "fov": 38
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "frase": 4,
+   "cenario": "cozinha_nena_banha",
+   "escala": "medio",
+   "duracao": 2.6,
+   "principal": "nena",
+   "acaoNarrada": "despeja a banha",
+   "atores": [
+    {
+     "id": "nena",
+     "de": [
+      -0.8,
+      -1.0
+     ],
+     "acao": "despeja a banha quente na lata"
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.8,
+       1.5,
+       1.6
+      ],
+      "alvo": [
+       -0.2,
+       1.0,
+       -1.0
+      ],
+      "fov": 59.0
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.729,
+       1.465,
+       1.416
+      ],
+      "alvo": [
+       -0.2,
+       1.0,
+       -1.0
+      ],
+      "fov": 59.0
+     }
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "frase": 4,
+   "cenario": "cozinha_nena_banha",
+   "escala": "detalhe",
+   "foco": "lata_banha",
+   "duracao": 2.1,
+   "atores": [
+    {
+     "id": "nena",
+     "de": [
+      -0.8,
+      -1.0
+     ],
+     "acao": "despeja a banha quente na lata"
+    }
+   ],
+   "visiveis": [],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.3,
+       2.0,
+       0.4
+      ],
+      "alvo": [
+       0.3,
+       1.1,
+       -0.95
+      ],
+      "fov": 38
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.3,
+       1.945,
+       0.317
+      ],
+      "alvo": [
+       0.3,
+       1.1,
+       -0.95
+      ],
+      "fov": 38
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "frase": 5,
+   "cenario": "cozinha_nena_banha",
+   "escala": "medio",
+   "duracao": 3.2,
+   "principal": "tito",
+   "atores": [
+    {
+     "id": "tito",
+     "de": [
+      0.0,
+      0.1
+     ],
+     "acao": "ri da lata"
+    },
+    {
+     "id": "nena",
+     "de": [
+      -0.8,
+      -1.0
+     ],
+     "acao": "cruza os braços"
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.3,
+       1.6,
+       2.2
+      ],
+      "alvo": [
+       -0.4,
+       1.0,
+       -0.45
+      ],
+      "fov": 67.6
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.25,
+       1.557,
+       2.011
+      ],
+      "alvo": [
+       -0.4,
+       1.0,
+       -0.45
+      ],
+      "fov": 67.6
+     }
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "frase": 5,
+   "cenario": "cozinha_nena_banha",
+   "escala": "close",
+   "enquadramento": "busto",
+   "duracao": 2.2,
+   "principal": "tito",
+   "atores": [
+    {
+     "id": "tito",
+     "de": [
+      0.0,
+      0.1
+     ],
+     "acao": "ri da lata"
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -0.3,
+       1.55,
+       1.9
+      ],
+      "alvo": [
+       0.0,
+       1.55,
+       0.1
+      ],
+      "fov": 26
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.284,
+       1.55,
+       1.801
+      ],
+      "alvo": [
+       0.0,
+       1.55,
+       0.1
+      ],
+      "fov": 26
+     }
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "frase": 6,
+   "cenario": "tito_cheio",
+   "escala": "medio",
+   "duracao": 2.8,
+   "principal": "tito",
+   "acaoNarrada": "empilha a carne no freezer",
+   "atores": [
+    {
+     "id": "tito",
+     "de": [
+      0,
+      -1.2
+     ],
+     "acao": "empilha a carne no freezer"
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -1.2,
+       1.5,
+       1.6
+      ],
+      "alvo": [
+       0,
+       1.0,
+       -1.5
+      ],
+      "fov": 50
+     },
+     {
+      "t": 1,
+      "pos": [
+       -1.129,
+       1.47,
+       1.416
+      ],
+      "alvo": [
+       0,
+       1.0,
+       -1.5
+      ],
+      "fov": 50
+     }
+    ]
+   }
+  },
+  {
+   "n": 11,
+   "frase": 6,
+   "cenario": "tito_cheio",
+   "escala": "detalhe",
+   "foco": "freezer_aberto",
+   "duracao": 2.3,
+   "atores": [
+    {
+     "id": "tito",
+     "de": [
+      -0.9,
+      -0.9
+     ],
+     "acao": "tira uma foto do freezer cheio"
+    }
+   ],
+   "visiveis": [],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       1.4,
+       1.7,
+       -0.6
+      ],
+      "alvo": [
+       0,
+       0.9,
+       -1.9
+      ],
+      "fov": 74
+     },
+     {
+      "t": 1,
+      "pos": [
+       1.332,
+       1.661,
+       -0.663
+      ],
+      "alvo": [
+       0,
+       0.9,
+       -1.9
+      ],
+      "fov": 74
+     }
+    ]
+   }
+  },
+  {
+   "n": 12,
+   "frase": 7,
+   "cenario": "rua_apagao",
+   "escala": "aberto",
+   "duracao": 4.7,
+   "atores": [],
+   "objetosVisiveis": [
+    "casa_tito",
+    "poste"
+   ],
+   "hud": [
+    {
+     "id": "sem_luz",
+     "caixa": [
+      0.1,
+      0.06,
+      0.9,
+      0.17
+     ]
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       10,
+       3.2,
+       3.5
+      ],
+      "alvo": [
+       -2,
+       1.6,
+       -0.5
+      ],
+      "fov": 67.9
+     },
+     {
+      "t": 1,
+      "pos": [
+       9.624,
+       3.15,
+       3.375
+      ],
+      "alvo": [
+       -2,
+       1.6,
+       -0.5
+      ],
+      "fov": 67.9
+     }
+    ]
+   }
+  },
+  {
+   "n": 13,
+   "frase": 8,
+   "cenario": "tito_apagado",
+   "escala": "medio",
+   "duracao": 3.0,
+   "principal": "tito",
+   "atores": [
+    {
+     "id": "tito",
+     "de": [
+      0,
+      -1.2
+     ],
+     "acao": "vigia o freezer com a lanterna"
+    }
+   ],
+   "hud": [
+    {
+     "id": "48h",
+     "caixa": [
+      0.1,
+      0.06,
+      0.9,
+      0.17
+     ]
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -1.3,
+       1.5,
+       1.4
+      ],
+      "alvo": [
+       0,
+       1.0,
+       -1.5
+      ],
+      "fov": 50
+     },
+     {
+      "t": 1,
+      "pos": [
+       -1.219,
+       1.469,
+       1.22
+      ],
+      "alvo": [
+       0,
+       1.0,
+       -1.5
+      ],
+      "fov": 50
+     }
+    ]
+   }
+  },
+  {
+   "n": 14,
+   "frase": 8,
+   "cenario": "tito_apagado",
+   "escala": "detalhe",
+   "foco": "freezer_apagado",
+   "duracao": 2.4,
+   "atores": [
+    {
+     "id": "tito",
+     "de": [
+      -0.9,
+      -0.9
+     ],
+     "acao": "vigia a porta"
+    }
+   ],
+   "visiveis": [],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.9,
+       1.5,
+       0.0
+      ],
+      "alvo": [
+       0,
+       0.8,
+       -1.9
+      ],
+      "fov": 70.9
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.859,
+       1.468,
+       -0.086
+      ],
+      "alvo": [
+       0,
+       0.8,
+       -1.9
+      ],
+      "fov": 70.9
+     }
+    ]
+   }
+  },
+  {
+   "n": 15,
+   "frase": 9,
+   "cenario": "tito_poca",
+   "escala": "medio",
+   "duracao": 3.0,
+   "principal": "tito",
+   "acaoNarrada": "abre o freezer",
+   "atores": [
+    {
+     "id": "tito",
+     "de": [
+      0,
+      -1.2
+     ],
+     "acao": "abre o freezer"
+    }
+   ],
+   "hud": [
+    {
+     "id": "5dia",
+     "caixa": [
+      0.1,
+      0.06,
+      0.9,
+      0.17
+     ]
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -1.2,
+       1.5,
+       1.6
+      ],
+      "alvo": [
+       0,
+       1.0,
+       -1.5
+      ],
+      "fov": 50
+     },
+     {
+      "t": 1,
+      "pos": [
+       -1.129,
+       1.47,
+       1.416
+      ],
+      "alvo": [
+       0,
+       1.0,
+       -1.5
+      ],
+      "fov": 50
+     }
+    ]
+   }
+  },
+  {
+   "n": 16,
+   "frase": 9,
+   "cenario": "tito_poca",
+   "escala": "detalhe",
+   "foco": "freezer_poca",
+   "duracao": 2.4,
+   "atores": [
+    {
+     "id": "tito",
+     "de": [
+      -0.9,
+      -0.9
+     ],
+     "acao": "abre o freezer"
+    }
+   ],
+   "visiveis": [],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.9,
+       1.7,
+       0.0
+      ],
+      "alvo": [
+       0,
+       0.85,
+       -1.9
+      ],
+      "fov": 69.1
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.86,
+       1.663,
+       -0.084
+      ],
+      "alvo": [
+       0,
+       0.85,
+       -1.9
+      ],
+      "fov": 69.1
+     }
+    ]
+   }
+  },
+  {
+   "n": 17,
+   "frase": 10,
+   "cenario": "cozinha_nena_noite",
+   "escala": "medio",
+   "duracao": 3.0,
+   "principal": "nena",
+   "acaoNarrada": "abre a lata",
+   "atores": [
+    {
+     "id": "nena",
+     "de": [
+      -0.8,
+      -1.0
+     ],
+     "acao": "abre a lata"
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.8,
+       1.5,
+       1.6
+      ],
+      "alvo": [
+       -0.2,
+       1.0,
+       -1.0
+      ],
+      "fov": 59.0
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.729,
+       1.465,
+       1.416
+      ],
+      "alvo": [
+       -0.2,
+       1.0,
+       -1.0
+      ],
+      "fov": 59.0
+     }
+    ]
+   }
+  },
+  {
+   "n": 18,
+   "frase": 10,
+   "cenario": "cozinha_nena_noite",
+   "escala": "detalhe",
+   "foco": "lata_banha",
+   "duracao": 2.4,
+   "atores": [
+    {
+     "id": "nena",
+     "de": [
+      -0.8,
+      -1.0
+     ],
+     "acao": "tira um pedaço de carne da lata"
+    }
+   ],
+   "visiveis": [],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.3,
+       2.0,
+       0.4
+      ],
+      "alvo": [
+       0.3,
+       1.1,
+       -0.95
+      ],
+      "fov": 38
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.3,
+       1.945,
+       0.317
+      ],
+      "alvo": [
+       0.3,
+       1.1,
+       -0.95
+      ],
+      "fov": 38
+     }
+    ]
+   }
+  },
+  {
+   "n": 19,
+   "frase": 11,
+   "cenario": "cozinha_nena_noite",
+   "escala": "medio",
+   "duracao": 2.6,
+   "principal": "nena",
+   "atores": [
+    {
+     "id": "nena",
+     "de": [
+      -0.8,
+      -1.0
+     ],
+     "acao": "mostra a lata"
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -0.4,
+       1.5,
+       1.8
+      ],
+      "alvo": [
+       -0.3,
+       1.0,
+       -1.0
+      ],
+      "fov": 62.3
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.393,
+       1.465,
+       1.603
+      ],
+      "alvo": [
+       -0.3,
+       1.0,
+       -1.0
+      ],
+      "fov": 62.3
+     }
+    ]
+   }
+  },
+  {
+   "n": 20,
+   "frase": 11,
+   "cenario": "cozinha_nena_noite",
+   "escala": "detalhe",
+   "foco": "lata_banha",
+   "duracao": 2.5,
+   "atores": [
+    {
+     "id": "nena",
+     "de": [
+      -0.8,
+      -1.0
+     ],
+     "acao": "mostra a lata"
+    }
+   ],
+   "visiveis": [],
+   "hud": [
+    {
+     "id": "banha_tampa",
+     "caixa": [
+      0.1,
+      0.06,
+      0.9,
+      0.17
+     ]
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.3,
+       2.0,
+       0.4
+      ],
+      "alvo": [
+       0.3,
+       1.1,
+       -0.95
+      ],
+      "fov": 36
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.3,
+       1.945,
+       0.317
+      ],
+      "alvo": [
+       0.3,
+       1.1,
+       -0.95
+      ],
+      "fov": 36
+     }
+    ]
+   }
+  },
+  {
+   "n": 21,
+   "frase": 12,
+   "cenario": "cozinha_nena_banha",
+   "escala": "medio",
+   "duracao": 2.0,
+   "principal": "tito",
+   "atores": [
+    {
+     "id": "tito",
+     "de": [
+      0.0,
+      0.1
+     ],
+     "acao": "pede um prato"
+    },
+    {
+     "id": "nena",
+     "de": [
+      -0.8,
+      -1.0
+     ],
+     "acao": "serve o prato"
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.3,
+       1.6,
+       2.2
+      ],
+      "alvo": [
+       -0.4,
+       1.0,
+       -0.45
+      ],
+      "fov": 67.6
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.25,
+       1.557,
+       2.011
+      ],
+      "alvo": [
+       -0.4,
+       1.0,
+       -0.45
+      ],
+      "fov": 67.6
+     }
+    ]
+   }
+  },
+  {
+   "n": 22,
+   "frase": 12,
+   "cenario": "tito_poca",
+   "escala": "medio",
+   "duracao": 1.9,
+   "principal": "tito",
+   "acaoNarrada": "joga a carne no lixo",
+   "atores": [
+    {
+     "id": "tito",
+     "de": [
+      -1.0,
+      -0.5
+     ],
+     "acao": "joga a carne no lixo"
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.8,
+       1.5,
+       1.4
+      ],
+      "alvo": [
+       -1.2,
+       0.9,
+       -1.0
+      ],
+      "fov": 50
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.674,
+       1.462,
+       1.249
+      ],
+      "alvo": [
+       -1.2,
+       0.9,
+       -1.0
+      ],
+      "fov": 50
+     }
+    ]
+   }
+  },
+  {
+   "n": 23,
+   "frase": 12,
+   "cenario": "tito_poca",
+   "escala": "detalhe",
+   "foco": "lixeira_carne",
+   "duracao": 1.5,
+   "atores": [
+    {
+     "id": "tito",
+     "de": [
+      -1.0,
+      -0.5
+     ],
+     "acao": "joga a carne no lixo"
+    }
+   ],
+   "visiveis": [],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.4,
+       1.5,
+       -1.5
+      ],
+      "alvo": [
+       -1.7,
+       0.7,
+       -1.2
+      ],
+      "fov": 42.6
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.307,
+       1.465,
+       -1.487
+      ],
+      "alvo": [
+       -1.7,
+       0.7,
+       -1.2
+      ],
+      "fov": 42.6
+     }
+    ]
+   }
+  },
+  {
+   "n": 24,
+   "frase": 13,
+   "cenario": "cozinha_nena_banha",
+   "escala": "medio",
+   "duracao": 5.1,
+   "principal": "nena",
+   "atores": [
+    {
+     "id": "nena",
+     "de": [
+      -0.8,
+      -1.0
+     ],
+     "acao": "serve a carne"
+    }
+   ],
+   "hud": [
+    {
+     "id": "regra",
+     "caixa": [
+      0.1,
+      0.06,
+      0.9,
+      0.17
+     ]
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.3,
+       1.6,
+       2.2
+      ],
+      "alvo": [
+       -0.4,
+       1.0,
+       -0.45
+      ],
+      "fov": 52
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.225,
+       1.536,
+       1.917
+      ],
+      "alvo": [
+       -0.4,
+       1.0,
+       -0.45
+      ],
+      "fov": 52
+     }
+    ]
+   }
+  },
+  {
+   "n": 25,
+   "frase": 14,
+   "cenario": "tito_final",
+   "escala": "aberto",
+   "duracao": 5.1,
+   "principal": "tito",
+   "atores": [
+    {
+     "id": "tito",
+     "de": [
+      1.15,
+      -1.0
+     ],
+     "acao": "olha a lata de banha"
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.0,
+       1.9,
+       1.8
+      ],
+      "alvo": [
+       0.6,
+       0.9,
+       -1.7
+      ],
+      "fov": 64.3
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.049,
+       1.981,
+       2.085
+      ],
+      "alvo": [
+       0.6,
+       0.9,
+       -1.7
+      ],
+      "fov": 64.3
+     }
+    ]
+   }
+  }
+ ]
+}

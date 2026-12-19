@@ -25,16 +25,18 @@ function gestoDe(acao = ""): Gesto {
   if (/ergue|contra o|gira|levanta/.test(a)) return "erguer";
   if (/corre|dispara/.test(a)) return "correr";
   if (/cruza/.test(a)) return "bracos_cruzados";
-  if (/ri|gargalh/.test(a)) return "rir";
-  if (/celular/.test(a)) return "celular";
+  if (/\bri(ndo|r)?\b|gargalh/.test(a)) return "rir";
+  if (/celular|foto/.test(a)) return "celular";
   if (/dá|da um|oferece/.test(a)) return "dar";
-  if (/serve/.test(a)) return "servir";
-  if (/pega|pousa|troca|joga|solta|leva|separa/.test(a)) return "pegar";
+  if (/serve|despeja/.test(a)) return "servir";
+  if (/pega|arruma|empilha|tira|abre|pousa|troca|joga|solta|leva|separa/.test(a)) return "pegar";
   return "parado";
 }
 
-function objetoNaMao(acao = ""): "garrafa" | "pao" | "caixinha" | "escova" | null {
+function objetoNaMao(acao = ""): "garrafa" | "pao" | "caixinha" | "escova" | "carne" | "lanterna" | null {
   const a = acao.toLowerCase();
+  if (/carne|escumadeira|prato/.test(a)) return "carne";
+  if (/lanterna/.test(a)) return "lanterna";
   if (/pão|pao/.test(a)) return "pao";
   if (/caixinha/.test(a)) return "caixinha";
   if (/escova/.test(a)) return "escova";
@@ -99,6 +101,13 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
       <Peca geo="capsula" args={[0.05, 0.32]} rot={[0, 0, Math.PI / 2]} pos={[0, -0.05, 0.05]} cor="#d99a4e" />
     ) : item === "caixinha" ? (
       <Peca geo="caixa" args={[0.07, 0.19, 0.07]} pos={[0, -0.1, 0]} cor="#f3f1ea" contorno={0.6} />
+    ) : item === "carne" ? (
+      <Peca geo="caixa" args={[0.12, 0.06, 0.09]} pos={[0, -0.05, 0.02]} rot={[0.3, 0.5, 0]} cor="#b9672f" contorno={0.6} />
+    ) : item === "lanterna" ? (
+      <group position={[0, -0.05, 0.03]}>
+        <Peca geo="cilindro" args={[0.03, 0.035, 0.16]} cor="#2f343a" contorno={0.6} />
+        <Peca geo="cilindro" args={[0.045, 0.03, 0.04]} pos={[0, 0.09, 0]} cor="#ffe9a8" emissivo="#ffd36b" contorno={0.3} />
+      </group>
     ) : item === "escova" ? (
       <Peca geo="caixa" args={[0.03, 0.22, 0.05]} pos={[0, -0.1, 0.02]} cor={PALETA.madeira} contorno={0.6} />
     ) : null;

@@ -45,6 +45,7 @@ const ALTURAS = {
   filtro_barro: [0.35, 0.6], pote: [0.2, 0.7], moringa: [0.25, 0.45], caixa: [0.2, 0.8],
   barril: [0.8, 1.0], carroca: [1.0, 1.6], carro: [1.4, 1.65], bicicleta: [0.95, 1.15],
   poste: [4.0, 9.0], casa_terrea: [3.0, 4.5], muro: [1.0, 2.5], computador: [0.3, 0.55],
+  panela: [0.15, 0.45], lata: [0.3, 0.7], freezer: [0.8, 0.95],
   ar_condicionado: [0.25, 0.35], ventilador_pe: [1.0, 1.5], lampiao: [0.25, 0.45],
 };
 // Assento: altura do topo do assento (onde a pessoa senta)

@@ -1,0 +1,4 @@
+Cenários: 8 | Cenas: 25
+
+APROVADO: nenhuma sobreposição, atravessamento, câmera fora da sala ou corte no 9:16.
+Plantas vistas de cima em: out/ep-11
