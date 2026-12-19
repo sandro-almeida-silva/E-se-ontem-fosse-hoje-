@@ -1,0 +1,148 @@
+{
+ "titulo": "Ep. 10 · A Leiteira",
+ "fps": 30,
+ "roteiro": [
+  "Às 3 da madrugada, a leiteira Zica esfrega a mesma garrafa de vidro pela 25ª vez.",
+  "Ela confere 41 garrafas contra a luz do lampião, uma por uma, sem nenhuma pressa.",
+  "Lá fora, o burro Pipoca conhece a rota de cor e para sozinho em cada porta.",
+  "Na casa do padeiro, ele empaca no meio da rua e só anda depois de ganhar pão.",
+  "Zica troca a garrafa cheia pela vazia que já espera lavada no degrau de cada casa.",
+  "Um menino de pijama dispara atrás da carroça, abanando a garrafa que esqueceu de deixar.",
+  "Na casa 17, Zica pega uma vazia, olha contra o céu e franze a testa.",
+  "Ela bate a unha no vidro, encosta no ouvido e escuta um som abafado.",
+  "Era simples: vidro trincado não canta.",
+  "Cheia de leite, aquela trinca invisível estouraria a garrafa na mesa de alguém, no café.",
+  "Zica separa a garrafa num engradado próprio, porque até ela ainda vai virar vidro novo.",
+  "Hoje, a caixinha de leite é usada uma única vez e vai direto para o lixo.",
+  "No Brasil, de cada 100 caixinhas, 61 nunca chegam à reciclagem.",
+  "Se ontem fosse hoje, a caixinha de leite voltaria lavada para a sua porta."
+ ],
+ "visual": {
+  "zica": {
+   "pele": "#b97a52",
+   "roupa": "#f4f1ea",
+   "assinatura": "#d9452b",
+   "cabelo": "#2b1d14",
+   "acessorio": "lenco",
+   "calca": "#5a4a3a"
+  },
+  "padeiro": {
+   "pele": "#e0ad86",
+   "roupa": "#f7f3ea",
+   "assinatura": "#e8c27a",
+   "cabelo": "#4a3426",
+   "acessorio": "touca",
+   "calca": "#6b6b6b"
+  },
+  "menino": {
+   "pele": "#d29a6e",
+   "roupa": "#7fa7d6",
+   "assinatura": "#ffffff",
+   "cabelo": "#22170f",
+   "acessorio": "nenhum",
+   "calca": "#7fa7d6"
+  },
+  "vizinha": {
+   "pele": "#e7b996",
+   "roupa": "#8e7aa8",
+   "assinatura": "#b9a3d6",
+   "cabelo": "#d8d3cc",
+   "acessorio": "xale",
+   "calca": "#5f4f72"
+  },
+  "homem_hoje": {
+   "pele": "#d6a07a",
+   "roupa": "#8a8f96",
+   "assinatura": "#2f343a",
+   "cabelo": "#1f1a16",
+   "acessorio": "fone",
+   "calca": "#2f3a4e"
+  }
+ },
+ "cenas": {
+  "1": {
+   "luz": "madrugada",
+   "textos": {
+    "25a_lavagem": "25ª LAVAGEM"
+   }
+  },
+  "2": {
+   "luz": "madrugada"
+  },
+  "3": {
+   "luz": "madrugada"
+  },
+  "4": {
+   "luz": "madrugada",
+   "transicao": "corte"
+  },
+  "5": {
+   "luz": "amanhecer",
+   "transicao": "match"
+  },
+  "6": {
+   "luz": "amanhecer"
+  },
+  "7": {
+   "luz": "amanhecer"
+  },
+  "8": {
+   "luz": "amanhecer"
+  },
+  "9": {
+   "luz": "amanhecer",
+   "transicao": "wipe"
+  },
+  "10": {
+   "luz": "sol_duro"
+  },
+  "11": {
+   "luz": "sol_duro"
+  },
+  "12": {
+   "luz": "sol_duro"
+  },
+  "13": {
+   "luz": "sol_duro",
+   "transicao": "glitch",
+   "textos": {
+    "onda_som": "TIM  x  TÓC"
+   },
+   "etiqueta": "TRINCA"
+  },
+  "14": {
+   "luz": "sol_duro"
+  },
+  "15": {
+   "luz": "sol_duro"
+  },
+  "16": {
+   "luz": "sol_duro",
+   "etiqueta": "VIRA VIDRO NOVO"
+  },
+  "17": {
+   "luz": "fria",
+   "transicao": "match"
+  },
+  "18": {
+   "luz": "fria"
+  },
+  "19": {
+   "luz": "nublado",
+   "textos": {
+    "61_de_100": "61 DE 100"
+   }
+  },
+  "20": {
+   "luz": "dourado"
+  }
+ },
+ "objetos": {
+  "placa17": {
+   "texto": "17"
+  },
+  "placa_41": {
+   "texto": "41"
+  }
+ }
+}

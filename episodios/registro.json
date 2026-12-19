@@ -148,6 +148,27 @@
    ],
    "aberturaRevelacao": null,
    "padraoTitulo": null
+  },
+  {
+   "n": 10,
+   "canal": "e-se-ontem-fosse-hoje",
+   "titulo": "A garrafa que voltava 25 vezes pra sua porta",
+   "tema": "leiteiro e garrafa retornável",
+   "serie": "Profissões que Sumiram",
+   "estrutura": "E",
+   "gancho": "profissional começando o turno",
+   "heroi": "Zica, leiteira",
+   "rival": null,
+   "ameaca": "garrafa trincada",
+   "cenarios": [
+    "laticínio",
+    "rua de terra",
+    "varanda",
+    "calçada de prédio",
+    "lixão"
+   ],
+   "aberturaRevelacao": "Era simples:",
+   "padraoTitulo": "número"
   }
  ]
 }

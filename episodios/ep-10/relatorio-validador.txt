@@ -1,0 +1,7 @@
+Cenários: 7 | Cenas: 20
+
+AVISOS (1):
+  ! [cena 7] plano "medio" com "zica" ocupando 34 a 43% da altura (ideal 40 a 85%).
+
+APROVADO: nenhuma sobreposição, atravessamento, câmera fora da sala ou corte no 9:16.
+Plantas vistas de cima em: saida
