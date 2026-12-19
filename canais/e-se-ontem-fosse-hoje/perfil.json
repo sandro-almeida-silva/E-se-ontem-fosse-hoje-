@@ -1,0 +1,14 @@
+{
+  "_sobre": "Identidade fixa do canal. Pode e deve se repetir em todo episódio (o YouTube permite identidade fixa). O que varia está no rodízio da skill e é conferido por ferramentas/checar-variacao.mjs.",
+  "canal": "e-se-ontem-fosse-hoje",
+  "nome": "E se ontem fosse hoje?",
+  "youtube": "@eseontemfossehoje",
+  "skill": "roteiro-e-se-ontem-fosse-hoje",
+  "formato": { "largura": 1080, "altura": 1920, "fps": 30, "duracaoSegundos": [55, 75] },
+  "estilo": "personagens cartoon com contorno grosso de tinta num mundo 3D pintado; toon shading em 3 faixas; desfoque de lente por escala de plano",
+  "voz": { "provedor": "ElevenLabs", "nome": "NAVARRO PRO", "voiceId": "EVCKZRe6K5DkwQSd8w9j", "modelo": "eleven_multilingual_v2", "velocidade": 1.2 },
+  "bordao": "Se ontem fosse hoje, ...",
+  "legenda": { "fonte": "Inter Black", "corAtiva": "#FFD21F", "palavrasPorVez": 3 },
+  "audio": { "trilhaDbAbaixoDaVoz": 7, "masterLufs": -14 },
+  "series": ["A Geladeira de Barro", "Profissões que Sumiram", "Antes do App", "Avisos do Passado", "Quem Inventou Isso?"]
+}
