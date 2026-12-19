@@ -1,0 +1,39 @@
+{
+  "name": "e-se-ontem-fosse-hoje",
+  "version": "1.0.0",
+  "description": "Motor de render dos canais de Shorts animados: planta em metros -> validação -> three.js + Remotion -> vídeo 9:16.",
+  "scripts": {
+    "tipos": "tsc -p .",
+    "validar": "node ferramentas/validar-planta.mjs",
+    "storyboard": "python3 ferramentas/storyboard-blocos.py",
+    "variacao": "node ferramentas/checar-variacao.mjs",
+    "prova": "node ferramentas/prova-de-quadros.mjs",
+    "folha": "python3 ferramentas/folha-de-contato.py",
+    "estudio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts --concurrency=1 --codec=h264 --crf=18 --x264-preset=veryfast --gl=angle",
+    "piscada": "node ferramentas/checar-piscada.mjs",
+    "testes": "node --test ferramentas/testes/*.test.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@react-three/fiber": "^8.18.0",
+    "@react-three/postprocessing": "^2.19.1",
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "@remotion/three": "^4.0.550",
+    "@remotion/transitions": "^4.0.550",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@types/three": "^0.187.0",
+    "postprocessing": "6.37",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550",
+    "three": "^0.170.0",
+    "typescript": "^7.1.2"
+  },
+  "private": true,
+  "type": "module"
+}
