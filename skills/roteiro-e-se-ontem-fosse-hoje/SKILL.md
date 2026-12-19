@@ -248,7 +248,7 @@ Nesta ordem, numa resposta só (ou num Claude Doc, se ele pedir):
 
 ## 9. Motor de render (repositório e-se-ontem-fosse-hoje)
 
-O vídeo não é mais renderizado com código escrito na hora. Use sempre o repositório `sandro-almeida-silva/e-se-ontem-fosse-hoje` (three.js + Remotion), que lê a planta e renderiza sempre do mesmo jeito. Siga o `CLAUDE.md` dele: pasta `episodios/ep-NN/` com `roteiro.txt`, `planta.json`, `episodio.json` (luz, transição e textos por cena, cores dos personagens) e `EPISODIO.md`; registro em `episodios/registro.json` e `src/episodios.ts`; depois `npm run variacao`, `npm run validar`, `npm run storyboard`, `npm run prova` (1 quadro por segundo, revisado com visão), `npm run render` e `npm run piscada`.
+O vídeo não é mais renderizado com código escrito na hora. Use sempre o repositório `sandro-almeida-silva/E-se-ontem-fosse-hoje-` (three.js + Remotion), que lê a planta e renderiza sempre do mesmo jeito. Siga o `CLAUDE.md` dele: pasta `episodios/ep-NN/` com `roteiro.txt`, `planta.json`, `episodio.json` (luz, transição e textos por cena, cores dos personagens) e `EPISODIO.md`; registro em `episodios/registro.json` e `src/episodios.ts`; depois `npm run variacao`, `npm run validar`, `npm run storyboard`, `npm run prova` (1 quadro por segundo, revisado com visão), `npm run render` e `npm run piscada`.
 
 Objeto que ainda não existe na biblioteca (`src/biblioteca/objetos/`) ganha um componente novo registrado por tipo, para ser reaproveitado nos próximos episódios. Todo erro novo achado na prova vira checagem no validador e teste em `ferramentas/testes/`. O episódio sobe numa branch própria, com PR para `main` contendo o relatório do validador e a folha de contato.
 

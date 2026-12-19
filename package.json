@@ -1,6 +1,6 @@
 {
   "name": "e-se-ontem-fosse-hoje",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "Motor de render dos canais de Shorts animados: planta em metros -> validação -> three.js + Remotion -> vídeo 9:16.",
   "scripts": {
     "tipos": "tsc -p .",
