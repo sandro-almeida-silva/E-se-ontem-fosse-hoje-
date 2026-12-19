@@ -1,0 +1,153 @@
+{
+ "_sobre": "Registro de todos os episódios publicados ou em produção. Usado por ferramentas/checar-variacao.mjs para cumprir o rodízio da skill (seção 0) e evitar conteúdo repetitivo, que pode tirar a monetização. Campos desconhecidos ficam null; não invente.",
+ "episodios": [
+  {
+   "n": 1,
+   "canal": "e-se-ontem-fosse-hoje",
+   "titulo": "Gelo no deserto",
+   "tema": "geladeira de barro",
+   "serie": "A Geladeira de Barro",
+   "estrutura": null,
+   "gancho": null,
+   "heroi": null,
+   "rival": null,
+   "ameaca": "calor",
+   "cenarios": [
+    "deserto"
+   ],
+   "aberturaRevelacao": null,
+   "padraoTitulo": null
+  },
+  {
+   "n": 2,
+   "canal": "e-se-ontem-fosse-hoje",
+   "titulo": "IA e dívida cognitiva",
+   "tema": "IA x memória",
+   "serie": null,
+   "estrutura": null,
+   "gancho": null,
+   "heroi": null,
+   "rival": null,
+   "ameaca": null,
+   "cenarios": [
+    "laboratório",
+    "táxi"
+   ],
+   "aberturaRevelacao": null,
+   "padraoTitulo": null
+  },
+  {
+   "n": 3,
+   "canal": "e-se-ontem-fosse-hoje",
+   "titulo": "Vidro",
+   "tema": "vidro",
+   "serie": null,
+   "estrutura": null,
+   "gancho": null,
+   "heroi": null,
+   "rival": null,
+   "ameaca": null,
+   "cenarios": [],
+   "aberturaRevelacao": null,
+   "padraoTitulo": null
+  },
+  {
+   "n": 4,
+   "canal": "e-se-ontem-fosse-hoje",
+   "titulo": null,
+   "tema": null,
+   "serie": null,
+   "estrutura": null,
+   "gancho": null,
+   "heroi": null,
+   "rival": null,
+   "ameaca": null,
+   "cenarios": [],
+   "aberturaRevelacao": null,
+   "padraoTitulo": null
+  },
+  {
+   "n": 5,
+   "canal": "e-se-ontem-fosse-hoje",
+   "titulo": null,
+   "tema": null,
+   "serie": null,
+   "estrutura": null,
+   "gancho": null,
+   "heroi": null,
+   "rival": null,
+   "ameaca": null,
+   "cenarios": [],
+   "aberturaRevelacao": null,
+   "padraoTitulo": null
+  },
+  {
+   "n": 6,
+   "canal": "e-se-ontem-fosse-hoje",
+   "titulo": "Fiado x cartão",
+   "tema": "fiado na caderneta",
+   "serie": "Antes do App",
+   "estrutura": null,
+   "gancho": null,
+   "heroi": "Doca",
+   "rival": "cartão",
+   "ameaca": null,
+   "cenarios": [
+    "rua movimentada"
+   ],
+   "aberturaRevelacao": null,
+   "padraoTitulo": null
+  },
+  {
+   "n": 7,
+   "canal": "e-se-ontem-fosse-hoje",
+   "titulo": "Aoba",
+   "tema": null,
+   "serie": null,
+   "estrutura": null,
+   "gancho": null,
+   "heroi": null,
+   "rival": null,
+   "ameaca": null,
+   "cenarios": [],
+   "aberturaRevelacao": null,
+   "padraoTitulo": null
+  },
+  {
+   "n": 8,
+   "canal": "e-se-ontem-fosse-hoje",
+   "titulo": "Maçã do amor",
+   "tema": "maçã do amor",
+   "serie": null,
+   "estrutura": null,
+   "gancho": null,
+   "heroi": "Cida",
+   "rival": null,
+   "ameaca": null,
+   "cenarios": [
+    "feira"
+   ],
+   "aberturaRevelacao": null,
+   "padraoTitulo": null
+  },
+  {
+   "n": 9,
+   "canal": "e-se-ontem-fosse-hoje",
+   "titulo": "Ceia",
+   "tema": "ceia de Natal",
+   "serie": null,
+   "estrutura": null,
+   "gancho": null,
+   "heroi": "Lia",
+   "rival": "Beto",
+   "ameaca": "preço",
+   "cenarios": [
+    "supermercado",
+    "cozinha",
+    "mesa de ceia"
+   ],
+   "aberturaRevelacao": null,
+   "padraoTitulo": null
+  }
+ ]
+}

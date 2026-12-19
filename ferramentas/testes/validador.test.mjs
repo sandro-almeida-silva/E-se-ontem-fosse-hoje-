@@ -6,7 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const base = () => JSON.parse(fs.readFileSync("episodios/ep-10/planta.json", "utf8"));
+const base = () => JSON.parse(fs.readFileSync(new URL("./fixtures/planta-ep10.json", import.meta.url), "utf8"));
 const roda = (planta) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "planta-"));
   const arq = path.join(dir, "planta.json");
