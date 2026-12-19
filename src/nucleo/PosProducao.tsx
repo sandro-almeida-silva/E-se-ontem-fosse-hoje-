@@ -25,7 +25,9 @@ export const PosProducao: React.FC<{ cena: Cena; foco: Vec3; luz: Luz }> = ({ ce
     }),
     [luz]
   );
-  useEffect(() => () => { fx.lens.dispose(); fx.bloom.dispose(); fx.grade.dispose(); }, [fx]);
+  // Ao trocar de cena o EffectComposer já descarta os efeitos; descartar de novo quebrava o render
+// na desmontagem (quadro 99 do ep. 10). Aqui só tentamos, sem deixar o erro derrubar o vídeo.
+  useEffect(() => () => { for (const f of [() => fx.lens.dispose(), () => fx.bloom.dispose(), () => fx.grade.dispose()]) { try { f(); } catch { /* já descartado */ } } }, [fx]);
   useLayoutEffect(() => {
     const cam = camera as THREE.PerspectiveCamera;
     const frente = new THREE.Vector3();
