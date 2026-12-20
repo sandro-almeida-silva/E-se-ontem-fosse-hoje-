@@ -226,5 +226,32 @@ cena(frase=14, cenario="tito_final", escala="aberto", duracao=5.1, principal="ti
      atores=[{"id": "tito", "de": [1.15, -1.0], "acao": "olha a lata de banha"}],
      camera=pull([0.0, 1.9, 1.8], [0.6, 0.9, -1.7], 62, 0.3))
 
+# ---------- encaixe na narração ----------
+# Com a voz gravada, cada frase dura do início da sua 1ª palavra até o início da 1ª palavra da próxima
+# (corte 0,1 s antes da palavra). As cenas de uma frase dividem esse tempo na proporção das durações
+# acima. As fronteiras são calculadas em quadros inteiros para o corte cair no quadro certo.
+_ep = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "episodio.json"), encoding="utf-8"))
+if _ep.get("tempos"):
+    FPS, CAUDA = 30, 1.3
+    rot = [l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "roteiro.txt"), encoding="utf-8") if l.strip()]
+    ini, k = {}, 0
+    for f, linha in enumerate(rot, 1):
+        ini[f] = _ep["tempos"][k]["inicio"]
+        k += len(linha.split())
+    fim_voz = _ep["tempos"][-1]["fim"]
+    corte = {f: (0.0 if f == 1 else max(0.0, ini[f] - 0.1)) for f in ini}
+    corte[len(rot) + 1] = fim_voz + CAUDA
+    for f in ini:
+        cs = [c for c in C if c["frase"] == f]
+        a, b = round(corte[f] * FPS), round(corte[f + 1] * FPS)
+        tot = sum(c["duracao"] for c in cs)
+        acc = 0.0
+        q0 = a
+        for c in cs:
+            acc += c["duracao"]
+            q1 = round(a + (b - a) * acc / tot)
+            c["duracao"] = round((q1 - q0) / FPS, 4)
+            q0 = q1
+
 json.dump(planta, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "planta.json"), "w"), ensure_ascii=False, indent=1)
 print(len(C), "cenas", round(sum(c["duracao"] for c in C), 1), "s")

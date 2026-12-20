@@ -528,7 +528,7 @@
    "frase": 1,
    "cenario": "cozinha_nena",
    "escala": "aberto",
-   "duracao": 4.4,
+   "duracao": 5.9667,
    "principal": "nena",
    "atores": [
     {
@@ -589,7 +589,7 @@
    "frase": 2,
    "cenario": "cozinha_nena",
    "escala": "medio",
-   "duracao": 2.9,
+   "duracao": 3.3,
    "principal": "nena",
    "acaoNarrada": "frita a carne",
    "atores": [
@@ -641,7 +641,7 @@
    "cenario": "cozinha_nena",
    "escala": "detalhe",
    "foco": "panela_carne",
-   "duracao": 2.5,
+   "duracao": 2.8667,
    "atores": [
     {
      "id": "nena",
@@ -691,7 +691,7 @@
    "frase": 3,
    "cenario": "cozinha_nena",
    "escala": "medio",
-   "duracao": 3.0,
+   "duracao": 2.9,
    "principal": "nena",
    "acaoNarrada": "arruma a carne na lata",
    "atores": [
@@ -747,7 +747,7 @@
    "cenario": "cozinha_nena",
    "escala": "detalhe",
    "foco": "lata_carne",
-   "duracao": 2.4,
+   "duracao": 2.3,
    "atores": [
     {
      "id": "nena",
@@ -797,7 +797,7 @@
    "frase": 4,
    "cenario": "cozinha_nena_banha",
    "escala": "medio",
-   "duracao": 2.6,
+   "duracao": 2.1,
    "principal": "nena",
    "acaoNarrada": "despeja a banha",
    "atores": [
@@ -849,7 +849,7 @@
    "cenario": "cozinha_nena_banha",
    "escala": "detalhe",
    "foco": "lata_banha",
-   "duracao": 2.1,
+   "duracao": 1.7,
    "atores": [
     {
      "id": "nena",
@@ -899,7 +899,7 @@
    "frase": 5,
    "cenario": "cozinha_nena_banha",
    "escala": "medio",
-   "duracao": 3.2,
+   "duracao": 2.1,
    "principal": "tito",
    "atores": [
     {
@@ -958,7 +958,7 @@
    "cenario": "cozinha_nena_banha",
    "escala": "close",
    "enquadramento": "busto",
-   "duracao": 2.2,
+   "duracao": 1.4333,
    "principal": "tito",
    "atores": [
     {
@@ -1008,7 +1008,7 @@
    "frase": 6,
    "cenario": "tito_cheio",
    "escala": "medio",
-   "duracao": 2.8,
+   "duracao": 2.1,
    "principal": "tito",
    "acaoNarrada": "empilha a carne no freezer",
    "atores": [
@@ -1060,7 +1060,7 @@
    "cenario": "tito_cheio",
    "escala": "detalhe",
    "foco": "freezer_aberto",
-   "duracao": 2.3,
+   "duracao": 1.7333,
    "atores": [
     {
      "id": "tito",
@@ -1110,7 +1110,7 @@
    "frase": 7,
    "cenario": "rua_apagao",
    "escala": "aberto",
-   "duracao": 4.7,
+   "duracao": 3.9333,
    "atores": [],
    "objetosVisiveis": [
     "casa_tito",
@@ -1165,7 +1165,7 @@
    "frase": 8,
    "cenario": "tito_apagado",
    "escala": "medio",
-   "duracao": 3.0,
+   "duracao": 2.4,
    "principal": "tito",
    "atores": [
     {
@@ -1227,7 +1227,7 @@
    "cenario": "tito_apagado",
    "escala": "detalhe",
    "foco": "freezer_apagado",
-   "duracao": 2.4,
+   "duracao": 1.9333,
    "atores": [
     {
      "id": "tito",
@@ -1277,7 +1277,7 @@
    "frase": 9,
    "cenario": "tito_poca",
    "escala": "medio",
-   "duracao": 3.0,
+   "duracao": 2.1,
    "principal": "tito",
    "acaoNarrada": "abre o freezer",
    "atores": [
@@ -1340,7 +1340,7 @@
    "cenario": "tito_poca",
    "escala": "detalhe",
    "foco": "freezer_poca",
-   "duracao": 2.4,
+   "duracao": 1.7,
    "atores": [
     {
      "id": "tito",
@@ -1390,7 +1390,7 @@
    "frase": 10,
    "cenario": "cozinha_nena_noite",
    "escala": "medio",
-   "duracao": 3.0,
+   "duracao": 2.2333,
    "principal": "nena",
    "acaoNarrada": "abre a lata",
    "atores": [
@@ -1442,7 +1442,7 @@
    "cenario": "cozinha_nena_noite",
    "escala": "detalhe",
    "foco": "lata_banha",
-   "duracao": 2.4,
+   "duracao": 1.7667,
    "atores": [
     {
      "id": "nena",
@@ -1492,7 +1492,7 @@
    "frase": 11,
    "cenario": "cozinha_nena_noite",
    "escala": "medio",
-   "duracao": 2.6,
+   "duracao": 2.1,
    "principal": "nena",
    "atores": [
     {
@@ -1543,7 +1543,7 @@
    "cenario": "cozinha_nena_noite",
    "escala": "detalhe",
    "foco": "lata_banha",
-   "duracao": 2.5,
+   "duracao": 2.0,
    "atores": [
     {
      "id": "nena",
@@ -1604,7 +1604,7 @@
    "frase": 12,
    "cenario": "cozinha_nena_banha",
    "escala": "medio",
-   "duracao": 2.0,
+   "duracao": 1.4667,
    "principal": "tito",
    "atores": [
     {
@@ -1662,7 +1662,7 @@
    "frase": 12,
    "cenario": "tito_poca",
    "escala": "medio",
-   "duracao": 1.9,
+   "duracao": 1.4333,
    "principal": "tito",
    "acaoNarrada": "joga a carne no lixo",
    "atores": [
@@ -1714,7 +1714,7 @@
    "cenario": "tito_poca",
    "escala": "detalhe",
    "foco": "lixeira_carne",
-   "duracao": 1.5,
+   "duracao": 1.1,
    "atores": [
     {
      "id": "tito",
@@ -1764,7 +1764,7 @@
    "frase": 13,
    "cenario": "cozinha_nena_banha",
    "escala": "medio",
-   "duracao": 5.1,
+   "duracao": 4.6667,
    "principal": "nena",
    "atores": [
     {
@@ -1825,7 +1825,7 @@
    "frase": 14,
    "cenario": "tito_final",
    "escala": "aberto",
-   "duracao": 5.1,
+   "duracao": 5.7333,
    "principal": "tito",
    "atores": [
     {
