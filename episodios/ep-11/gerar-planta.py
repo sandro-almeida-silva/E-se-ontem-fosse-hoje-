@@ -163,7 +163,7 @@ cena(frase=5, cenario="cozinha_nena_banha", escala="medio", duracao=3.2, princip
      camera=push([0.3, 1.6, 2.2], [-0.4, 1.0, -0.45], 52, 0.2))
 cena(frase=5, cenario="cozinha_nena_banha", escala="close", enquadramento="busto", duracao=2.2, principal="tito",
      atores=[{"id": "tito", "de": [0.0, 0.1], "acao": "ri da lata"}],
-     camera=push([-0.3, 1.55, 1.9], [0.0, 1.55, 0.1], 26, 0.1))
+     camera=push([-0.3, 1.5, 1.9], [0.0, 1.45, 0.1], 34, 0.1))
 # F6 ----------------------------------------------------------------
 cena(frase=6, cenario="tito_cheio", escala="medio", duracao=2.8, principal="tito", acaoNarrada="empilha a carne no freezer",
      atores=[{"id": "tito", "de": [0, -1.2], "acao": "empilha a carne no freezer"}],
