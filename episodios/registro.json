@@ -169,6 +169,25 @@
    ],
    "aberturaRevelacao": "Era simples:",
    "padraoTitulo": "número"
+  },
+  {
+   "n": 11,
+   "canal": "e-se-ontem-fosse-hoje",
+   "titulo": "Por que a carne da vovó sobreviveu ao apagão?",
+   "tema": "carne na lata de banha x apagão",
+   "serie": "Avisos do Passado",
+   "estrutura": "B",
+   "gancho": "crença dita como fato, com número",
+   "heroi": "Dona Nena, avó de 74 anos",
+   "rival": "Tito, neto com freezer",
+   "ameaca": "apagão de 5 dias",
+   "cenarios": [
+    "cozinha de fogão a lenha",
+    "cozinha moderna",
+    "rua à noite"
+   ],
+   "aberturaRevelacao": "O segredo:",
+   "padraoTitulo": "por que"
   }
  ]
 }

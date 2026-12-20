@@ -1,0 +1,8 @@
+
+> e-se-ontem-fosse-hoje@1.0.0 validar
+> node ferramentas/validar-planta.mjs episodios/ep-11/planta.json out/ep-11
+
+Cenários: 8 | Cenas: 25
+
+APROVADO: nenhuma sobreposição, atravessamento, câmera fora da sala ou corte no 9:16.
+Plantas vistas de cima em: out/ep-11

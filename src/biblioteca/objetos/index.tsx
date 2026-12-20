@@ -261,13 +261,19 @@ const Caixinhas: React.FC<{ n: number; raio: number; alt: number; semente: numbe
   );
 };
 
-const Lixeira: React.FC<ObjetoProps> = ({ tam }) => {
+const Lixeira: React.FC<ObjetoProps> = ({ id, tam }) => {
   const [w, , h] = tam;
   return (
     <group>
       <Peca geo="cilindro" args={[w / 2, w * 0.42, h]} pos={[0, h / 2, 0]} cor="#5b6670" />
       <group position={[0, h, 0]}>
-        <Caixinhas n={14} raio={w * 0.42} alt={0.18} semente={7} />
+        {/carne/.test(id) ? (
+          [[-0.1, 0.05], [0.08, -0.06], [0.0, 0.1], [0.1, 0.08], [-0.08, -0.09]].map(([x, z], i) => (
+            <Bloco key={i} tam={[0.16, 0.08, 0.12]} pos={[x * (w / 0.45), 0.02, z * (w / 0.45)]} rot={[0, 0.8 * i, 0]} cor={i % 2 ? "#c2543f" : "#b04a52"} linha={0.008} />
+          ))
+        ) : (
+          <Caixinhas n={14} raio={w * 0.42} alt={0.18} semente={7} />
+        )}
       </group>
     </group>
   );
@@ -316,6 +322,117 @@ const Balcao: React.FC<ObjetoProps> = ({ tam }) => {
   );
 };
 
+
+// ---- Ep. 11: carne na lata x apagão ----
+// Panela de ferro no fogão: carne dourada mergulhada na gordura (id com "carne") ou panela vazia.
+const Panela: React.FC<ObjetoProps> = ({ id, tam, segundos }) => {
+  const [w, , h] = tam;
+  const r = w / 2;
+  const bolha = 0.012 * Math.sin(segundos * 9);
+  return (
+    <group>
+      <Peca geo="cilindro" args={[r, r * 0.9, h]} pos={[0, h / 2, 0]} cor="#2e2a28" />
+      {[-1, 1].map((s) => (
+        <Peca key={s} geo="cilindro" args={[0.025, 0.025, 0.1]} rot={[0, 0, Math.PI / 2]} pos={[s * (r + 0.04), h * 0.8, 0]} cor="#2e2a28" />
+      ))}
+      <Peca geo="cilindro" args={[r * 0.9, r * 0.9, 0.02]} pos={[0, h * 0.9 + bolha, 0]} cor="#e9c46a" contorno={0} />
+      {/carne|frita|cheia/.test(id) &&
+        [[-0.07, 0.05], [0.06, -0.03], [0.0, 0.1], [0.09, 0.08], [-0.1, -0.06]].map(([x, z], i) => (
+          <Bloco key={i} tam={[0.11, 0.06, 0.09]} pos={[x * (r / 0.18), h * 0.93 + bolha, z * (r / 0.18)]} rot={[0.2 * i, 0.7 * i, 0]} cor="#b9672f" linha={0.008} />
+        ))}
+    </group>
+  );
+};
+
+// Lata grande de carne na banha: lata de metal aberta com a carne coberta de gordura branca.
+// id com "vazia" = só a lata; id com "fechada" = lata com tampa.
+const Lata: React.FC<ObjetoProps> = ({ id, tam }) => {
+  const [w, , h] = tam;
+  const r = w / 2;
+  const fechada = /fechada/.test(id);
+  return (
+    <group>
+      <Peca geo="cilindro" args={[r, r, h]} pos={[0, h / 2, 0]} cor="#b8bcc2" />
+      <Peca geo="cilindro" args={[r * 1.04, r * 1.04, 0.025]} pos={[0, h * 0.98, 0]} cor="#8e949b" />
+      {fechada ? (
+        <Peca geo="cilindro" args={[r * 1.02, r * 1.02, 0.04]} pos={[0, h + 0.02, 0]} cor="#a7acb3" />
+      ) : (
+        <>
+          {/banha/.test(id) ? (
+            <Peca geo="cilindro" args={[r * 0.92, r * 0.92, 0.02]} pos={[0, h * 0.96, 0]} cor="#f4efe2" contorno={0} />
+          ) : (
+            [[-0.08, 0.04], [0.07, -0.05], [0.02, 0.09], [-0.03, -0.08], [0.1, 0.07]].map(([x, z], i) => (
+              <Bloco key={i} tam={[0.12, 0.07, 0.09]} pos={[x * (r / 0.17), h * (0.9 + 0.025 * (i % 2)), z * (r / 0.17)]} rot={[0.1 * i, 0.9 * i, 0]} cor="#b9672f" linha={0.008} />
+            ))
+          )}
+        </>
+      )}
+    </group>
+  );
+};
+
+const FogaoLenha: React.FC<ObjetoProps> = ({ tam, segundos }) => {
+  const [w, d, h] = tam;
+  const fogo = 1 + 0.12 * Math.sin(segundos * 11) + 0.06 * Math.sin(segundos * 5.3);
+  return (
+    <group>
+      <Bloco tam={[w, h - 0.04, d]} pos={[0, (h - 0.04) / 2, 0]} cor="#c9b79a" linha={0.03} />
+      <Bloco tam={[w + 0.04, 0.04, d + 0.04]} pos={[0, h - 0.02, 0]} cor="#3a3633" />
+      <Bloco tam={[w * 0.4, h * 0.3, 0.04]} pos={[-w * 0.2, h * 0.3, d / 2 + 0.01]} cor="#1d1a18" />
+      <Peca geo="esfera" args={[0.09 * fogo]} pos={[-w * 0.2, h * 0.28, d / 2 + 0.03]} esc={[1, 1.3, 0.5]} cor="#ffb347" emissivo="#e8761a" contorno={0} />
+      <pointLight position={[-w * 0.2, h * 0.3, d / 2 + 0.3]} intensity={1.6 * fogo} distance={3.5} decay={1.8} color="#ff9a3c" />
+      <Peca geo="cilindro" args={[0.07, 0.07, 1.1]} pos={[w * 0.3, h + 0.55, -d * 0.3]} cor="#3a3633" />
+    </group>
+  );
+};
+
+// Freezer horizontal (baú). A luzinha vermelha apaga quando a luz do episódio é a da madrugada
+// (apagão); id com "apagado" força apagada.
+const Freezer: React.FC<ObjetoProps> = ({ id, tam }) => {
+  const [w, d, h] = tam;
+  const apagado = /apagado/.test(id);
+  const aberto = /aberto|poca/.test(id);
+  const poca = /poca/.test(id);
+  return (
+    <group>
+      {aberto ? (
+        <>
+          <Bloco tam={[w, h - 0.1, d]} pos={[0, (h - 0.1) / 2, 0]} cor="#eef1f3" />
+          <Bloco tam={[w - 0.12, 0.02, d - 0.12]} pos={[0, h - 0.09, 0]} cor={poca ? "#a8d0e8" : "#cfe3ee"} linha={0} />
+          {poca ? (
+            <Peca geo="cilindro" args={[0.38, 0.38, 0.015]} pos={[w * 0.1, h - 0.07, 0]} cor="#b04a52" contorno={0} />
+          ) : (
+            [[-0.4, -0.12], [-0.12, 0.1], [0.16, -0.1], [0.4, 0.1], [-0.35, 0.14], [0.1, 0.12]].map(([x, z], i) => (
+              <Bloco key={i} tam={[0.22, 0.1, 0.16]} pos={[x * (w / 1.3), h - 0.03, z * (d / 0.7)]} rot={[0, 0.2 * i, 0]} cor={i % 2 ? "#c2543f" : "#e9d5c4"} linha={0.008} />
+            ))
+          )}
+          <group position={[0, h - 0.04, -d / 2]} rotation={[-1.9, 0, 0]}>
+            <Bloco tam={[w + 0.02, 0.06, d + 0.02]} pos={[0, 0, (d + 0.02) / 2]} cor="#dfe4e8" />
+          </group>
+        </>
+      ) : (
+        <>
+          <Bloco tam={[w, h - 0.06, d]} pos={[0, (h - 0.06) / 2, 0]} cor="#eef1f3" />
+          <Bloco tam={[w + 0.02, 0.06, d + 0.02]} pos={[0, h - 0.03, 0]} cor="#dfe4e8" />
+        </>
+      )}
+      <Bloco tam={[0.28, 0.05, 0.03]} pos={[w * 0.3, h * 0.55, d / 2 + 0.015]} cor="#8c949b" linha={0.006} />
+      <Peca geo="esfera" args={[0.02]} pos={[-w * 0.35, h * 0.55, d / 2 + 0.02]} cor={apagado || poca ? "#4a2323" : "#ff3b30"} emissivo={apagado || poca ? undefined : "#ff1a10"} contorno={0} />
+    </group>
+  );
+};
+
+const Poste: React.FC<ObjetoProps> = ({ tam }) => {
+  const [w, , h] = tam;
+  return (
+    <group>
+      <Peca geo="cilindro" args={[w * 0.5, w * 0.6, h]} pos={[0, h / 2, 0]} cor="#8b8780" />
+      <Bloco tam={[1.1, 0.07, 0.07]} pos={[0, h - 0.4, 0]} cor="#6b6761" />
+      <Peca geo="esfera" args={[0.1]} pos={[0.45, h - 0.55, 0]} cor="#3b3f44" contorno={0.4} />
+    </group>
+  );
+};
+
 const Generico: React.FC<ObjetoProps> = ({ tam, cor }) => <Bloco tam={[tam[0], tam[2], tam[1]]} pos={[0, tam[2] / 2, 0]} cor={cor ?? "#a89f8c"} />;
 
 export const OBJETOS: Record<string, React.FC<any>> = {
@@ -335,6 +452,11 @@ export const OBJETOS: Record<string, React.FC<any>> = {
   pilha: Pilha,
   geladeira: Geladeira,
   balcao: Balcao,
+  panela: Panela,
+  lata: Lata,
+  fogao_lenha: FogaoLenha,
+  freezer: Freezer,
+  poste: Poste,
 };
 
 export const componenteDoTipo = (tipo?: string): React.FC<any> => (tipo && OBJETOS[tipo]) || Generico;

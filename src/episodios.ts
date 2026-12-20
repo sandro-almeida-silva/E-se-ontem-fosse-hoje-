@@ -3,7 +3,10 @@
 import type { Episodio, Planta } from "./nucleo/planta";
 import planta10 from "../episodios/ep-10/planta.json";
 import ep10 from "../episodios/ep-10/episodio.json";
+import planta11 from "../episodios/ep-11/planta.json";
+import ep11 from "../episodios/ep-11/episodio.json";
 
 export const EPISODIOS: { id: string; pasta: string; planta: Planta; ep: Episodio }[] = [
   { id: "ep-10", pasta: "ep-10", planta: planta10 as unknown as Planta, ep: ep10 as unknown as Episodio },
+  { id: "ep-11", pasta: "ep-11", planta: planta11 as unknown as Planta, ep: ep11 as unknown as Episodio },
 ];

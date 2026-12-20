@@ -1,0 +1,26 @@
+{
+ "pasta": "episodios/ep-11/sfx",
+ "origem": "biblioteca de efeitos ElevenLabs do projeto (videos/sfx/elevenlabs), reaproveitados, 0 crédito novo",
+ "efeitos": [
+  {"arquivo": "syrup-bubbling-pot.mp3", "t": 5.9, "vol": 0.35, "dur": 6.2, "fade": 0.8, "nota": "fritura na panela de ferro"},
+  {"arquivo": "pop-drop.mp3", "t": 15.35, "vol": 0.5, "nota": "carne caindo na lata (arruma)"},
+  {"arquivo": "water-pour-pot.mp3", "t": 17.75, "vol": 0.7, "nota": "despeja a banha"},
+  {"arquivo": "water-pour-pot.mp3", "t": 18.75, "vol": 0.5, "nota": "banha (continua)"},
+  {"arquivo": "fun-record-scratch.mp3", "t": 21.85, "vol": 0.45, "nota": "Tito ri da lata"},
+  {"arquivo": "whoosh-short-low.mp3", "t": 24.5, "vol": 0.35, "dur": 0.9, "nota": "corte para a cozinha do Tito"},
+  {"arquivo": "ice-blocks-stacking.mp3", "t": 25.2, "vol": 0.55, "nota": "empilha a carne"},
+  {"arquivo": "card-machine-beep.mp3", "t": 27.3, "vol": 0.35, "dur": 0.5, "nota": "bipe da foto do celular"},
+  {"arquivo": "rain-heavy-night.mp3", "t": 28.4, "vol": 0.55, "dur": 8.4, "fade": 1.5, "nota": "tempestade"},
+  {"arquivo": "thunder-crack.mp3", "t": 29.9, "vol": 0.8, "dur": 3.5, "fade": 1.0, "nota": "raio"},
+  {"arquivo": "phone-battery-dies.mp3", "t": 31.95, "vol": 0.55, "nota": "freezer desliga"},
+  {"arquivo": "night-crickets.mp3", "t": 34.0, "vol": 0.3, "dur": 2.8, "fade": 0.8, "nota": "silêncio do apagão"},
+  {"arquivo": "stamp-thump.mp3", "t": 35.7, "vol": 0.6, "nota": "48 H"},
+  {"arquivo": "ding-bell-heavy.mp3", "t": 37.75, "vol": 0.35, "dur": 1.5, "nota": "5º DIA"},
+  {"arquivo": "fun-boing.mp3", "t": 40.15, "vol": 0.45, "nota": "poça"},
+  {"arquivo": "sparkle-plim.mp3", "t": 42.0, "vol": 0.55, "nota": "carne inteira na lata"},
+  {"arquivo": "stamp-thump.mp3", "t": 46.2, "vol": 0.6, "nota": "BANHA = TAMPA"},
+  {"arquivo": "boom-soft-impact-heavy.mp3", "t": 52.2, "vol": 0.5, "dur": 1.5, "nota": "carne no lixo"},
+  {"arquivo": "ding-bell-heavy.mp3", "t": 52.75, "vol": 0.3, "dur": 1.5, "nota": "regra de segurança"},
+  {"arquivo": "sparkle-plim.mp3", "t": 57.45, "vol": 0.5, "nota": "Se ontem fosse hoje"}
+ ]
+}

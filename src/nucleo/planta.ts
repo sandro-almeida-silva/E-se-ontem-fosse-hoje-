@@ -80,7 +80,7 @@ export interface Visual {
   roupa: string;
   assinatura: string; // cor-assinatura
   cabelo?: string;
-  acessorio?: "lenco" | "touca" | "chapeu" | "xale" | "fone" | "nenhum";
+  acessorio?: "lenco" | "touca" | "chapeu" | "xale" | "fone" | "bone" | "nenhum";
   calca?: string;
 }
 
