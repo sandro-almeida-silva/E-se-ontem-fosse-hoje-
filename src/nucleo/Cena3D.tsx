@@ -34,6 +34,33 @@ function basesDosObjetos(c: Cenario) {
   return base;
 }
 
+export function acaoEm(a: { acao?: string; sequencia?: { t: number; acao: string }[] }, t: number): string | undefined {
+  if (!a.sequencia?.length) return a.acao;
+  let atual = a.acao;
+  for (const p of a.sequencia) if (t >= p.t) atual = p.acao;
+  return atual;
+}
+
+// Poeira flutuando no ar (camada de ambiente): pontos pequenos subindo devagar, determinísticos por quadro.
+const Poeira: React.FC<{ c: Cenario; segundos: number }> = ({ c, segundos }) => {
+  const n = 90;
+  const { x, z } = c.limites;
+  const pts = React.useMemo(() => Array.from({ length: n }, (_, i) => {
+    const r = (k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+    return { x: x[0] + r(1) * (x[1] - x[0]), y: r(2) * 2.4, z: Math.max(z[0], -3) + r(3) * (z[1] - Math.max(z[0], -3)), v: 0.02 + r(4) * 0.05, f: r(5) * 6 };
+  }), [x, z]);
+  return (
+    <group>
+      {pts.map((p, i) => (
+        <mesh key={i} position={[p.x + Math.sin(segundos * 0.4 + p.f) * 0.15, (p.y + segundos * p.v) % 2.4, p.z + Math.cos(segundos * 0.3 + p.f) * 0.15]}>
+          <sphereGeometry args={[0.012, 6, 4]} />
+          <meshBasicMaterial color="#fff6dc" transparent opacity={0.55} toneMapped={false} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
 const Camera: React.FC<{ cena: Cena; t: number; segundos: number }> = ({ cena, t, segundos }) => {
   const { camera, size } = useThree();
   useLayoutEffect(() => {
@@ -148,6 +175,7 @@ export const Cena3D: React.FC<{ planta: Planta; ep: Episodio; cena: Cena; quadro
       <directionalLight position={[centro[0] + L.solPos[0], L.solPos[1], centro[1] + L.solPos[2]]} intensity={L.sol} color={L.solCor} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-14} shadow-camera-right={14} shadow-camera-top={14} shadow-camera-bottom={-14} shadow-bias={-0.0005} />
       <PosProducao cena={cena} foco={focoPonto} luz={luz} />
       <Sala c={c} luz={luz} />
+      {!c.externo && <Poeira c={c} segundos={segundos} />}
       {c.objetos.map((o) => (
         <ObjetoNaCena key={o.id} o={o} base={bases[o.id]} segundos={segundos} ep={ep} centro={centro} />
       ))}
@@ -177,7 +205,7 @@ export const Cena3D: React.FC<{ planta: Planta; ep: Episodio; cena: Cena; quadro
         const assento = a.pose === "sentado" ? c.objetos.find((o) => o.id === a.assento)?.assento : undefined;
         return (
           <group key={a.id} position={[x, 0, z]} rotation={[0, rumo, 0]}>
-            <Personagem ficha={ficha} visual={visual} acao={a.acao} sentado={a.pose === "sentado"} alturaAssento={assento} segundos={segundos} andando={percorrido} velocidade={v} semente={i + cena.n} />
+            <Personagem ficha={ficha} visual={visual} acao={acaoEm(a, t)} sentado={a.pose === "sentado"} alturaAssento={assento} segundos={segundos} andando={percorrido} velocidade={v} semente={i + cena.n} />
           </group>
         );
       })}

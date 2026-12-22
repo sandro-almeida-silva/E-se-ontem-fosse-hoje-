@@ -36,6 +36,8 @@ export interface Ator {
   pose?: "em pé" | "sentado";
   assento?: string;
   acao?: string;
+  // vários gestos na mesma cena: a ação ativa é a última com t <= progresso (0 a 1)
+  sequencia?: { t: number; acao: string }[];
 }
 
 export interface PontoCamera {

@@ -9,6 +9,7 @@ Este repositório é o motor de produção dos canais de Shorts animados do Sand
 3. Crie `episodios/ep-NN/` com `roteiro.txt`, `planta.json` (de preferência gerada por `gerar-planta.py`, como no ep. 10), `episodio.json` e `EPISODIO.md`. Registre o episódio em `episodios/registro.json` e em `src/episodios.ts`.
 4. `npm run variacao -- NN` → APROVADO.
 5. `npm run validar -- episodios/ep-NN/planta.json out/ep-NN` → APROVADO. Corrija a planta, nunca afrouxe a regra.
+   Harness de qualidade (todos APROVADO antes de renderizar): `npm run membros -- episodios/ep-NN/planta.json x` (braço ou mão atravessando corpo, cabeça ou objeto, usando as mesmas poses do render) e `npm run acao -- episodios/ep-NN/planta.json` (5+ camadas de movimento por cena, ninguém parado mais de 15% do tempo, 5+ gestos por personagem, 9+ objetos por interior). Use `sequencia` nos atores para trocar de gesto durante a frase.
 6. `npm run storyboard` e olhe a imagem. `npm run prova` e olhe a folha de contato. Procure: alguém de costas no plano principal, rosto tapado, foco tapado por braço ou corpo, HUD estourando, objeto que não se lê. Todo erro novo vira checagem no validador e teste em `ferramentas/testes/`.
 7. `npm run render`, depois `npm run piscada`.
 8. Narração e trilha só com aprovação do Sandro (gastam créditos da ElevenLabs), a menos que ele tenha liberado.

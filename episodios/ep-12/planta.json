@@ -41,11 +41,24 @@
    "alturaTeto": 2.8,
    "objetos": [
     {
+     "id": "tapete",
+     "tipo": "tapete",
+     "centro": [
+      0,
+      -0.2
+     ],
+     "tamanho": [
+      3.0,
+      2.8,
+      0.02
+     ]
+    },
+    {
      "id": "mesa_borda",
      "tipo": "mesa",
      "centro": [
       0,
-      0.1
+      -0.1
      ],
      "tamanho": [
       1.2,
@@ -102,8 +115,8 @@
      "id": "sofa",
      "tipo": "banco",
      "centro": [
-      -2.0,
-      1.9
+      -1.6,
+      1.55
      ],
      "tamanho": [
       1.5,
@@ -113,22 +126,58 @@
      "assento": 0.45
     },
     {
-     "id": "quadro1",
-     "tipo": "placa",
-     "alturaReal": [
-      0.2,
-      0.7
-     ],
+     "id": "estante",
+     "tipo": "estante",
      "centro": [
-      -0.9,
-      2.45
+      -2.4,
+      2.28
      ],
      "tamanho": [
-      0.55,
-      0.04,
+      0.9,
+      0.4,
+      1.9
+     ]
+    },
+    {
+     "id": "janela",
+     "tipo": "janela",
+     "centro": [
+      -0.9,
+      2.46
+     ],
+     "tamanho": [
+      1.1,
+      0.06,
+      1.0
+     ],
+     "base": 1.0
+    },
+    {
+     "id": "relogio",
+     "tipo": "relogio",
+     "centro": [
+      0.45,
+      2.46
+     ],
+     "tamanho": [
+      0.4,
+      0.06,
       0.4
      ],
-     "base": 1.5
+     "base": 1.7
+    },
+    {
+     "id": "planta",
+     "tipo": "planta",
+     "centro": [
+      2.6,
+      1.0
+     ],
+     "tamanho": [
+      0.5,
+      0.5,
+      0.9
+     ]
     },
     {
      "id": "quadro2",
@@ -138,15 +187,15 @@
       0.7
      ],
      "centro": [
-      0.3,
-      2.45
+      1.8,
+      2.46
      ],
      "tamanho": [
       0.4,
       0.04,
-      0.5
+      0.35
      ],
-     "base": 1.35
+     "base": 1.6
     },
     {
      "id": "vaso",
@@ -206,6 +255,59 @@
       0.9
      ],
      "assento": 0.45
+    },
+    {
+     "id": "tapete_g",
+     "tipo": "tapete",
+     "centro": [
+      0,
+      0.5
+     ],
+     "tamanho": [
+      2.4,
+      2.4,
+      0.02
+     ]
+    },
+    {
+     "id": "janela_g",
+     "tipo": "janela",
+     "centro": [
+      -0.3,
+      2.46
+     ],
+     "tamanho": [
+      1.0,
+      0.06,
+      0.9
+     ],
+     "base": 1.1
+    },
+    {
+     "id": "estante_g",
+     "tipo": "estante",
+     "centro": [
+      2.0,
+      2.2
+     ],
+     "tamanho": [
+      0.8,
+      0.4,
+      1.8
+     ]
+    },
+    {
+     "id": "planta_g",
+     "tipo": "planta",
+     "centro": [
+      -2.0,
+      0.6
+     ],
+     "tamanho": [
+      0.5,
+      0.5,
+      0.9
+     ]
     },
     {
      "id": "caixas",
@@ -305,6 +407,72 @@
       0.25,
       6.5
      ]
+    },
+    {
+     "id": "burro",
+     "tipo": "burro",
+     "centro": [
+      5.5,
+      -0.5
+     ],
+     "tamanho": [
+      0.6,
+      1.5,
+      1.25
+     ]
+    },
+    {
+     "id": "banco_rua",
+     "tipo": "banco",
+     "centro": [
+      -0.2,
+      -4.8
+     ],
+     "tamanho": [
+      1.4,
+      0.45,
+      0.5
+     ],
+     "assento": 0.45
+    },
+    {
+     "id": "carroca",
+     "tipo": "carroca",
+     "centro": [
+      7.5,
+      5.5
+     ],
+     "tamanho": [
+      2.4,
+      1.2,
+      1.3
+     ]
+    },
+    {
+     "id": "caixa_rua",
+     "tipo": "caixa",
+     "centro": [
+      -0.2,
+      4.2
+     ],
+     "tamanho": [
+      0.7,
+      0.5,
+      0.45
+     ]
+    },
+    {
+     "id": "casa_fundo",
+     "tipo": "casa_terrea",
+     "centro": [
+      -4,
+      -7.3
+     ],
+     "tamanho": [
+      5,
+      2.8,
+      3.6
+     ]
     }
    ]
   }
@@ -338,7 +506,17 @@
       0.5,
       -0.9
      ],
-     "acao": "pede dinheiro"
+     "acao": "pede dinheiro",
+     "sequencia": [
+      {
+       "t": 0.45,
+       "acao": "gesticula pedindo dinheiro"
+      },
+      {
+       "t": 0.8,
+       "acao": "encolhe os braços com medo"
+      }
+     ]
     }
    ],
    "camera": {
@@ -390,15 +568,27 @@
      ],
      "pose": "sentado",
      "assento": "cadeira_zefa",
-     "acao": "pergunta e mostra o papel"
+     "acao": "pergunta e mostra o papel",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "ergue o papel dobrado e pergunta"
+      }
+     ]
     },
     {
      "id": "lari",
      "de": [
-      0.75,
-      -0.5
+      1.0,
+      -0.6
      ],
-     "acao": "recua assustada"
+     "acao": "recua assustada",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "cruza os braços emburrada"
+      }
+     ]
     }
    ],
    "camera": {
@@ -406,30 +596,30 @@
      {
       "t": 0,
       "pos": [
-       -2.25,
+       -2.125,
        1.4,
-       -2.375
+       -2.875
       ],
       "alvo": [
-       0.35,
+       0.475,
        1.0,
-       0.175
+       0.125
       ],
-      "fov": 60.9
+      "fov": 61.3
      },
      {
       "t": 1,
       "pos": [
-       -2.108,
-       1.378,
-       -2.236
+       -1.995,
+       1.38,
+       -2.725
       ],
       "alvo": [
-       0.35,
+       0.475,
        1.0,
-       0.175
+       0.125
       ],
-      "fov": 60.9
+      "fov": 61.3
      }
     ]
    }
@@ -498,7 +688,13 @@
       0.9,
       1.5
      ],
-     "acao": "pega o papel dobrado e esconde"
+     "acao": "pega o papel dobrado e esconde",
+     "sequencia": [
+      {
+       "t": 0.6,
+       "acao": "ajeita o papel atrás do porta-retrato"
+      }
+     ]
     }
    ],
    "camera": {
@@ -548,7 +744,13 @@
       0.9,
       1.5
      ],
-     "acao": "esconde o papel dobrado"
+     "acao": "esconde o papel dobrado",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "ajeita o porta-retrato"
+      }
+     ]
     }
    ],
    "visiveis": [],
@@ -599,7 +801,17 @@
       -0.9,
       -0.7
      ],
-     "acao": "ri e levanta o celular"
+     "acao": "ri e levanta o celular",
+     "sequencia": [
+      {
+       "t": 0.4,
+       "acao": "mostra a tela do celular e ri"
+      },
+      {
+       "t": 0.75,
+       "acao": "gesticula zombando"
+      }
+     ]
     },
     {
      "id": "lari",
@@ -607,7 +819,13 @@
       0.4,
       -0.8
      ],
-     "acao": "ri"
+     "acao": "ri",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "bate palmas rindo"
+      }
+     ]
     },
     {
      "id": "bia",
@@ -615,7 +833,17 @@
       1.0,
       -0.5
      ],
-     "acao": "ri"
+     "acao": "ri",
+     "sequencia": [
+      {
+       "t": 0.3,
+       "acao": "ri"
+      },
+      {
+       "t": 0.7,
+       "acao": "coça a cabeça rindo"
+      }
+     ]
     }
    ],
    "hud": [
@@ -676,7 +904,13 @@
       -0.9,
       -0.7
      ],
-     "acao": "mostra a tela do celular com 3 aplicativos"
+     "acao": "mostra a tela do celular com 3 aplicativos",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "toca na tela do celular"
+      }
+     ]
     }
    ],
    "visiveis": [],
@@ -728,7 +962,13 @@
       -0.9,
       -0.7
      ],
-     "acao": "ri da vó"
+     "acao": "ri da vó",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "gesticula zombando"
+      }
+     ]
     }
    ],
    "camera": {
@@ -778,7 +1018,17 @@
       -0.9,
       -0.7
      ],
-     "acao": "zomba da vó e gesticula"
+     "acao": "zomba da vó e gesticula",
+     "sequencia": [
+      {
+       "t": 0.35,
+       "acao": "gesticula zombando"
+      },
+      {
+       "t": 0.7,
+       "acao": "dá de ombros zombando"
+      }
+     ]
     },
     {
      "id": "lari",
@@ -786,7 +1036,13 @@
       0.4,
       -0.8
      ],
-     "acao": "ri"
+     "acao": "ri",
+     "sequencia": [
+      {
+       "t": 0.4,
+       "acao": "bate palmas rindo"
+      }
+     ]
     },
     {
      "id": "bia",
@@ -794,7 +1050,13 @@
       1.0,
       -0.5
      ],
-     "acao": "ri"
+     "acao": "ri",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "dá risada"
+      }
+     ]
     }
    ],
    "camera": {
@@ -845,7 +1107,13 @@
       -0.9,
       -0.7
      ],
-     "acao": "zomba falando"
+     "acao": "zomba falando",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "gesticula zombando"
+      }
+     ]
     }
    ],
    "hud": [
@@ -908,7 +1176,13 @@
      ],
      "pose": "sentado",
      "assento": "cadeira_zefa",
-     "acao": "borda em silêncio"
+     "acao": "borda em silêncio",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "borda e balança a cabeça"
+      }
+     ]
     },
     {
      "id": "davi",
@@ -916,7 +1190,13 @@
       -0.9,
       -0.7
      ],
-     "acao": "zomba falando"
+     "acao": "zomba falando",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "dá de ombros zombando"
+      }
+     ]
     }
    ],
    "camera": {
@@ -968,7 +1248,13 @@
      ],
      "pose": "sentado",
      "assento": "cadeira_zefa",
-     "acao": "borda uma toalha"
+     "acao": "borda uma toalha",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "borda e ri baixinho"
+      }
+     ]
     },
     {
      "id": "davi",
@@ -976,7 +1262,13 @@
       -1.1,
       -0.9
      ],
-     "acao": "ri"
+     "acao": "ri",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "coça a cabeça"
+      }
+     ]
     },
     {
      "id": "lari",
@@ -984,7 +1276,13 @@
       1.2,
       -0.8
      ],
-     "acao": "ri"
+     "acao": "ri",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "dá de ombros"
+      }
+     ]
     }
    ],
    "camera": {
@@ -1036,7 +1334,13 @@
      ],
      "pose": "sentado",
      "assento": "cadeira_zefa",
-     "acao": "borda uma toalha"
+     "acao": "borda uma toalha",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "borda e puxa a linha"
+      }
+     ]
     }
    ],
    "visiveis": [],
@@ -1098,7 +1402,17 @@
       -0.8,
       -0.7
      ],
-     "acao": "faz um Pix com um toque no celular"
+     "acao": "faz um Pix com um toque no celular",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "confirma o Pix no celular"
+      },
+      {
+       "t": 0.8,
+       "acao": "levanta o celular e vibra"
+      }
+     ]
     },
     {
      "id": "bia",
@@ -1106,7 +1420,13 @@
       0.5,
       -0.8
      ],
-     "acao": "olha"
+     "acao": "olha",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "aplaude"
+      }
+     ]
     }
    ],
    "camera": {
@@ -1207,7 +1527,13 @@
       -1.0,
       -0.7
      ],
-     "acao": "levanta o celular e vibra"
+     "acao": "levanta o celular e vibra",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "levanta o celular e vibra"
+      }
+     ]
     },
     {
      "id": "lari",
@@ -1233,7 +1559,13 @@
      ],
      "pose": "sentado",
      "assento": "cadeira_zefa",
-     "acao": "borda em silêncio"
+     "acao": "borda em silêncio",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "borda sem levantar os olhos"
+      }
+     ]
     }
    ],
    "camera": {
@@ -1329,7 +1661,13 @@
      ],
      "pose": "sentado",
      "assento": "cadeira_zefa",
-     "acao": "lê a mensagem no celular"
+     "acao": "lê a mensagem no celular",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "lê a mensagem no celular e franze a testa"
+      }
+     ]
     }
    ],
    "hud": [
@@ -1392,7 +1730,13 @@
      ],
      "pose": "sentado",
      "assento": "cadeira_zefa",
-     "acao": "lê a mensagem no celular"
+     "acao": "lê a mensagem no celular",
+     "sequencia": [
+      {
+       "t": 0.6,
+       "acao": "rola a tela do celular"
+      }
+     ]
     }
    ],
    "visiveis": [],
@@ -1445,7 +1789,13 @@
      ],
      "pose": "sentado",
      "assento": "cadeira_g",
-     "acao": "digita as mensagens"
+     "acao": "digita as mensagens",
+     "sequencia": [
+      {
+       "t": 0.55,
+       "acao": "esfrega as mãos rindo"
+      }
+     ]
     }
    ],
    "camera": {
@@ -1495,7 +1845,13 @@
       -0.8,
       -0.7
      ],
-     "acao": "lê a mensagem no celular"
+     "acao": "lê a mensagem no celular",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "toca na tela do celular"
+      }
+     ]
     },
     {
      "id": "zefa",
@@ -1505,7 +1861,13 @@
      ],
      "pose": "sentado",
      "assento": "cadeira_zefa",
-     "acao": "borda em silêncio"
+     "acao": "borda em silêncio",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "borda e olha de lado"
+      }
+     ]
     }
    ],
    "camera": {
@@ -1606,7 +1968,13 @@
       -0.8,
       -0.7
      ],
-     "acao": "tremendo digita a senha do Pix"
+     "acao": "tremendo digita a senha do Pix",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "tremendo toca no botão do Pix"
+      }
+     ]
     }
    ],
    "hud": [
@@ -1668,7 +2036,13 @@
       -0.8,
       -0.7
      ],
-     "acao": "pálido e tremendo"
+     "acao": "pálido e tremendo",
+     "sequencia": [
+      {
+       "t": 0.4,
+       "acao": "gesticula espantado"
+      }
+     ]
     }
    ],
    "camera": {
@@ -1774,7 +2148,13 @@
       -0.2,
       -0.8
      ],
-     "acao": "segura a mão do neto"
+     "acao": "segura a mão do neto",
+     "sequencia": [
+      {
+       "t": 0.7,
+       "acao": "ergue o papel dobrado"
+      }
+     ]
     },
     {
      "id": "davi",
@@ -1782,7 +2162,13 @@
       -0.8,
       -0.8
      ],
-     "acao": "tremendo digita a senha do Pix"
+     "acao": "tremendo digita a senha do Pix",
+     "sequencia": [
+      {
+       "t": 0.7,
+       "acao": "tremendo recua o celular"
+      }
+     ]
     }
    ],
    "camera": {
@@ -1936,7 +2322,13 @@
      ],
      "pose": "sentado",
      "assento": "cadeira_g",
-     "acao": "tremendo de susto lê a pergunta"
+     "acao": "tremendo de susto lê a pergunta no celular",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "gesticula em pânico"
+      }
+     ]
     }
    ],
    "hud": [
@@ -1999,7 +2391,13 @@
      ],
      "pose": "sentado",
      "assento": "cadeira_g",
-     "acao": "trava e larga o celular"
+     "acao": "trava e larga o celular",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "esfrega o rosto"
+      }
+     ]
     }
    ],
    "visiveis": [],
@@ -2050,7 +2448,13 @@
       -0.2,
       -0.8
      ],
-     "acao": "lê o chat sem resposta"
+     "acao": "lê o chat sem resposta",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "dá de ombros"
+      }
+     ]
     },
     {
      "id": "davi",
@@ -2058,7 +2462,13 @@
       -0.9,
       -0.8
      ],
-     "acao": "respira aliviado"
+     "acao": "respira aliviado",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "agradece juntando as mãos"
+      }
+     ]
     }
    ],
    "camera": {
@@ -2108,7 +2518,17 @@
       -0.2,
       -0.8
      ],
-     "acao": "fala e ergue o papel"
+     "acao": "fala e ergue o papel",
+     "sequencia": [
+      {
+       "t": 0.35,
+       "acao": "ergue o papel dobrado"
+      },
+      {
+       "t": 0.7,
+       "acao": "gesticula explicando"
+      }
+     ]
     },
     {
      "id": "davi",
@@ -2116,7 +2536,13 @@
       -1.0,
       -0.8
      ],
-     "acao": "ouve de olhos arregalados"
+     "acao": "ouve de olhos arregalados",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "coça a cabeça"
+      }
+     ]
     },
     {
      "id": "lari",
@@ -2124,7 +2550,13 @@
       0.7,
       -0.7
      ],
-     "acao": "olha"
+     "acao": "olha",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "dá de ombros"
+      }
+     ]
     }
    ],
    "hud": [
@@ -2186,7 +2618,13 @@
       -0.2,
       -0.8
      ],
-     "acao": "explica falando"
+     "acao": "explica falando",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "gesticula explicando"
+      }
+     ]
     }
    ],
    "camera": {
@@ -2236,7 +2674,13 @@
       -0.2,
       -0.8
      ],
-     "acao": "liga para o número antigo no celular"
+     "acao": "liga para o número antigo no celular",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "toca na tela do celular e liga"
+      }
+     ]
     },
     {
      "id": "davi",
@@ -2244,7 +2688,13 @@
       -1.0,
       -0.8
      ],
-     "acao": "olha"
+     "acao": "olha",
+     "sequencia": [
+      {
+       "t": 0.6,
+       "acao": "gesticula espantado"
+      }
+     ]
     }
    ],
    "hud": [
@@ -2356,7 +2806,13 @@
       -0.9,
       -0.8
      ],
-     "acao": "pede o papel emprestado falando"
+     "acao": "pede o papel emprestado falando",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "gesticula pedindo"
+      }
+     ]
     },
     {
      "id": "zefa",
@@ -2364,7 +2820,13 @@
       0.0,
       -0.8
      ],
-     "acao": "dá o papel"
+     "acao": "dá o papel",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "dá o papel e sorri"
+      }
+     ]
     }
    ],
    "camera": {
@@ -2414,7 +2876,13 @@
       -0.9,
       -0.8
      ],
-     "acao": "cola o papel atrás do celular"
+     "acao": "cola o papel atrás do celular",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "alisa o papel colado"
+      }
+     ]
     }
    ],
    "visiveis": [],
@@ -2467,7 +2935,13 @@
      ],
      "pose": "sentado",
      "assento": "cadeira_zefa",
-     "acao": "borda sorrindo"
+     "acao": "borda sorrindo",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "borda e sorri"
+      }
+     ]
     },
     {
      "id": "davi",
@@ -2475,7 +2949,13 @@
       -1.0,
       -0.8
      ],
-     "acao": "mostra o papel colado no celular"
+     "acao": "mostra o papel colado no celular",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "cola o papel atrás do celular"
+      }
+     ]
     },
     {
      "id": "lari",
@@ -2483,7 +2963,13 @@
       0.5,
       -0.9
      ],
-     "acao": "cola o papel atrás do celular"
+     "acao": "cola o papel atrás do celular",
+     "sequencia": [
+      {
+       "t": 0.4,
+       "acao": "mostra o papel colado"
+      }
+     ]
     },
     {
      "id": "bia",
@@ -2491,7 +2977,13 @@
       1.2,
       -0.7
      ],
-     "acao": "cola o papel atrás do celular"
+     "acao": "cola o papel atrás do celular",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "dá risada"
+      }
+     ]
     }
    ],
    "camera": {

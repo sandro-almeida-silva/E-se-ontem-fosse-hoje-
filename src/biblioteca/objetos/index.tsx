@@ -91,6 +91,94 @@ const Burro: React.FC<ObjetoProps> = ({ tam, segundos }) => {
   );
 };
 
+// ---- Objetos de vida da sala (ep. 12): janela com feixe de sol, relógio, tapete, estante, planta ----
+const Janela: React.FC<ObjetoProps> = ({ tam, segundos }) => {
+  const [w, d, h] = tam;
+  const bal = Math.sin(segundos * 1.3) * 0.03;
+  return (
+    <group>
+      <Bloco tam={[w + 0.1, h + 0.1, d]} pos={[0, h / 2, 0]} cor={PALETA.madeiraEscura} linha={0.012} />
+      <mesh position={[0, h / 2, -d / 2 - 0.004]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[w, h]} />
+        <meshBasicMaterial color="#bfe3ff" toneMapped={false} />
+      </mesh>
+      <Bloco tam={[0.04, h, 0.04]} pos={[0, h / 2, -d / 2 - 0.01]} cor={PALETA.madeiraEscura} linha={0.006} />
+      <Bloco tam={[w, 0.04, 0.04]} pos={[0, h / 2, -d / 2 - 0.01]} cor={PALETA.madeiraEscura} linha={0.006} />
+      {/* cortinas que balançam */}
+      {[-1, 1].map((l) => (
+        <mesh key={l} position={[l * (w / 2 + 0.02) + bal * l, h / 2 + 0.05, -d / 2 - 0.05]}>
+          <boxGeometry args={[0.22, h + 0.2, 0.03]} />
+          <meshToonMaterial color="#d9534f" />
+        </mesh>
+      ))}
+      {/* feixe de sol entrando pela janela (aditivo, translúcido) */}
+      <mesh position={[0, h * 0.2, -1.4]} rotation={[0.55, 0, 0]}>
+        <boxGeometry args={[w * 0.9, 0.01, 3.2]} />
+        <meshBasicMaterial color="#fff1c2" transparent opacity={0.16} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+};
+
+const Relogio: React.FC<ObjetoProps> = ({ tam, segundos }) => {
+  const r = tam[0] / 2;
+  return (
+    <group position={[0, tam[2] / 2, 0]}>
+      <Peca geo="cilindro" args={[r, r, 0.05]} rot={[Math.PI / 2, 0, 0]} cor="#f6f0df" contorno={1.4} />
+      <group position={[0, 0, -0.03]} rotation={[0, 0, -segundos * 0.5]}>
+        <Peca geo="caixa" args={[0.015, r * 0.8, 0.01]} pos={[0, r * 0.4, 0]} cor="#1d1612" contorno={0} />
+      </group>
+      <group position={[0, 0, -0.03]} rotation={[0, 0, -segundos * 0.04]}>
+        <Peca geo="caixa" args={[0.025, r * 0.55, 0.01]} pos={[0, r * 0.27, 0]} cor="#1d1612" contorno={0} />
+      </group>
+    </group>
+  );
+};
+
+const Tapete: React.FC<ObjetoProps> = ({ tam, cor }) => {
+  const [w, d, h] = tam;
+  return (
+    <group>
+      <Bloco tam={[w, h, d]} pos={[0, h / 2, 0]} cor={cor ?? "#b5473a"} linha={0.006} />
+      <Bloco tam={[w * 0.86, h * 1.4, d * 0.86]} pos={[0, h / 2, 0]} cor="#e8c27a" linha={0.004} />
+      <Bloco tam={[w * 0.6, h * 1.8, d * 0.6]} pos={[0, h / 2, 0]} cor="#3f7f8a" linha={0.004} />
+    </group>
+  );
+};
+
+const Estante: React.FC<ObjetoProps> = ({ tam }) => {
+  const [w, d, h] = tam;
+  const cores = ["#c0392b", "#2e86c1", "#f1c40f", "#27ae60", "#8e44ad", "#e67e22"];
+  return (
+    <group>
+      <Bloco tam={[w, h, d]} pos={[0, h / 2, 0]} cor={PALETA.madeiraEscura} />
+      {[0.2, 0.45, 0.7, 0.92].map((f, k) => (
+        <group key={k} position={[0, h * f, -d / 2 - 0.005]}>
+          <Bloco tam={[w * 0.92, 0.03, d * 0.9]} pos={[0, -0.12, d / 2]} cor={PALETA.madeira} linha={0.006} />
+          {Array.from({ length: 7 }).map((_, i) => (
+            <Bloco key={i} tam={[0.05, 0.16 + ((i * 7 + k) % 3) * 0.03, 0.18]} pos={[-w * 0.38 + i * (w * 0.76) / 6, 0, d / 2]} cor={cores[(i + k) % cores.length]} linha={0.005} />
+          ))}
+        </group>
+      ))}
+    </group>
+  );
+};
+
+const PlantaVaso: React.FC<ObjetoProps> = ({ tam, segundos }) => {
+  const [w, , h] = tam;
+  const bal = Math.sin(segundos * 1.1) * 0.05;
+  return (
+    <group>
+      <Peca geo="cilindro" args={[w * 0.38, w * 0.28, h * 0.35]} pos={[0, h * 0.175, 0]} cor="#b8643a" contorno={1.2} />
+      <group position={[0, h * 0.35, 0]} rotation={[0, 0, bal]}>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <Peca key={i} geo="esfera" args={[w * 0.28]} pos={[Math.sin(i * 1.7) * w * 0.3, h * (0.2 + i * 0.11), Math.cos(i * 1.7) * w * 0.3]} esc={[1, 1.5, 0.35]} rot={[0, i * 1.3, 0.4 * Math.sin(i)]} cor={i % 2 ? "#3f9a4a" : "#2f7d3c"} contorno={0.8} />
+        ))}
+      </group>
+    </group>
+  );
+};
+
 const Mesa: React.FC<ObjetoProps> = ({ tam, cor }) => {
   const [w, d, h] = tam;
   return (
@@ -457,6 +545,11 @@ export const OBJETOS: Record<string, React.FC<any>> = {
   fogao_lenha: FogaoLenha,
   freezer: Freezer,
   poste: Poste,
+  janela: Janela,
+  relogio: Relogio,
+  tapete: Tapete,
+  estante: Estante,
+  planta: PlantaVaso,
 };
 
 export const componenteDoTipo = (tipo?: string): React.FC<any> => (tipo && OBJETOS[tipo]) || Generico;

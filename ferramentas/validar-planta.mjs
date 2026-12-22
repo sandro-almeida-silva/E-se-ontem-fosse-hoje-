@@ -45,7 +45,7 @@ const ALTURAS = {
   filtro_barro: [0.35, 0.6], pote: [0.2, 0.7], moringa: [0.25, 0.45], caixa: [0.2, 0.8],
   barril: [0.8, 1.0], carroca: [1.0, 1.6], carro: [1.4, 1.65], bicicleta: [0.95, 1.15],
   poste: [4.0, 9.0], casa_terrea: [3.0, 4.5], muro: [1.0, 2.5], computador: [0.3, 0.55],
-  panela: [0.15, 0.45], lata: [0.3, 0.7], freezer: [0.8, 0.95],
+  panela: [0.15, 0.45], janela: [0.8, 1.6], relogio: [0.2, 0.5], tapete: [0.005, 0.04], planta: [0.3, 1.3], lata: [0.3, 0.7], freezer: [0.8, 0.95],
   ar_condicionado: [0.25, 0.35], ventilador_pe: [1.0, 1.5], lampiao: [0.25, 0.45],
 };
 // Assento: altura do topo do assento (onde a pessoa senta)
@@ -198,6 +198,7 @@ for (const [cid, c] of Object.entries(planta.cenarios || {})) {
     for (let j = i + 1; j < lista.length; j++) {
       const a = lista[i], b = lista[j];
       if (a.apoio === b.id || b.apoio === a.id) continue;
+      if (a.tipo === "tapete" || b.tipo === "tapete") continue; // piso: gente e móveis ficam por cima
       if (a.parede && b.parede) continue;
       const pxz = penetracaoXZ(a, b), py = sobreposicaoY(a, b);
       if (pxz > TOL && py > TOL)
@@ -270,7 +271,7 @@ for (const cena of planta.cenas || []) {
         ja.add("lim"); erro(onde, `"${a.id}" ${quando} sai ${c.interno ? "da sala (entra na parede)" : "do cenário"} em (${x.toFixed(2)}, ${z.toFixed(2)}).`);
       }
       for (const b of caixas) {
-        if (ja.has(b.id) || b.id === a.assento) continue;
+        if (ja.has(b.id) || b.id === a.assento || b.tipo === "tapete") continue;
         const corpo = { y0: a.base, y1: a.base + a.altura };
         if (sobreposicaoY(corpo, b) <= TOL) continue;
         const d = distXZ(b, x, z);

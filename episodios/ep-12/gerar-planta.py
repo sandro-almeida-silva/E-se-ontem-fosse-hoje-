@@ -4,13 +4,17 @@ import json, math, os
 def sala_zefa(papel=True):
     """Sala da Dona Zefa. Câmera sempre do lado -z (quem senta olha para -z)."""
     return {"limites": {"x": [-3, 3], "z": [-7.0, 2.5]}, "alturaTeto": 2.8, "objetos": [
-        {"id": "mesa_borda", "tipo": "mesa", "centro": [0, 0.1], "tamanho": [1.2, 0.8, 0.76]},
+        {"id": "tapete", "tipo": "tapete", "centro": [0, -0.2], "tamanho": [3.0, 2.8, 0.02]},
+        {"id": "mesa_borda", "tipo": "mesa", "centro": [0, -0.1], "tamanho": [1.2, 0.8, 0.76]},
         {"id": "cadeira_zefa", "tipo": "cadeira", "centro": [0, 0.8], "tamanho": [0.45, 0.45, 0.9], "assento": 0.45},
         {"id": "aparador", "tipo": "balcao", "centro": [1.8, 2.1], "tamanho": [1.2, 0.5, 0.95]},
         {"id": "porta_retrato", "tipo": "placa", "alturaReal": [0.2, 0.5], "centro": [1.8, 2.1], "tamanho": [0.5, 0.04, 0.3], "sobre": "aparador"},
-        {"id": "sofa", "tipo": "banco", "centro": [-2.0, 1.9], "tamanho": [1.5, 0.55, 0.5], "assento": 0.45},
-        {"id": "quadro1", "tipo": "placa", "alturaReal": [0.2, 0.7], "centro": [-0.9, 2.45], "tamanho": [0.55, 0.04, 0.4], "base": 1.5},
-        {"id": "quadro2", "tipo": "placa", "alturaReal": [0.2, 0.7], "centro": [0.3, 2.45], "tamanho": [0.4, 0.04, 0.5], "base": 1.35},
+        {"id": "sofa", "tipo": "banco", "centro": [-1.6, 1.55], "tamanho": [1.5, 0.55, 0.5], "assento": 0.45},
+        {"id": "estante", "tipo": "estante", "centro": [-2.4, 2.28], "tamanho": [0.9, 0.4, 1.9]},
+        {"id": "janela", "tipo": "janela", "centro": [-0.9, 2.46], "tamanho": [1.1, 0.06, 1.0], "base": 1.0},
+        {"id": "relogio", "tipo": "relogio", "centro": [0.45, 2.46], "tamanho": [0.4, 0.06, 0.4], "base": 1.7},
+        {"id": "planta", "tipo": "planta", "centro": [2.6, 1.0], "tamanho": [0.5, 0.5, 0.9]},
+        {"id": "quadro2", "tipo": "placa", "alturaReal": [0.2, 0.7], "centro": [1.8, 2.46], "tamanho": [0.4, 0.04, 0.35], "base": 1.6},
         {"id": "vaso", "tipo": "pote", "alturaReal": [0.2, 0.7], "centro": [-2.7, 0.4], "tamanho": [0.4, 0.4, 0.5]},
     ]}
 
@@ -18,6 +22,10 @@ def quarto_golpista():
     return {"limites": {"x": [-2.5, 2.5], "z": [-2.5, 2.5]}, "alturaTeto": 2.8, "objetos": [
         {"id": "mesa_g", "tipo": "mesa", "centro": [0, 0.2], "tamanho": [1.4, 0.7, 0.76]},
         {"id": "cadeira_g", "tipo": "cadeira", "centro": [0, 0.9], "tamanho": [0.45, 0.45, 0.9], "assento": 0.45},
+        {"id": "tapete_g", "tipo": "tapete", "centro": [0, 0.5], "tamanho": [2.4, 2.4, 0.02]},
+        {"id": "janela_g", "tipo": "janela", "centro": [-0.3, 2.46], "tamanho": [1.0, 0.06, 0.9], "base": 1.1},
+        {"id": "estante_g", "tipo": "estante", "centro": [2.0, 2.2], "tamanho": [0.8, 0.4, 1.8]},
+        {"id": "planta_g", "tipo": "planta", "centro": [-2.0, 0.6], "tamanho": [0.5, 0.5, 0.9]},
         {"id": "caixas", "tipo": "caixa", "centro": [-1.8, 2.0], "tamanho": [0.8, 0.6, 0.6]},
         {"id": "aviso_g", "tipo": "placa", "alturaReal": [0.2, 0.7], "centro": [1.2, 2.45], "tamanho": [0.95, 0.04, 0.4], "base": 1.3},
         {"id": "lampiao_g", "tipo": "lampiao", "centro": [-0.5, 0.2], "tamanho": [0.18, 0.18, 0.35], "sobre": "mesa_g"},
@@ -38,6 +46,11 @@ planta = {
             {"id": "casa_zefa", "tipo": "casa_terrea", "centro": [-4, -2], "tamanho": [5, 6, 3.6]},
             {"id": "casa_vizinha", "tipo": "casa_terrea", "centro": [-4, 6], "tamanho": [5, 6, 3.6]},
             {"id": "poste", "tipo": "poste", "centro": [1.5, 1.5], "tamanho": [0.25, 0.25, 6.5]},
+            {"id": "burro", "tipo": "burro", "centro": [5.5, -0.5], "tamanho": [0.6, 1.5, 1.25]},
+            {"id": "banco_rua", "tipo": "banco", "centro": [-0.2, -4.8], "tamanho": [1.4, 0.45, 0.5], "assento": 0.45},
+            {"id": "carroca", "tipo": "carroca", "centro": [7.5, 5.5], "tamanho": [2.4, 1.2, 1.3]},
+            {"id": "caixa_rua", "tipo": "caixa", "centro": [-0.2, 4.2], "tamanho": [0.7, 0.5, 0.45]},
+            {"id": "casa_fundo", "tipo": "casa_terrea", "centro": [-4, -7.3], "tamanho": [5, 2.8, 3.6]},
         ]},
     },
     "cenas": [],
@@ -167,7 +180,7 @@ cena(frase=1, cenario="sala", escala="aberto", duracao=3.0, principal="zefa",
      atores=[zefa_sent("borda uma toalha"), {"id": "lari", "de": [0.9, -0.9], "ate": [0.5, -0.9], "acao": "pede dinheiro"}],
      camera=push([1.6, 1.7, -2.2], [0.0, 1.0, 0.3], 56, 0.4))
 cena(frase=1, cenario="sala", escala="medio", duracao=2.2, principal="zefa", lado=-2.6,
-     atores=[zefa_sent("pergunta e mostra o papel"), {"id": "lari", "de": [0.75, -0.5], "acao": "recua assustada"}],
+     atores=[zefa_sent("pergunta e mostra o papel"), {"id": "lari", "de": [1.0, -0.6], "acao": "recua assustada"}],
      camera=push([0.0, 1.4, -1.5], [0.2, 1.0, 0.5], 50, 0.2))
 cena(frase=1, cenario="sala", escala="detalhe", foco="porta_retrato", duracao=2.0, atores=[], objetosVisiveis=["aparador", "porta_retrato"],
      camera=push([1.8, 1.5, -0.3], [1.8, 1.1, 2.1], 42, 0.15))
@@ -256,7 +269,7 @@ cena(frase=10, cenario="sala", escala="detalhe", foco="maos:zefa", duracao=2.0,
      camera=push([1.4, 1.4, -1.4], [-0.2, 1.2, -0.8], 34, 0.1))
 # F11 ---------------------------------------------------------------
 cena(frase=11, cenario="golpista", escala="medio", duracao=2.6, principal="golpista",
-     atores=[{"id": "golpista", "de": [0, 0.9], "pose": "sentado", "assento": "cadeira_g", "acao": "tremendo de susto lê a pergunta"}],
+     atores=[{"id": "golpista", "de": [0, 0.9], "pose": "sentado", "assento": "cadeira_g", "acao": "tremendo de susto lê a pergunta no celular"}],
      hud=hud("golpe"), camera=push([-0.7, 1.4, -1.5], [0.0, 1.05, 0.9], 50, 0.2))
 cena(frase=11, cenario="golpista", escala="detalhe", foco="maos:golpista", duracao=2.0,
      atores=[{"id": "golpista", "de": [0, 0.9], "pose": "sentado", "assento": "cadeira_g", "acao": "trava e larga o celular"}], visiveis=[],
@@ -289,6 +302,45 @@ cena(frase=14, cenario="sala", escala="detalhe", foco="maos:davi", duracao=2.4,
 cena(frase=15, cenario="sala", escala="aberto", duracao=5.4, principal="zefa",
      atores=[zefa_sent("borda sorrindo"), {"id": "davi", "de": [-1.0, -0.8], "acao": "mostra o papel colado no celular"}, {"id": "lari", "de": [0.5, -0.9], "acao": "cola o papel atrás do celular"}, {"id": "bia", "de": [1.2, -0.7], "acao": "cola o papel atrás do celular"}],
      camera=pull([0.6, 1.5, -1.9], [0.0, 1.0, -0.2], 56, 0.5))
+
+
+# ---------- sequências de ações: ninguém fica parado enquanto a narração acontece ----------
+SEQ = {
+ 1: {"lari": [(0.45, "gesticula pedindo dinheiro"), (0.8, "encolhe os braços com medo")]},
+ 2: {"zefa": [(0.5, "ergue o papel dobrado e pergunta")], "lari": [(0.5, "cruza os braços emburrada")]},
+ 4: {"zefa": [(0.6, "ajeita o papel atrás do porta-retrato")]},
+ 5: {"zefa": [(0.5, "ajeita o porta-retrato")]},
+ 6: {"davi": [(0.4, "mostra a tela do celular e ri"), (0.75, "gesticula zombando")], "lari": [(0.5, "bate palmas rindo")], "bia": [(0.3, "ri"), (0.7, "coça a cabeça rindo")]},
+ 7: {"davi": [(0.5, "toca na tela do celular")]},
+ 8: {"davi": [(0.5, "gesticula zombando")]},
+ 9: {"davi": [(0.35, "gesticula zombando"), (0.7, "dá de ombros zombando")], "lari": [(0.4, "bate palmas rindo")], "bia": [(0.5, "dá risada")]},
+ 10: {"davi": [(0.5, "gesticula zombando")]},
+ 11: {"zefa": [(0.5, "borda e balança a cabeça")], "davi": [(0.5, "dá de ombros zombando")]},
+ 12: {"zefa": [(0.5, "borda e ri baixinho")], "davi": [(0.5, "coça a cabeça")], "lari": [(0.5, "dá de ombros")]},
+ 13: {"zefa": [(0.5, "borda e puxa a linha")]},
+ 14: {"davi": [(0.5, "confirma o Pix no celular"), (0.8, "levanta o celular e vibra")], "bia": [(0.5, "aplaude")]},
+ 16: {"zefa": [(0.5, "borda sem levantar os olhos")], "davi": [(0.5, "levanta o celular e vibra")]},
+ 18: {"zefa": [(0.5, "lê a mensagem no celular e franze a testa")]},
+ 19: {"zefa": [(0.6, "rola a tela do celular")]},
+ 20: {"golpista": [(0.55, "esfrega as mãos rindo")]},
+ 21: {"davi": [(0.5, "toca na tela do celular")], "zefa": [(0.5, "borda e olha de lado")]},
+ 23: {"davi": [(0.5, "tremendo toca no botão do Pix")]},
+ 26: {"zefa": [(0.7, "ergue o papel dobrado")], "davi": [(0.7, "tremendo recua o celular")]},
+ 24: {"davi": [(0.4, "gesticula espantado")]},
+ 29: {"golpista": [(0.5, "gesticula em pânico")]},
+ 30: {"golpista": [(0.5, "esfrega o rosto")]},
+ 31: {"davi": [(0.5, "agradece juntando as mãos")], "zefa": [(0.5, "dá de ombros")]},
+ 32: {"zefa": [(0.35, "ergue o papel dobrado"), (0.7, "gesticula explicando")], "davi": [(0.5, "coça a cabeça")], "lari": [(0.5, "dá de ombros")]},
+ 33: {"zefa": [(0.5, "gesticula explicando")]},
+ 34: {"zefa": [(0.5, "toca na tela do celular e liga")], "davi": [(0.6, "gesticula espantado")]},
+ 36: {"davi": [(0.5, "gesticula pedindo")], "zefa": [(0.5, "dá o papel e sorri")]},
+ 37: {"davi": [(0.5, "alisa o papel colado")]},
+ 38: {"zefa": [(0.5, "borda e sorri")], "davi": [(0.5, "cola o papel atrás do celular")], "lari": [(0.4, "mostra o papel colado")], "bia": [(0.5, "dá risada")]},
+}
+for _n, _d in SEQ.items():
+    for _a in C[_n - 1]["atores"]:
+        if _a["id"] in _d:
+            _a["sequencia"] = [{"t": t, "acao": ac} for t, ac in _d[_a["id"]]]
 
 for _n in (2, 6, 9, 11, 26, 32):
     C[_n - 1]["escala"] = "aberto"

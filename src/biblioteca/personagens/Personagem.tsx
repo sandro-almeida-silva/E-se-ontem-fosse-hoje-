@@ -3,6 +3,7 @@
 import React from "react";
 import type { FichaPersonagem, Visual } from "../../nucleo/planta";
 import { Peca, PALETA } from "../estilo";
+import { gestoDe, objetoNaMao, bracosDe, type Gesto } from "./poses";
 
 export interface PersonagemProps {
   ficha: FichaPersonagem;
@@ -16,43 +17,8 @@ export interface PersonagemProps {
   semente: number;
 }
 
-type Gesto = "aplaude" | "bordar" | "digitar" | "apontar" | "esfregar" | "erguer" | "ouvido" | "pegar" | "rir" | "bracos_cruzados" | "dar" | "correr" | "celular" | "servir" | "parado";
-
-function gestoDe(acao = ""): Gesto {
-  const a = acao.toLowerCase();
-  if (/aplaude|comemora|vibra/.test(a)) return "aplaude";
-  if (/borda|costura|agulha|croch/.test(a)) return "bordar";
-  if (/digita|toca na tela|aperta o bot|paga|pix|rola a tela|escreve/.test(a)) return "digitar";
-  if (/aponta|mostra o papel|ergue o papel/.test(a)) return "apontar";
-  if (/esfreg|escova|lixa|mexe/.test(a)) return "esfregar";
-  if (/ouvido|unha|bate/.test(a)) return "ouvido";
-  if (/ergue|contra o|gira|levanta/.test(a)) return "erguer";
-  if (/corre|dispara/.test(a)) return "correr";
-  if (/cruza/.test(a)) return "bracos_cruzados";
-  if (/\bri(ndo|r)?\b|gargalh/.test(a)) return "rir";
-  if (/celular|foto/.test(a)) return "celular";
-  if (/dá|da um|oferece/.test(a)) return "dar";
-  if (/serve|despeja/.test(a)) return "servir";
-  if (/pega|arruma|empilha|tira|abre|pousa|troca|joga|solta|leva|separa/.test(a)) return "pegar";
-  return "parado";
-}
-
-function objetoNaMao(acao = ""): "garrafa" | "pao" | "caixinha" | "escova" | "carne" | "lanterna" | "celular" | "papel" | "bordado" | null {
-  const a = acao.toLowerCase();
-  if (/celular|pix|digita|tela|foto|mensagem/.test(a)) return "celular";
-  if (/papel|pergunta/.test(a)) return "papel";
-  if (/borda|toalha|croch/.test(a)) return "bordado";
-  if (/carne|escumadeira|prato/.test(a)) return "carne";
-  if (/lanterna/.test(a)) return "lanterna";
-  if (/pão|pao/.test(a)) return "pao";
-  if (/caixinha/.test(a)) return "caixinha";
-  if (/escova/.test(a)) return "escova";
-  if (/garrafa|vazia|trincad|leite|vidro/.test(a)) return "garrafa";
-  return null;
-}
-
 const Braco: React.FC<{ lado: 1 | -1; ombro: [number, number, number]; comp: number; rot: [number, number, number]; cor: string; pele: string; mao?: React.ReactNode }> = ({ ombro, comp, rot, cor, mao }) => (
-  <group position={ombro} rotation={rot}>
+  <group position={ombro} rotation={[rot[0], rot[1], -rot[2]]}>
     {/* braço de traço único, como nos eps. 1 a 8 */}
     <Peca geo="capsula" args={[comp * 0.05, comp * 0.85]} pos={[0, -comp * 0.47, 0]} cor={cor} contorno={2.5} />
     <group position={[0, -comp * 0.95, 0]}>
@@ -101,23 +67,7 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
   const ombroY = troncoA * 0.86;
 
   // braços: rotação [x (frente/trás), y, z (abrir)]
-  let bE: [number, number, number] = [-passo * 0.8 + Math.sin(s * 1.3) * 0.04, 0, 0.12];
-  let bD: [number, number, number] = [passo * 0.8 + Math.sin(s * 1.1 + 1) * 0.04, 0, -0.12];
-  if (gesto === "aplaude") { const ap = Math.abs(Math.sin(s * 8)); bE = [-1.3, -0.15 + ap * 0.5, 0.2 + ap * 0.2]; bD = [-1.3, 0.15 - ap * 0.5, -0.2 - ap * 0.2]; }
-  if (gesto === "bordar") { bE = [-1.0 + Math.sin(s * 3) * 0.05, 0.5, 0.35]; bD = [-1.05 + Math.sin(s * 5) * 0.22, -0.5, -0.35]; }
-  if (gesto === "digitar") { bE = [-1.25, 0.45, 0.35]; bD = [-1.15 + Math.sin(s * 9) * 0.12, -0.2, -0.3]; }
-  if (gesto === "apontar") bD = [-2.0, 0, -0.3 + Math.sin(s * 2) * 0.05];
-  if (gesto === "esfregar") bD = [-1.1 + Math.sin(s * 11) * 0.18, 0.3, -0.25 + Math.cos(s * 11) * 0.12];
-  if (gesto === "esfregar") bE = [-1.0, -0.3, 0.3];
-  if (gesto === "erguer") bD = [-2.3 + Math.sin(s * 1.5) * 0.08, 0, -0.2];
-  if (gesto === "ouvido") bD = [-0.35, 0, 2.75 + Math.sin(s * 9) * 0.04];
-  if (gesto === "pegar") bD = [-0.8 - Math.max(0, Math.sin(s * 1.6)) * 0.5, 0, -0.15];
-  if (gesto === "dar") bD = [-1.4 + Math.sin(s * 2) * 0.1, 0, -0.1];
-  if (gesto === "servir") bD = [-1.2, 0.2, -0.3 + Math.sin(s * 2) * 0.1];
-  if (gesto === "celular") { bE = [-1.3, 0.5, 0.4]; bD = [-0.9 + Math.sin(s * 1.5) * 0.3, 0, -0.2]; }
-  if (gesto === "bracos_cruzados") { bE = [-1.2, 0.9, 0.9]; bD = [-1.2, -0.9, -0.9]; }
-  if (gesto === "rir") { bE = [-0.4, 0, 0.9 + riso * 4]; bD = [-1.0, 0, -0.5]; }
-  if (gesto === "correr") { bE = [-passo * 1.3, 0, 0.2]; bD = [-2.3, 0, -0.15]; }
+  const [bE, bD] = bracosDe(gesto, s, passo, riso);
 
   const item = objetoNaMao(acao);
   const mao =
@@ -184,8 +134,8 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
         {visual.acessorio !== "xale" && [0.35, 0.55].map((f) => (
           <Peca key={f} geo="esfera" args={[R * 0.06]} pos={[0, troncoA * f, R * 0.79]} cor={visual.assinatura === visual.roupa ? "#ffffff" : visual.assinatura} contorno={0.8} />
         ))}
-        <Braco lado={-1} ombro={[-R * 0.68, ombroY, 0]} comp={bracoL} rot={bE} cor={corBraco} pele={visual.pele} />
-        <Braco lado={1} ombro={[R * 0.68, ombroY, 0]} comp={bracoL} rot={bD} cor={corBraco} pele={visual.pele} mao={mao} />
+        <Braco lado={-1} ombro={[-R * 0.74, ombroY, 0]} comp={bracoL} rot={bE} cor={corBraco} pele={visual.pele} />
+        <Braco lado={1} ombro={[R * 0.74, ombroY, 0]} comp={bracoL} rot={bD} cor={corBraco} pele={visual.pele} mao={mao} />
         {/* cabeça redonda grande */}
         <group position={[0, troncoA + cabecaR * 0.86, 0]} rotation={[gesto === "ouvido" ? 0 : Math.sin(s * 0.9) * 0.05, gesto === "ouvido" ? 0.5 : Math.sin(s * 0.6) * 0.12, gesto === "ouvido" ? -0.25 : 0]}>
           {/* cabeça do Ricks Clips: clara, mais larga que alta, sem nariz, contorno grosso de pincel, sem luz de cena */}
