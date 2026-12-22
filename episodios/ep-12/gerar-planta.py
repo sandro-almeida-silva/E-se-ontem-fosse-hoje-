@@ -304,6 +304,72 @@ cena(frase=15, cenario="sala", escala="aberto", duracao=5.4, principal="zefa",
      camera=pull([0.6, 1.5, -1.9], [0.0, 1.0, -0.2], 56, 0.5))
 
 
+
+# ---------- câmera variada e planos de mão apertados ----------
+def _rot_y(v, ang):
+    c, s_ = math.cos(ang), math.sin(ang)
+    return [v[0] * c + v[2] * s_, v[1], -v[0] * s_ + v[2] * c]
+
+def variar(c, estilo):
+    p0 = c["camera"]["pontos"][0]
+    pos, alvo, fov = list(p0["pos"]), list(p0["alvo"]), p0["fov"]
+    v = [pos[i] - alvo[i] for i in range(3)]
+    pos2, alvo2, roll = list(pos), list(alvo), 0
+    if estilo == "arco":
+        lado = 1 if (c["n"] % 2) else -1
+        vv = _rot_y(v, lado * 0.2)
+        pos2 = [alvo[i] + vv[i] for i in range(3)]
+    elif estilo == "sobe":
+        pos2[1] += 0.4; alvo2[1] += 0.12
+    elif estilo == "recua":
+        n = math.sqrt(sum(x * x for x in v)); pos2 = [pos[i] + v[i] / n * 0.5 for i in range(3)]
+    elif estilo == "gira":
+        roll = 3 if (c["n"] % 2) else -3
+        n = math.sqrt(sum(x * x for x in v)); pos2 = [pos[i] - v[i] / n * 0.12 for i in range(3)]
+    elif estilo == "inclina":
+        alvo2[1] += 0.28
+    else:
+        return
+    c["camera"] = cam((0, pos, alvo, fov), (1, [round(x, 3) for x in pos2], [round(x, 3) for x in alvo2], fov))
+    c["camera"]["pontos"][1]["roll"] = roll
+    c["estiloCamera"] = estilo
+
+import os
+_MAOS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "maos.json"))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "maos.json")) else {}
+
+def maos_apertado(c):
+    aid = c["foco"][5:]
+    m = _MAOS.get(str(c["n"]), {}).get(aid)
+    a = next(x for x in c["atores"] if x["id"] == aid)
+    if m is None:
+        h = planta["personagens"][aid]["altura"]
+        m = [a["de"][0], h * 0.58, a["de"][1] - 0.3]
+    lado = 0.55 if c["n"] % 2 else -0.55
+    alvo = [round(m[0], 3), round(m[1], 3), round(m[2], 3)]
+    pos = [round(m[0] + lado, 3), round(m[1] + 0.18, 3), round(m[2] - 0.95, 3)]
+    k = c["n"] % 3
+    if k == 0:    # arco lateral
+        pos2 = [round(m[0] + lado * 0.45, 3), round(m[1] + 0.1, 3), round(m[2] - 0.8, 3)]
+    elif k == 1:  # empurra reto para a mão
+        pos = [round(m[0] + lado * 0.3, 3), round(m[1] + 0.2, 3), round(m[2] - 1.1, 3)]
+        pos2 = [round(m[0] + lado * 0.3, 3), round(m[1] + 0.2, 3), round(m[2] - 0.7, 3)]
+    else:         # sobe olhando as mãos
+        pos2 = [pos[0], round(m[1] + 0.55, 3), pos[2]]
+    # câmera sempre bem acima do tampo de mesa/balcão (nunca dentro de objeto)
+    pos[1] = max(pos[1], 1.25); pos2[1] = max(pos2[1], 1.2)
+    c["camera"] = cam((0, pos, alvo, 32), (1, pos2, alvo, 30))
+
+ESTILOS = ["arco", "empurra", "sobe", "recua", "gira", "inclina", "arco", "sobe"]
+_k = 0
+for c in C:
+    if str(c.get("foco", "")).startswith("maos:"):
+        maos_apertado(c); c["estiloCamera"] = "arco"; continue
+    if c["cenario"] == "rua": continue
+    est = ESTILOS[_k % len(ESTILOS)]; _k += 1
+    if c["escala"] == "close": est = "gira" if _k % 2 else "empurra"
+    variar(c, est)
+    if c["escala"] != "close": ajustar(c)
+
 # ---------- sequências de ações: ninguém fica parado enquanto a narração acontece ----------
 SEQ = {
  1: {"lari": [(0.45, "gesticula pedindo dinheiro"), (0.8, "encolhe os braços com medo")]},

@@ -80,13 +80,22 @@
    "luz": "sol_duro",
    "textos": {
     "apps": "3 APPS"
+   },
+   "telas": {
+    "davi": "3 apps de banco abertos e prontos"
    }
   },
   "7": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "davi": "3 apps de banco abertos e prontos"
+   }
   },
   "8": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "davi": "3 apps de banco abertos e prontos"
+   }
   },
   "9": {
    "luz": "sol_duro"
@@ -110,67 +119,124 @@
    }
   },
   "14": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "davi": "PIX|Pix de R$ 50 para o primo"
+   }
   },
   "15": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "davi": "PIX|Pix de R$ 50 para o primo"
+   }
   },
   "16": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "davi": "PIX|Pix de R$ 50 para o primo"
+   }
   },
   "17": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "zefa": "Vó, é o Davi, troquei de número! Preciso de 2.800!"
+   }
   },
   "18": {
    "luz": "sol_duro",
    "textos": {
     "r2800": "R$ 2.800"
+   },
+   "telas": {
+    "zefa": "Vó, é o Davi, troquei de número! Preciso de 2.800!"
    }
   },
   "19": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "zefa": "Vó, é o Davi, troquei de número! Preciso de 2.800!"
+   }
   },
   "20": {
-   "luz": "fria"
+   "luz": "fria",
+   "telas": {
+    "davi": "Filho, perdi meu telefone! Faz um Pix urgente!"
+   }
   },
   "21": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "davi": "Filho, perdi meu telefone! Faz um Pix urgente!"
+   }
   },
   "22": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "davi": "Filho, perdi meu telefone! Faz um Pix urgente!"
+   }
   },
   "23": {
    "luz": "nublado",
    "textos": {
     "r1500": "R$ 1.500"
+   },
+   "telas": {
+    "davi": "PIX|Pix de R$ 1.500 para conta desconhecida"
    }
   },
   "24": {
-   "luz": "nublado"
+   "luz": "nublado",
+   "telas": {
+    "davi": "PIX|Pix de R$ 1.500 para conta desconhecida"
+   }
   },
   "25": {
-   "luz": "nublado"
+   "luz": "nublado",
+   "telas": {
+    "davi": "PIX|Pix de R$ 1.500 para conta desconhecida"
+   }
   },
   "26": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "zefa": "Qual era o nome do cachorro do sítio?"
+   }
   },
   "27": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "zefa": "Qual era o nome do cachorro do sítio?"
+   }
   },
   "28": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "zefa": "Qual era o nome do cachorro do sítio?"
+   }
   },
   "29": {
    "luz": "fria",
    "textos": {
     "golpe": "GOLPE!"
+   },
+   "telas": {
+    "golpista": "BLOQ|Mensagem não enviada",
+    "zefa": "BLOQ|Número bloqueado"
    }
   },
   "30": {
-   "luz": "fria"
+   "luz": "fria",
+   "telas": {
+    "golpista": "BLOQ|Mensagem não enviada",
+    "zefa": "BLOQ|Número bloqueado"
+   }
   },
   "31": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "golpista": "BLOQ|Mensagem não enviada",
+    "zefa": "BLOQ|Número bloqueado"
+   }
   },
   "32": {
    "luz": "sol_duro",
@@ -185,19 +251,36 @@
    "luz": "sol_duro",
    "textos": {
     "antigo": "LIGUE NO NÚMERO ANTIGO"
+   },
+   "telas": {
+    "zefa": "Ligando para o número antigo do Davi"
    }
   },
   "35": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "zefa": "Ligando para o número antigo do Davi"
+   }
   },
   "36": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "davi": "Pergunta secreta salva no celular"
+   }
   },
   "37": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "davi": "Pergunta secreta salva no celular"
+   }
   },
   "38": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "davi": "Pergunta secreta salva no celular",
+    "lari": "Pergunta secreta salva",
+    "bia": "Pergunta secreta salva"
+   }
   }
  },
  "objetos": {

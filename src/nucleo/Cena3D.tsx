@@ -205,7 +205,7 @@ export const Cena3D: React.FC<{ planta: Planta; ep: Episodio; cena: Cena; quadro
         const assento = a.pose === "sentado" ? c.objetos.find((o) => o.id === a.assento)?.assento : undefined;
         return (
           <group key={a.id} position={[x, 0, z]} rotation={[0, rumo, 0]}>
-            <Personagem ficha={ficha} visual={visual} acao={acaoEm(a, t)} sentado={a.pose === "sentado"} alturaAssento={assento} segundos={segundos} andando={percorrido} velocidade={v} semente={i + cena.n} />
+            <Personagem ficha={ficha} visual={visual} acao={acaoEm(a, t)} tela={ep.cenas[String(cena.n)]?.telas?.[a.id]} sentado={a.pose === "sentado"} alturaAssento={assento} segundos={segundos} andando={percorrido} velocidade={v} semente={i + cena.n} />
           </group>
         );
       })}

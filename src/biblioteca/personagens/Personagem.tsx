@@ -1,6 +1,7 @@
 // Personagem cartoon com contorno de tinta. Proporções vêm da ficha da planta (altura e raio);
 // cores e acessório vêm do episodio.json. A ação narrada vira animação pelo verbo do campo "acao".
-import React from "react";
+import React, { useMemo } from "react";
+import * as THREE from "three";
 import type { FichaPersonagem, Visual } from "../../nucleo/planta";
 import { Peca, PALETA } from "../estilo";
 import { gestoDe, objetoNaMao, bracosDe, type Gesto } from "./poses";
@@ -15,6 +16,30 @@ export interface PersonagemProps {
   andando: number; // distância andada (m), para o ciclo das pernas
   velocidade: number; // m/s
   semente: number;
+  tela?: string; // texto mostrado na tela do celular
+}
+
+function texturaTela(texto: string) {
+  const c = document.createElement("canvas");
+  c.width = 256; c.height = 512;
+  const g = c.getContext("2d")!;
+  const pix = texto.startsWith("PIX|");
+  const bloqueado = texto.startsWith("BLOQ|");
+  const corpo = texto.replace(/^(PIX|BLOQ)\|/, "");
+  g.fillStyle = bloqueado ? "#2a2d34" : "#f2f5f9"; g.fillRect(0, 0, 256, 512);
+  g.fillStyle = bloqueado ? "#b3261e" : pix ? "#1a8f6a" : "#25a06b"; g.fillRect(0, 0, 256, 70);
+  g.fillStyle = "#ffffff"; g.font = "bold 30px Inter, sans-serif"; g.fillText(pix ? "Pix" : bloqueado ? "Bloqueado" : "Mensagens", 16, 46);
+  g.font = "bold 28px Inter, sans-serif";
+  const palavras = corpo.split(" "); const linhas: string[] = []; let l = "";
+  for (const w of palavras) { if (g.measureText(l + w).width > 190) { linhas.push(l.trim()); l = ""; } l += w + " "; }
+  linhas.push(l.trim());
+  const alt = linhas.length * 34 + 30;
+  g.fillStyle = bloqueado ? "#5a1d1a" : "#ffffff"; g.strokeStyle = "#c9d2dc"; g.lineWidth = 3;
+  g.beginPath(); g.roundRect(14, 100, 228, alt, 18); g.fill(); g.stroke();
+  g.fillStyle = bloqueado ? "#ffd7d4" : "#1d1612";
+  linhas.forEach((t, i) => g.fillText(t, 26, 138 + i * 34));
+  if (pix) { g.fillStyle = "#1a8f6a"; g.beginPath(); g.roundRect(24, 380, 208, 70, 18); g.fill(); g.fillStyle = "#fff"; g.font = "bold 30px Inter, sans-serif"; g.fillText("CONFIRMAR", 44, 425); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
 const Braco: React.FC<{ lado: 1 | -1; ombro: [number, number, number]; comp: number; rot: [number, number, number]; cor: string; pele: string; mao?: React.ReactNode }> = ({ ombro, comp, rot, cor, mao }) => (
@@ -28,7 +53,7 @@ const Braco: React.FC<{ lado: 1 | -1; ombro: [number, number, number]; comp: num
   </group>
 );
 
-export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sentado, alturaAssento = 0.45, segundos, andando, velocidade, semente }) => {
+export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sentado, alturaAssento = 0.45, segundos, andando, velocidade, semente, tela }) => {
   const H = ficha.altura;
   const R = ficha.raio;
   const gesto = gestoDe(acao);
@@ -68,6 +93,7 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
 
   // braços: rotação [x (frente/trás), y, z (abrir)]
   const [bE, bD] = bracosDe(gesto, s, passo, riso);
+  const texTela = useMemo(() => (tela ? texturaTela(tela) : null), [tela]);
 
   const item = objetoNaMao(acao);
   const mao =
@@ -79,7 +105,14 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
     ) : item === "celular" ? (
       <group position={[0, -0.04, 0.05]} rotation={[-0.6, 0, 0]}>
         <Peca geo="caixa" args={[0.075, 0.15, 0.012]} cor="#22262c" contorno={0.8} />
-        <Peca geo="caixa" args={[0.062, 0.128, 0.004]} pos={[0, 0, 0.008]} cor="#bfe6ff" emissivo="#7cc7ff" contorno={0} plano />
+        {texTela ? (
+          <mesh position={[0, 0, 0.0085]}>
+            <planeGeometry args={[0.064, 0.13]} />
+            <meshBasicMaterial map={texTela} toneMapped={false} />
+          </mesh>
+        ) : (
+          <Peca geo="caixa" args={[0.062, 0.128, 0.004]} pos={[0, 0, 0.008]} cor="#bfe6ff" emissivo="#7cc7ff" contorno={0} plano />
+        )}
       </group>
     ) : item === "papel" ? (
       <Peca geo="caixa" args={[0.13, 0.17, 0.006]} pos={[0, -0.05, 0.05]} rot={[-0.4, 0, 0.1]} cor="#fbf6e6" contorno={0.7} />
@@ -142,7 +175,7 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
           <Peca geo="esfera" args={[cabecaR]} esc={[1.1, 0.98, 0.96]} cor={visual.pele} contorno={2.6} plano />
           {/* sobrancelhas grossas e arqueadas, sempre visíveis e altas na testa */}
           {[-1, 1].map((l) => (
-            <Peca key={"s" + l} geo="capsula" args={[cabecaR * 0.045, cabecaR * 0.3]} pos={[l * cabecaR * 0.4, cabecaR * (0.5 + (susto ? 0.12 : 0)), cabecaR * 0.86]} rot={[0, 0, Math.PI / 2 + (braba ? -l * 0.4 : susto ? l * 0.25 : l * 0.12)]} cor={TINTA} contorno={0} plano />
+            <Peca key={"s" + l} geo="capsula" args={[cabecaR * 0.045, cabecaR * 0.3]} pos={[l * cabecaR * 0.4, cabecaR * (0.5 + (susto ? 0.12 : 0) + Math.sin(s * 1.9 + l) * 0.025 + (falando ? Math.max(0, Math.sin(s * 6 + l * 2)) * 0.05 : 0)), cabecaR * 0.86]} rot={[0, 0, Math.PI / 2 + (braba ? -l * 0.4 : susto ? l * 0.25 : l * 0.12)]} cor={TINTA} contorno={0} plano />
           ))}
           {/* olhos: ovais altos; anel branco no susto; traço no riso; meia pálpebra na cara fechada */}
           {[-1, 1].map((l) =>
@@ -157,7 +190,7 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
                 <Peca geo="esfera" args={[cabecaR * 0.06]} pos={[0, 0, cabecaR * 0.07]} esc={[1, 1, 0.5]} cor={TINTA} contorno={0} plano />
               </group>
             ) : (
-              <Peca key={l} geo="esfera" args={[cabecaR * 0.1]} pos={[l * cabecaR * 0.34, cabecaR * 0.16, cabecaR * 0.92]} esc={[0.9, (piscando ? 0.18 : 1.7), 0.5]} cor={TINTA} contorno={0} plano />
+              <Peca key={l} geo="esfera" args={[cabecaR * 0.1]} pos={[l * cabecaR * 0.34 + Math.sin(s * 0.9 + semente) * cabecaR * 0.05, cabecaR * 0.16, cabecaR * 0.92]} esc={[0.9, (piscando ? 0.18 : 1.7), 0.5]} cor={TINTA} contorno={0} plano />
             ),
           )}
           {/* boca: sorriso em D com fileira de dentes quando ri, fala ou sorri; traço pesado quando brava */}

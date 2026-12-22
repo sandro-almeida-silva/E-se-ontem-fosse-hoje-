@@ -4,7 +4,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remo
 import type { Episodio as Ep, Planta } from "./nucleo/planta";
 import { linhaDoTempo } from "./nucleo/tempo";
 import { Cena3D } from "./nucleo/Cena3D";
-import { Etiqueta, Glitch, Grao, HudTexto, Legenda, mascaraDeEntrada, Palavra, TRANSICAO_QUADROS, Vinheta } from "./efeitos";
+import { Etiqueta, Glitch, Grao, HudTexto, Legenda, mascaraDeEntrada, Palavra, PapelPintado, TRANSICAO_QUADROS, Vinheta } from "./efeitos";
 
 export type EpisodioProps = { pasta: string; planta: Planta; ep: Ep; legenda?: boolean; grao?: boolean } & Record<string, unknown>;
 
@@ -67,6 +67,7 @@ export const Episodio: React.FC<EpisodioProps> = ({ pasta, planta, ep, legenda =
         );
       })}
       <AbsoluteFill style={{ zIndex: 1000 }}>
+        <PapelPintado />
         <Vinheta />
         {grao && <Grao />}
         {legenda && <Legenda palavras={palavras} faixa={faixa} />}

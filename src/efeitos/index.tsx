@@ -121,3 +121,9 @@ export function mascaraDeEntrada(tipo: "wipe" | "match", progresso: number): Rea
 }
 
 export const TRANSICAO_QUADROS = 14;
+
+// Assinatura visual do canal: textura de papel pintado (pontilhado de impressão + fibras), bem sutil,
+// que separa o visual do canal do 3D liso dos canais de referência.
+export const PapelPintado: React.FC = () => (
+  <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "multiply", opacity: 0.2, backgroundImage: "radial-gradient(circle at 1px 1px, rgba(60,30,10,0.55) 0.8px, transparent 1.3px), repeating-linear-gradient(112deg, rgba(120,80,40,0.10) 0px, rgba(120,80,40,0.10) 1px, transparent 1px, transparent 7px)", backgroundSize: "7px 7px, 100% 100%" }} />
+);

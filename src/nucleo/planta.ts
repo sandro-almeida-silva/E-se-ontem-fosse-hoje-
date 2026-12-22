@@ -98,6 +98,6 @@ export interface Episodio {
   trilhaVolumeDb?: number;
   tempos?: { palavra: string; inicio: number; fim: number }[]; // tempos reais da voz (segundos); sem eles, distribui pelo tamanho das palavras
   visual: Record<string, Visual>;
-  cenas: Record<string, { luz: Luz; transicao?: Transicao; textos?: Record<string, string>; etiqueta?: string }>;
+  cenas: Record<string, { luz: Luz; transicao?: Transicao; textos?: Record<string, string>; etiqueta?: string; telas?: Record<string, string> }>;
   objetos?: Record<string, { cor?: string; texto?: string }>;
 }
