@@ -16,15 +16,17 @@ const GRADIENTE = (() => {
 
 const TINTA = "#1d1612";
 
-export const useToon = (cor: string, emissivo?: string) =>
+export const useToon = (cor: string, emissivo?: string, plano?: boolean) =>
   useMemo(() => {
+    // plano = sem luz de cena (rostos puros, como nos personagens do Ricks Clips)
+    if (plano) return new THREE.MeshBasicMaterial({ color: cor }) as unknown as THREE.MeshToonMaterial;
     const m = new THREE.MeshToonMaterial({ color: cor, gradientMap: GRADIENTE });
     if (emissivo) {
       m.emissive = new THREE.Color(emissivo);
       m.emissiveIntensity = 0.9;
     }
     return m;
-  }, [cor, emissivo]);
+  }, [cor, emissivo, plano]);
 
 const MAT_CONTORNO = new THREE.MeshBasicMaterial({ color: TINTA, side: THREE.BackSide });
 
@@ -40,6 +42,7 @@ export interface PecaProps {
   contorno?: number; // espessura relativa do contorno (0 desliga)
   emissivo?: string;
   sombra?: boolean;
+  plano?: boolean;
 }
 
 function geometria(geo: Geo, args: number[]) {
@@ -58,8 +61,8 @@ function geometria(geo: Geo, args: number[]) {
 }
 
 // Uma peça = malha toon + contorno de tinta
-export const Peca: React.FC<PecaProps> = ({ geo, args, cor, pos, rot, esc, contorno = 1, emissivo, sombra = true }) => {
-  const mat = useToon(cor, emissivo);
+export const Peca: React.FC<PecaProps> = ({ geo, args, cor, pos, rot, esc, contorno = 1, emissivo, sombra = true, plano }) => {
+  const mat = useToon(cor, emissivo, plano);
   const k = 1 + 0.045 * contorno;
   return (
     <group position={pos} rotation={rot} scale={esc}>

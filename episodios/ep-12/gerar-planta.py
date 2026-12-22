@@ -1,0 +1,330 @@
+import json, math, os
+
+# ---------- cenários ----------
+def sala_zefa(papel=True):
+    """Sala da Dona Zefa. Câmera sempre do lado -z (quem senta olha para -z)."""
+    return {"limites": {"x": [-3, 3], "z": [-7.0, 2.5]}, "alturaTeto": 2.8, "objetos": [
+        {"id": "mesa_borda", "tipo": "mesa", "centro": [0, 0.1], "tamanho": [1.2, 0.8, 0.76]},
+        {"id": "cadeira_zefa", "tipo": "cadeira", "centro": [0, 0.8], "tamanho": [0.45, 0.45, 0.9], "assento": 0.45},
+        {"id": "aparador", "tipo": "balcao", "centro": [1.8, 2.1], "tamanho": [1.2, 0.5, 0.95]},
+        {"id": "porta_retrato", "tipo": "placa", "alturaReal": [0.2, 0.5], "centro": [1.8, 2.1], "tamanho": [0.5, 0.04, 0.3], "sobre": "aparador"},
+        {"id": "sofa", "tipo": "banco", "centro": [-2.0, 1.9], "tamanho": [1.5, 0.55, 0.5], "assento": 0.45},
+        {"id": "quadro1", "tipo": "placa", "alturaReal": [0.2, 0.7], "centro": [-0.9, 2.45], "tamanho": [0.55, 0.04, 0.4], "base": 1.5},
+        {"id": "quadro2", "tipo": "placa", "alturaReal": [0.2, 0.7], "centro": [0.3, 2.45], "tamanho": [0.4, 0.04, 0.5], "base": 1.35},
+        {"id": "vaso", "tipo": "pote", "alturaReal": [0.2, 0.7], "centro": [-2.7, 0.4], "tamanho": [0.4, 0.4, 0.5]},
+    ]}
+
+def quarto_golpista():
+    return {"limites": {"x": [-2.5, 2.5], "z": [-2.5, 2.5]}, "alturaTeto": 2.8, "objetos": [
+        {"id": "mesa_g", "tipo": "mesa", "centro": [0, 0.2], "tamanho": [1.4, 0.7, 0.76]},
+        {"id": "cadeira_g", "tipo": "cadeira", "centro": [0, 0.9], "tamanho": [0.45, 0.45, 0.9], "assento": 0.45},
+        {"id": "caixas", "tipo": "caixa", "centro": [-1.8, 2.0], "tamanho": [0.8, 0.6, 0.6]},
+        {"id": "aviso_g", "tipo": "placa", "alturaReal": [0.2, 0.7], "centro": [1.2, 2.45], "tamanho": [0.95, 0.04, 0.4], "base": 1.3},
+        {"id": "lampiao_g", "tipo": "lampiao", "centro": [-0.5, 0.2], "tamanho": [0.18, 0.18, 0.35], "sobre": "mesa_g"},
+    ]}
+
+planta = {
+    "personagens": {
+        "zefa": {"tipo": "idoso", "altura": 1.55, "raio": 0.27},
+        "davi": {"tipo": "adulto", "altura": 1.75, "raio": 0.27},
+        "lari": {"tipo": "crianca", "altura": 1.3, "raio": 0.22},
+        "bia": {"tipo": "crianca", "altura": 1.2, "raio": 0.22},
+        "golpista": {"tipo": "adulto", "altura": 1.7, "raio": 0.25},
+    },
+    "cenarios": {
+        "sala": sala_zefa(),
+        "golpista": quarto_golpista(),
+        "rua": {"limites": {"x": [-10, 12], "z": [-9, 9]}, "externo": True, "objetos": [
+            {"id": "casa_zefa", "tipo": "casa_terrea", "centro": [-4, -2], "tamanho": [5, 6, 3.6]},
+            {"id": "casa_vizinha", "tipo": "casa_terrea", "centro": [-4, 6], "tamanho": [5, 6, 3.6]},
+            {"id": "poste", "tipo": "poste", "centro": [1.5, 1.5], "tamanho": [0.25, 0.25, 6.5]},
+        ]},
+    },
+    "cenas": [],
+}
+C = planta["cenas"]
+
+def cam(*pts):
+    return {"pontos": [{"t": t, "pos": p, "alvo": a, "fov": f} for t, p, a, f in pts]}
+
+def push(pos, alvo, fov, d=0.25, fov2=None):
+    """Câmera que se aproxima d metros do alvo (push-in lento)."""
+    v = [alvo[i] - pos[i] for i in range(3)]
+    n = math.sqrt(sum(x * x for x in v)) or 1
+    p2 = [round(pos[i] + v[i] / n * d, 3) for i in range(3)]
+    return cam((0, pos, alvo, fov), (1, p2, alvo, fov2 if fov2 is not None else fov))
+
+def pull(pos, alvo, fov, d=0.25):
+    return push(pos, alvo, fov, -d)
+
+
+# ---------- ajuste automático da lente ----------
+# O validador exige gente e foco inteiros no 9:16. Em vez de tentar fov na mão, calcula o fov mínimo que
+# enquadra tudo (com folga) nos dois extremos da câmera e usa o maior entre ele e o fov pedido.
+def _bases(cen):
+    base = {}
+    pend = list(cen["objetos"])
+    g = 0
+    while pend and g < 500:
+        g += 1
+        o = pend.pop(0)
+        if o.get("sobre") and o["sobre"] not in base:
+            pend.append(o); continue
+        ap = next((x for x in cen["objetos"] if x["id"] == o.get("sobre")), None)
+        base[o["id"]] = o.get("base", (base[ap["id"]] + ap["tamanho"][2]) if ap else 0)
+    return base
+
+def _th_needed(pos, alvo, pts, asp=9 / 16, lim=0.92):
+    f = [alvo[i] - pos[i] for i in range(3)]
+    n = math.sqrt(sum(x * x for x in f)); f = [x / n for x in f]
+    r = [-f[2], 0, f[0]]; m = math.hypot(r[0], r[2]); r = [r[0] / m, 0, r[2] / m]
+    u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
+    th = 0
+    for p in pts:
+        d = [p[i] - pos[i] for i in range(3)]
+        z = sum(d[i] * f[i] for i in range(3))
+        if z <= 0.1: return 9
+        th = max(th, abs(sum(d[i] * r[i] for i in range(3))) / (z * asp * lim), abs(sum(d[i] * u[i] for i in range(3))) / (z * lim))
+    return th
+
+def ajustar(c):
+    if c["escala"] == "close":
+        return
+    cen = planta["cenarios"][c["cenario"]]
+    bases = _bases(cen)
+    pts = []
+    vis = c.get("visiveis")
+    for a in c["atores"]:
+        if vis is not None and a["id"] not in vis and vis == []:
+            continue
+        ficha = planta["personagens"][a["id"]]
+        for xz in (a["de"], a.get("ate", a["de"])):
+            for dx, dz in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                for y in (0, ficha["altura"]):
+                    pts.append([xz[0] + dx * ficha["raio"], y, xz[1] + dz * ficha["raio"]])
+    ids = list(c.get("objetosVisiveis", [])) + ([c["foco"]] if c.get("foco") and not str(c["foco"]).startswith("maos:") else [])
+    for oid in ids:
+        o = next(x for x in cen["objetos"] if x["id"] == oid)
+        b = bases[oid]
+        for sx in (-1, 1):
+            for sz in (-1, 1):
+                for y in (b, b + o["tamanho"][2]):
+                    pts.append([o["centro"][0] + sx * o["tamanho"][0] / 2, y, o["centro"][1] + sz * o["tamanho"][1] / 2])
+    if not pts:
+        return
+    need = 0
+    for pt in c["camera"]["pontos"]:
+        need = max(need, _th_needed(pt["pos"], pt["alvo"], pts))
+    fov_need = math.degrees(2 * math.atan(need)) * 1.02
+    for pt in c["camera"]["pontos"]:
+        pt["fov"] = round(min(74, max(pt["fov"], fov_need)), 1)
+
+def cena(**k):
+    c = dict(n=len(C) + 1, **k)
+    c.setdefault("lado", None)
+    if c["lado"] is None: c.pop("lado")
+    # planos abertos e médios da sala: câmera centrada no elenco e recuada o bastante para caber tudo no 9:16
+    if c["cenario"] == "sala" and c["escala"] in ("aberto", "medio") and c["atores"]:
+        ps = []
+        for a in c["atores"]:
+            fi = planta["personagens"][a["id"]]
+            for xz in (a["de"], a.get("ate", a["de"])):
+                for dx, dz in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    for y in (0, fi["altura"]):
+                        ps.append([xz[0] + dx * fi["raio"], y, xz[1] + dz * fi["raio"]])
+        xs = [p[0] for p in ps]; zs = [p[2] for p in ps]
+        cx, cz = (min(xs) + max(xs)) / 2, (min(zs) + max(zs)) / 2
+        p0 = c["camera"]["pontos"][0]
+        lado = c.pop("lado", None) or (0.35 if p0["pos"][0] >= cx else -0.35)
+        alvoY = p0["alvo"][1]
+        alvo = [round(cx, 3), alvoY, round(cz, 3)]
+        alt = p0["pos"][1]
+        meta = 58 if c["escala"] == "medio" else 64
+        dist = 1.8
+        while dist < 6.0:
+            pos = [round(cx + lado, 3), alt, round(cz - dist, 3)]
+            if math.degrees(2 * math.atan(_th_needed(pos, alvo, ps))) <= meta: break
+            dist += 0.15
+        pos = [round(cx + lado, 3), alt, round(cz - dist, 3)]
+        c["camera"] = push(pos, alvo, 50 if c["escala"] == "medio" else 56, 0.3 if c["escala"] == "aberto" else 0.2)
+    if str(c.get("foco", "")).startswith("maos:"):
+        a = next(x for x in c["atores"] if x["id"] == c["foco"][5:])
+        h = planta["personagens"][a["id"]]["altura"] * (0.72 if a.get("pose") == "sentado" else 1)
+        lado = 0.45 if len(C) % 2 == 0 else -0.45
+        pos = [round(a["de"][0] + lado, 3), round(h * 0.74, 3), round(a["de"][1] - (1.9 if a.get("pose") == "sentado" else 1.7), 3)]
+        alvo = [round(a["de"][0], 3), round(h * 0.6, 3), round(a["de"][1], 3)]
+        c["camera"] = push(pos, alvo, 46, 0.12)
+    ajustar(c)
+    C.append(c)
+
+Z = [0, 0.8]  # Zefa sentada
+def zefa_sent(acao): return {"id": "zefa", "de": Z, "pose": "sentado", "assento": "cadeira_zefa", "acao": acao}
+H1 = [{"id": "mito", "caixa": [0.1, 0.06, 0.9, 0.17]}]
+def hud(i): return [{"id": i, "caixa": [0.1, 0.06, 0.9, 0.17]}]
+
+# F1 ---------------------------------------------------------------- gancho
+cena(frase=1, cenario="sala", escala="aberto", duracao=3.0, principal="zefa",
+     atores=[zefa_sent("borda uma toalha"), {"id": "lari", "de": [0.9, -0.9], "ate": [0.5, -0.9], "acao": "pede dinheiro"}],
+     camera=push([1.6, 1.7, -2.2], [0.0, 1.0, 0.3], 56, 0.4))
+cena(frase=1, cenario="sala", escala="medio", duracao=2.2, principal="zefa", lado=-2.6,
+     atores=[zefa_sent("pergunta e mostra o papel"), {"id": "lari", "de": [0.75, -0.5], "acao": "recua assustada"}],
+     camera=push([0.0, 1.4, -1.5], [0.2, 1.0, 0.5], 50, 0.2))
+cena(frase=1, cenario="sala", escala="detalhe", foco="porta_retrato", duracao=2.0, atores=[], objetosVisiveis=["aparador", "porta_retrato"],
+     camera=push([1.8, 1.5, -0.3], [1.8, 1.1, 2.1], 42, 0.15))
+# F2 ----------------------------------------------------------------
+cena(frase=2, cenario="sala", escala="medio", duracao=2.8, principal="zefa", acaoNarrada="esconde o papel",
+     atores=[{"id": "zefa", "de": [0.9, 0.9], "ate": [0.9, 1.5], "acao": "pega o papel dobrado e esconde"}],
+     camera=push([0.5, 1.5, -1.6], [1.0, 1.0, 1.3], 52, 0.2))
+cena(frase=2, cenario="sala", escala="detalhe", foco="porta_retrato", duracao=2.4,
+     atores=[{"id": "zefa", "de": [0.9, 1.5], "acao": "esconde o papel dobrado"}], visiveis=[],
+     camera=push([1.8, 1.55, 0.7], [1.8, 1.1, 2.1], 38, 0.1))
+# F3 ----------------------------------------------------------------
+cena(frase=3, cenario="sala", escala="medio", duracao=2.8, principal="davi",
+     atores=[{"id": "davi", "de": [-0.9, -0.7], "acao": "ri e levanta o celular"}, {"id": "lari", "de": [0.4, -0.8], "acao": "ri"}, {"id": "bia", "de": [1.0, -0.5], "acao": "ri"}],
+     hud=hud("apps"), camera=push([-0.1, 1.5, -2.0], [0.0, 1.0, -0.7], 56, 0.2))
+cena(frase=3, cenario="sala", escala="detalhe", foco="maos:davi", duracao=1.8,
+     atores=[{"id": "davi", "de": [-0.9, -0.7], "acao": "mostra a tela do celular com 3 aplicativos"}], visiveis=[],
+     camera=push([-0.4, 1.35, -1.6], [-0.9, 1.25, -0.7], 36, 0.1))
+cena(frase=3, cenario="sala", escala="close", enquadramento="busto", duracao=1.8, principal="davi",
+     atores=[{"id": "davi", "de": [-0.9, -0.7], "acao": "ri da vó"}],
+     camera=push([-0.4, 1.55, -2.7], [-0.9, 1.5, -0.7], 40, 0.1))
+# F4 ----------------------------------------------------------------
+cena(frase=4, cenario="sala", escala="medio", duracao=2.6, principal="davi",
+     atores=[{"id": "davi", "de": [-0.9, -0.7], "acao": "zomba da vó e gesticula"}, {"id": "lari", "de": [0.4, -0.8], "acao": "ri"}, {"id": "bia", "de": [1.0, -0.5], "acao": "ri"}],
+     camera=push([0.4, 1.5, -2.0], [-0.2, 1.05, -0.7], 56, 0.2))
+cena(frase=4, cenario="sala", escala="close", enquadramento="busto", duracao=2.0, principal="davi",
+     atores=[{"id": "davi", "de": [-0.9, -0.7], "acao": "zomba falando"}],
+     hud=hud("seg"), camera=push([-0.5, 1.55, -2.7], [-0.9, 1.5, -0.7], 40, 0.1))
+cena(frase=4, cenario="sala", escala="medio", duracao=1.8, principal="zefa",
+     atores=[zefa_sent("borda em silêncio"), {"id": "davi", "de": [-0.9, -0.7], "acao": "zomba falando"}],
+     camera=push([0.8, 1.4, -1.5], [-0.2, 1.05, 0.2], 52, 0.15))
+# F5 ----------------------------------------------------------------
+cena(frase=5, cenario="sala", escala="aberto", duracao=2.6, principal="zefa", lado=-2.4,
+     atores=[zefa_sent("borda uma toalha"), {"id": "davi", "de": [-1.1, -0.9], "acao": "ri"}, {"id": "lari", "de": [1.2, -0.8], "acao": "ri"}],
+     camera=push([-1.5, 1.8, -2.2], [0.0, 1.0, 0.2], 58, 0.4))
+cena(frase=5, cenario="sala", escala="detalhe", foco="maos:zefa", duracao=2.8,
+     atores=[zefa_sent("borda uma toalha")], visiveis=[], hud=hud("flores"),
+     camera=push([0.2, 1.3, -0.5], [0.0, 0.95, 0.5], 34, 0.1))
+# F6 ----------------------------------------------------------------
+cena(frase=6, cenario="sala", escala="medio", duracao=2.4, principal="davi",
+     atores=[{"id": "davi", "de": [-0.8, -0.7], "acao": "faz um Pix com um toque no celular"}, {"id": "bia", "de": [0.5, -0.8], "acao": "olha"}],
+     camera=push([0.1, 1.5, -2.0], [-0.4, 1.05, -0.7], 54, 0.2))
+cena(frase=6, cenario="sala", escala="detalhe", foco="maos:davi", duracao=1.7,
+     atores=[{"id": "davi", "de": [-0.8, -0.7], "acao": "toca na tela e confirma o Pix"}], visiveis=[],
+     camera=push([-0.3, 1.35, -1.6], [-0.8, 1.2, -0.7], 34, 0.1))
+cena(frase=6, cenario="sala", escala="aberto", duracao=2.4, principal="davi",
+     atores=[{"id": "davi", "de": [-1.0, -0.7], "acao": "levanta o celular e vibra"}, {"id": "lari", "de": [0.3, -0.8], "acao": "aplaude"}, {"id": "bia", "de": [1.0, -0.6], "acao": "aplaude"}, zefa_sent("borda em silêncio")],
+     camera=push([1.6, 1.8, -2.3], [0.0, 1.0, 0.1], 58, 0.4))
+# F7 ----------------------------------------------------------------
+cena(frase=7, cenario="rua", escala="aberto", duracao=2.4, atores=[], objetosVisiveis=["casa_zefa", "poste"],
+     camera=push([10, 3.0, 3.5], [-2, 1.6, -0.5], 58, 0.4))
+cena(frase=7, cenario="sala", escala="medio", duracao=2.6, principal="zefa",
+     atores=[zefa_sent("lê a mensagem no celular")],
+     hud=hud("r2800"), camera=push([-0.6, 1.4, -1.5], [0.0, 1.1, 0.7], 50, 0.2))
+cena(frase=7, cenario="sala", escala="detalhe", foco="maos:zefa", duracao=2.2,
+     atores=[zefa_sent("lê a mensagem no celular")], visiveis=[],
+     camera=push([0.3, 1.3, -0.4], [0.0, 1.0, 0.6], 34, 0.1))
+# F8 ----------------------------------------------------------------
+cena(frase=8, cenario="golpista", escala="medio", duracao=2.4, principal="golpista",
+     atores=[{"id": "golpista", "de": [0, 0.9], "pose": "sentado", "assento": "cadeira_g", "acao": "digita as mensagens"}],
+     camera=push([0.7, 1.4, -1.5], [0.0, 1.05, 0.9], 52, 0.2))
+cena(frase=8, cenario="sala", escala="medio", duracao=2.4, principal="davi",
+     atores=[{"id": "davi", "de": [-0.8, -0.7], "acao": "lê a mensagem no celular"}, zefa_sent("borda em silêncio")],
+     camera=push([0.2, 1.5, -2.0], [-0.3, 1.05, -0.3], 54, 0.2))
+cena(frase=8, cenario="sala", escala="detalhe", foco="maos:davi", duracao=1.8,
+     atores=[{"id": "davi", "de": [-0.8, -0.7], "acao": "lê a mensagem no celular"}], visiveis=[],
+     camera=push([-0.3, 1.35, -1.6], [-0.8, 1.2, -0.7], 34, 0.1))
+# F9 ----------------------------------------------------------------
+cena(frase=9, cenario="sala", escala="medio", duracao=2.4, principal="davi",
+     atores=[{"id": "davi", "de": [-0.8, -0.7], "acao": "tremendo digita a senha do Pix"}],
+     hud=hud("r1500"), camera=push([0.0, 1.5, -2.0], [-0.8, 1.05, -0.7], 52, 0.2))
+cena(frase=9, cenario="sala", escala="close", enquadramento="busto", duracao=1.7, principal="davi",
+     atores=[{"id": "davi", "de": [-0.8, -0.7], "acao": "pálido e tremendo"}],
+     camera=push([-0.4, 1.55, -2.7], [-0.8, 1.5, -0.7], 40, 0.1))
+cena(frase=9, cenario="sala", escala="detalhe", foco="maos:davi", duracao=1.8,
+     atores=[{"id": "davi", "de": [-0.8, -0.7], "acao": "tremendo digita a senha do Pix"}], visiveis=[],
+     camera=push([-0.3, 1.35, -1.6], [-0.8, 1.2, -0.7], 34, 0.1))
+# F10 ---------------------------------------------------------------
+cena(frase=10, cenario="sala", escala="medio", duracao=3.0, principal="zefa", acaoNarrada="segura a mão do neto",
+     atores=[{"id": "zefa", "de": [1.0, -0.8], "ate": [-0.2, -0.8], "acao": "segura a mão do neto"}, {"id": "davi", "de": [-0.8, -0.8], "acao": "tremendo digita a senha do Pix"}],
+     camera=push([0.6, 1.5, -2.1], [0.0, 1.05, -0.8], 56, 0.2))
+cena(frase=10, cenario="sala", escala="detalhe", foco="maos:zefa", duracao=2.2,
+     atores=[{"id": "zefa", "de": [-0.2, -0.8], "acao": "mostra o papel com a pergunta"}], visiveis=[],
+     camera=push([0.2, 1.3, -1.7], [-0.2, 1.15, -0.8], 34, 0.1))
+cena(frase=10, cenario="sala", escala="detalhe", foco="maos:zefa", duracao=2.0,
+     atores=[{"id": "zefa", "de": [-0.2, -0.8], "acao": "escreve a pergunta no celular"}], visiveis=[],
+     camera=push([1.4, 1.4, -1.4], [-0.2, 1.2, -0.8], 34, 0.1))
+# F11 ---------------------------------------------------------------
+cena(frase=11, cenario="golpista", escala="medio", duracao=2.6, principal="golpista",
+     atores=[{"id": "golpista", "de": [0, 0.9], "pose": "sentado", "assento": "cadeira_g", "acao": "tremendo de susto lê a pergunta"}],
+     hud=hud("golpe"), camera=push([-0.7, 1.4, -1.5], [0.0, 1.05, 0.9], 50, 0.2))
+cena(frase=11, cenario="golpista", escala="detalhe", foco="maos:golpista", duracao=2.0,
+     atores=[{"id": "golpista", "de": [0, 0.9], "pose": "sentado", "assento": "cadeira_g", "acao": "trava e larga o celular"}], visiveis=[],
+     camera=push([0.4, 1.3, -0.4], [0.0, 1.0, 0.9], 36, 0.1))
+cena(frase=11, cenario="sala", escala="medio", duracao=2.0, principal="zefa",
+     atores=[{"id": "zefa", "de": [-0.2, -0.8], "acao": "lê o chat sem resposta"}, {"id": "davi", "de": [-0.9, -0.8], "acao": "respira aliviado"}],
+     camera=push([0.5, 1.5, -2.1], [-0.4, 1.05, -0.8], 56, 0.2))
+# F12 ---------------------------------------------------------------
+cena(frase=12, cenario="sala", escala="medio", duracao=2.8, principal="zefa",
+     atores=[{"id": "zefa", "de": [-0.2, -0.8], "acao": "fala e ergue o papel"}, {"id": "davi", "de": [-1.0, -0.8], "acao": "ouve de olhos arregalados"}, {"id": "lari", "de": [0.7, -0.7], "acao": "olha"}],
+     hud=hud("familia"), camera=push([0.5, 1.5, -2.1], [-0.3, 1.05, -0.8], 56, 0.2))
+cena(frase=12, cenario="sala", escala="close", enquadramento="busto", duracao=2.2, principal="zefa",
+     atores=[{"id": "zefa", "de": [-0.2, -0.8], "acao": "explica falando"}],
+     camera=push([0.3, 1.45, -2.25], [-0.2, 1.4, -0.8], 40, 0.1))
+# F13 ---------------------------------------------------------------
+cena(frase=13, cenario="sala", escala="medio", duracao=2.8, principal="zefa",
+     atores=[{"id": "zefa", "de": [-0.2, -0.8], "acao": "liga para o número antigo no celular"}, {"id": "davi", "de": [-1.0, -0.8], "acao": "olha"}],
+     hud=hud("antigo"), camera=push([0.5, 1.5, -2.1], [-0.3, 1.05, -0.8], 56, 0.2))
+cena(frase=13, cenario="sala", escala="detalhe", foco="maos:zefa", duracao=2.4,
+     atores=[{"id": "zefa", "de": [-0.2, -0.8], "acao": "toca na tela do celular para ligar"}], visiveis=[],
+     camera=push([0.3, 1.35, -1.6], [-0.2, 1.2, -0.8], 34, 0.1))
+# F14 ---------------------------------------------------------------
+cena(frase=14, cenario="sala", escala="medio", duracao=2.6, principal="davi",
+     atores=[{"id": "davi", "de": [-0.9, -0.8], "acao": "pede o papel emprestado falando"}, {"id": "zefa", "de": [0.0, -0.8], "acao": "dá o papel"}],
+     camera=push([0.4, 1.5, -2.1], [-0.4, 1.05, -0.8], 56, 0.2))
+cena(frase=14, cenario="sala", escala="detalhe", foco="maos:davi", duracao=2.4,
+     atores=[{"id": "davi", "de": [-0.9, -0.8], "acao": "cola o papel atrás do celular"}], visiveis=[],
+     camera=push([-0.4, 1.35, -1.7], [-0.9, 1.2, -0.8], 34, 0.1))
+# F15 ---------------------------------------------------------------
+cena(frase=15, cenario="sala", escala="aberto", duracao=5.4, principal="zefa",
+     atores=[zefa_sent("borda sorrindo"), {"id": "davi", "de": [-1.0, -0.8], "acao": "mostra o papel colado no celular"}, {"id": "lari", "de": [0.5, -0.9], "acao": "cola o papel atrás do celular"}, {"id": "bia", "de": [1.2, -0.7], "acao": "cola o papel atrás do celular"}],
+     camera=pull([0.6, 1.5, -1.9], [0.0, 1.0, -0.2], 56, 0.5))
+
+for _n in (2, 6, 9, 11, 26, 32):
+    C[_n - 1]["escala"] = "aberto"
+
+# ---------- encaixe na narração ----------
+# Com a voz gravada, cada frase dura do início da sua 1ª palavra até o início da 1ª palavra da próxima
+# (corte 0,1 s antes da palavra). As cenas de uma frase dividem esse tempo na proporção das durações
+# acima. As fronteiras são calculadas em quadros inteiros para o corte cair no quadro certo.
+_ep = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "episodio.json"), encoding="utf-8"))
+if _ep.get("tempos"):
+    FPS, CAUDA = 30, 1.3
+    rot = [l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "roteiro.txt"), encoding="utf-8") if l.strip()]
+    ini, k = {}, 0
+    for f, linha in enumerate(rot, 1):
+        ini[f] = _ep["tempos"][k]["inicio"]
+        k += len(linha.split())
+    fim_voz = _ep["tempos"][-1]["fim"]
+    corte = {f: (0.0 if f == 1 else max(0.0, ini[f] - 0.1)) for f in ini}
+    corte[len(rot) + 1] = fim_voz + CAUDA
+    for f in ini:
+        cs = [c for c in C if c["frase"] == f]
+        a, b = round(corte[f] * FPS), round(corte[f + 1] * FPS)
+        tot = sum(c["duracao"] for c in cs)
+        acc = 0.0
+        q0 = a
+        for c in cs:
+            acc += c["duracao"]
+            q1 = round(a + (b - a) * acc / tot)
+            c["duracao"] = round((q1 - q0) / FPS, 4)
+            q0 = q1
+
+if not _ep.get("tempos"):
+    # sem voz ainda: comprime para ~67 s (duração estimada da narração a 1,2x), em quadros inteiros
+    k = 67.0 / sum(c["duracao"] for c in C)
+    for c in C:
+        c["duracao"] = round(round(c["duracao"] * k * 30) / 30, 4)
+
+json.dump(planta, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "planta.json"), "w"), ensure_ascii=False, indent=1)
+print(len(C), "cenas", round(sum(c["duracao"] for c in C), 1), "s")
