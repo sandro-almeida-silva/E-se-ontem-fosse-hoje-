@@ -10,8 +10,9 @@ Este repositório é o motor de produção dos canais de Shorts animados do Sand
 4. `npm run variacao -- NN` → APROVADO.
 5. `npm run validar -- episodios/ep-NN/planta.json out/ep-NN` → APROVADO. Corrija a planta, nunca afrouxe a regra.
    Harness de qualidade (todos APROVADO antes de renderizar): `npm run membros -- episodios/ep-NN/planta.json x` (braço ou mão atravessando corpo, cabeça ou objeto, usando as mesmas poses do render) e `npm run acao -- episodios/ep-NN/planta.json` (5+ camadas de movimento por cena, ninguém parado mais de 15% do tempo, 5+ gestos por personagem, 9+ objetos por interior). Use `sequencia` nos atores para trocar de gesto durante a frase.
+   Câmera nova de um plano: `node ferramentas/enquadrar.mjs --alvos x,z:altura ... --tamanho close|medio|inteiro|aberto --yaw 20 --angulo olho|baixo|alto|topo` devolve `pos/alvo/fov` com todas as cabeças dentro do 9:16 e acima da legenda. Use o resultado como ponto da câmera em vez de chutar. O validador avisa se a câmera já se mexe nos primeiros 0,45 s.
 6. `npm run storyboard` e olhe a imagem. `npm run prova` e olhe a folha de contato. Procure: alguém de costas no plano principal, rosto tapado, foco tapado por braço ou corpo, HUD estourando, objeto que não se lê. Todo erro novo vira checagem no validador e teste em `ferramentas/testes/`.
-7. `npm run render`, depois `npm run piscada`.
+7. `npm run render` (opcional: `-- --props='{"desfoqueMovimento":3}'` liga desfoque de movimento por subquadros; cada amostra renderiza a cena de novo), depois `npm run piscada`.
 8. Narração e trilha só com aprovação do Sandro (gastam créditos da ElevenLabs), a menos que ele tenha liberado.
 9. Commit em branch `ep-NN-<tema>`, PR para `main` com o relatório do validador, a folha de contato e a lista do que foi checado.
 

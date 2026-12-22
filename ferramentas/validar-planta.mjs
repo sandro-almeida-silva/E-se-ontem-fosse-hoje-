@@ -308,6 +308,11 @@ for (const cena of planta.cenas || []) {
   if (escala === "detalhe" && !cena.foco) erro(onde, `plano de detalhe precisa de "foco" (id do objeto ou "maos:<personagem>").`);
   for (const a of atores) if (visiveis.has(a.id) && !a.acao) aviso(onde, `"${a.id}" está em cena sem "acao": personagem parado. Diga o que ele faz.`);
   const dur = cena.duracao || 3;
+  // Corte assenta: nos primeiros 0,45 s a câmera quase não se mexe (ritmo medido na skill 3d-cutout-shorts).
+  { const a = cameraEm(cam, 0), b = cameraEm(cam, Math.min(1, 0.45 / dur));
+    const fa = v.norm(v.sub(a.alvo, a.pos)), fb = v.norm(v.sub(b.alvo, b.pos));
+    const deg = (Math.acos(Math.min(1, v.dot(fa, fb))) * 180) / Math.PI, m = v.len(v.sub(b.pos, a.pos));
+    if (deg > 4 || m > 0.25) aviso(onde, `câmera já se mexe nos primeiros 0,45 s (${deg.toFixed(1)}°, ${m.toFixed(2)} m): deixe o corte assentar antes do movimento.`); }
   // Velocidade de câmera (pedido: nada acelerado)
   const VMAX = cena.velocidadeMax || 1.2, GMAX = 30;
   for (let k = 0; k < 40; k++) {

@@ -1,12 +1,13 @@
 // Composição do episódio: monta as cenas na ordem da planta, com transições, legenda, HUD e acabamento.
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { CameraMotionBlur } from "@remotion/motion-blur";
 import type { Episodio as Ep, Planta } from "./nucleo/planta";
 import { linhaDoTempo } from "./nucleo/tempo";
 import { Cena3D } from "./nucleo/Cena3D";
 import { Etiqueta, Glitch, Grao, HudTexto, Legenda, mascaraDeEntrada, Palavra, PapelPintado, TRANSICAO_QUADROS, Vinheta } from "./efeitos";
 
-export type EpisodioProps = { pasta: string; planta: Planta; ep: Ep; legenda?: boolean; grao?: boolean } & Record<string, unknown>;
+export type EpisodioProps = { pasta: string; planta: Planta; ep: Ep; legenda?: boolean; grao?: boolean; desfoqueMovimento?: number } & Record<string, unknown>;
 
 // Tempos das palavras: usa os tempos reais da voz quando existem; senão, distribui cada frase
 // pelas cenas dela, proporcional ao tamanho das palavras (pausa curta entre frases).
@@ -32,7 +33,7 @@ export function palavrasDaLegenda(planta: Planta, ep: Ep, fps: number): Palavra[
   return saida;
 }
 
-export const Episodio: React.FC<EpisodioProps> = ({ pasta, planta, ep, legenda = true, grao = true }) => {
+export const Episodio: React.FC<EpisodioProps> = ({ pasta, planta, ep, legenda = true, grao = true, desfoqueMovimento = 0 }) => {
   const frame = useCurrentFrame();
   const fps = ep.fps;
   const linha = linhaDoTempo(planta.cenas, fps);
@@ -52,7 +53,15 @@ export const Episodio: React.FC<EpisodioProps> = ({ pasta, planta, ep, legenda =
         const estilo = (tr === "wipe" || tr === "match") && local < TRANSICAO_QUADROS ? mascaraDeEntrada(tr, local / TRANSICAO_QUADROS) : undefined;
         const conteudo = (
           <AbsoluteFill style={estilo}>
-            <Cena3D planta={planta} ep={ep} cena={l.cena} quadros={l.quadros} />
+            {desfoqueMovimento > 0 ? (
+              // Desfoque de movimento por subquadros (câmera e braços). Custo: cada amostra renderiza a cena de novo.
+              // Uso: npm run render -- ep-12 out/x.mp4 --props='{"desfoqueMovimento":3}'
+              <CameraMotionBlur samples={desfoqueMovimento} shutterAngle={180}>
+                <Cena3D planta={planta} ep={ep} cena={l.cena} quadros={l.quadros} />
+              </CameraMotionBlur>
+            ) : (
+              <Cena3D planta={planta} ep={ep} cena={l.cena} quadros={l.quadros} />
+            )}
             {(l.cena.hud ?? []).map((h) => {
               const texto = meta.textos?.[h.id];
               return texto ? <HudTexto key={h.id} caixa={h.caixa} texto={texto} inicio={0} /> : null;
