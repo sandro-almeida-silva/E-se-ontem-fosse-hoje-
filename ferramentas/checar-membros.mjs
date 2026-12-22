@@ -3,7 +3,8 @@
 // Usa as MESMAS poses do render (src/biblioteca/personagens/poses.ts) e a geometria do Personagem.tsx.
 // Uso: node ferramentas/checar-membros.mjs episodios/ep-NN/planta.json episodios/ep-NN/episodio.json
 import fs from "node:fs";
-import { gestoDe, bracosDe } from "../src/biblioteca/personagens/poses.ts";
+import { gestoDe, bracosDe, cotoveloDe, medidasDe, pontoBraco } from "../src/biblioteca/personagens/poses.ts";
+import path from "node:path";
 
 const [, , plantaArq, epArq] = process.argv;
 const planta = JSON.parse(fs.readFileSync(plantaArq, "utf8"));
@@ -16,12 +17,10 @@ const mm = (A, B) => A.map((r) => [0, 1, 2].map((j) => r[0] * B[0][j] + r[1] * B
 const mv = (M, v) => M.map((r) => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
 const euler = ([x, y, z]) => mm(mm(rotX(x), rotY(y)), rotZ(z)); // three.js "XYZ"
 
-function medidas(f) {
-  const crianca = f.tipo === "crianca";
-  const B = crianca ? { torso: 0.85, legs: 1.0 } : { torso: 1.1, legs: 1.4 };
-  const HH = f.altura / (1 + B.torso + B.legs);
-  const R = f.raio;
-  return { R, cabecaR: HH * 0.52, troncoA: HH * B.torso, bracoL: HH * 1.05, pernaL: HH * B.legs };
+const epJson = JSON.parse(fs.readFileSync(epArq && epArq.endsWith(".json") ? epArq : path.join(path.dirname(plantaArq), "episodio.json"), "utf8"));
+function medidas(f, id) {
+  const m = medidasDe(f, epJson.visual?.[id]?.forma ?? {});
+  return { ...m, R: m.R };
 }
 const dentro = (p, c, r, folga) => { const q = p.map((x, i) => (x - c[i]) / (r[i] * folga)); return q[0] ** 2 + q[1] ** 2 + q[2] ** 2 < 1; };
 
@@ -43,7 +42,8 @@ for (const c of planta.cenas) {
   const cam = c.camera.pontos[0].pos;
   c.atores.forEach((a, i) => {
     const f = planta.personagens[a.id];
-    const m = medidas(f);
+    const m = medidas(f, a.id);
+    const ritmo = epJson.visual?.[a.id]?.forma?.ritmo ?? "firme";
     const sentado = a.pose === "sentado";
     const ate = a.ate ?? a.de;
     const anda = Math.hypot(ate[0] - a.de[0], ate[1] - a.de[1]) > 0.05;
@@ -58,12 +58,13 @@ for (const c of planta.cenas) {
       const passo = anda ? Math.sin(t * 6) * 0.5 : 0;
       let acaoT = a.acao; for (const q of a.sequencia || []) if (t / c.duracao >= q.t) acaoT = q.acao;
       const gesto = gestoDe(acaoT); gestoUsado = gesto;
-      const [bE, bD] = bracosDe(gesto, s, passo, 0);
-      [[-1, bE], [1, bD]].forEach(([lado, rot], k) => {
+      const [bE, bD] = bracosDe(gesto, s, passo, 0, ritmo, m.abre);
+      const [cE, cD] = cotoveloDe(gesto, s, ritmo);
+      [[-1, bE, cE], [1, bD, cD]].forEach(([lado, rot, dobra], k) => {
         const M = euler([rot[0], rot[1], -rot[2]]); // mesmo sinal do Braco no Personagem.tsx
-        for (const fr of [0.35, 0.65, 0.95]) {
-          const loc = mv(M, [0, -m.bracoL * fr, 0]);
-          const p = [lado * m.R * 0.74 + loc[0], ombroY + loc[1], loc[2]]; // espaço do tronco (origem no quadril)
+        for (const fr of [0.35, 0.5, 0.65, 0.8, 0.95]) {
+          const loc = pontoBraco(M, dobra, m.bracoL, fr);
+          const p = [lado * m.ombroX + loc[0], ombroY + loc[1], loc[2]]; // espaço do tronco (origem no quadril)
           const tronco = dentro(p, [0, m.troncoA * 0.42, 0], [m.R * 0.95, m.troncoA * 0.56, m.R * 0.8], 0.97) || dentro(p, [0, m.troncoA * 0.78, 0], [m.R * 0.72, m.troncoA * 0.32, m.R * 0.62], 0.97);
           const cab = dentro(p, [0, m.troncoA + m.cabecaR * 0.86, 0], [m.cabecaR * 1.1, m.cabecaR * 0.98, m.cabecaR * 0.96], 1);
           // espaço do mundo

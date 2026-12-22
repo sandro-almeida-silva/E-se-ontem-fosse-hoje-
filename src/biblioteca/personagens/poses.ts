@@ -40,10 +40,66 @@ export function objetoNaMao(acao = ""): "garrafa" | "pao" | "caixinha" | "escova
 }
 
 
+import type { Forma } from "../../nucleo/planta";
+
+// Medidas do corpo compartilhadas pelo render, pelo harness de membros e pelo calculo de posição das mãos.
+export interface Medidas { R: number; HH: number; cabecaR: number; troncoA: number; bracoL: number; pernaL: number; cintura: [number, number]; ombroX: number; abre: number }
+export function medidasDe(f: { tipo: string; altura: number; raio: number }, forma: Forma = {}): Medidas {
+  const crianca = f.tipo === "crianca";
+  const B = crianca ? { torso: 0.85, legs: 1.0 } : { torso: 1.1, legs: 1.4 };
+  const HH = f.altura / (1 + B.torso + B.legs);
+  const cintura: [number, number] = forma.corpo === "barril" ? [1.0, 0.95] : forma.corpo === "magro" ? [0.78, 0.82] : [0.95, 0.72];
+  return { R: f.raio, HH, cabecaR: HH * 0.52 * (forma.cabeca ?? 1), troncoA: HH * B.torso, bracoL: HH * 1.05 * (forma.bracos ?? 1), pernaL: HH * B.legs, cintura, ombroX: f.raio * Math.max(0.62, cintura[1] + 0.02), abre: Math.max(0, f.raio * cintura[0] - 0.245) * 2.2 };
+}
+
+// Cotovelo: dobra do antebraço para a frente (rad, >= 0). O antebraço gira em [-dobra, 0, 0] dentro do braço.
+export const VELOC: Record<string, number> = { lento: 0.7, nervoso: 1.4, saltitante: 1.2, mole: 0.8, firme: 1 };
+export const tempoDe = (s0: number, ritmo = "firme") => s0 * (VELOC[ritmo] ?? 1) + 0.22 * Math.sin(s0 * 0.9) + 0.1 * Math.sin(s0 * 2.3 + 1);
+export function cotoveloDe(gesto: Gesto, s0: number, ritmo = "firme"): [number, number] {
+  const s = tempoDe(s0, ritmo);
+  const r = 0.14;
+  let e = r + Math.sin(s * 1.3) * 0.05, d = r + Math.sin(s * 1.1 + 1) * 0.05;
+  switch (gesto) {
+    case "aplaude": e = d = 0.7 + Math.abs(Math.sin(s * 8)) * 0.3; break;
+    case "coca": d = 1.5; e = 0.3; break;
+    case "ombros": e = d = 0.9; break;
+    case "reza": e = d = 1.25; break;
+    case "gesticula": d = 0.9 + Math.sin(s * 3.1 + 0.8) * 0.45; e = 0.8 + Math.sin(s * 2.6 + 1.5) * 0.4; break;
+    case "bordar": e = 0.95; d = 1.0 + Math.sin(s * 5) * 0.15; break;
+    case "digitar": e = 1.0; d = 1.1 + Math.sin(s * 9) * 0.1; break;
+    case "apontar": d = 0.12; break;
+    case "esfregar": d = 0.8 + Math.sin(s * 11) * 0.2; e = 0.9; break;
+    case "erguer": d = 0.35; break;
+    case "ouvido": d = 1.6; break;
+    case "pegar": d = 0.55 + Math.max(0, Math.sin(s * 1.6)) * 0.4; break;
+    case "dar": d = 0.4; break;
+    case "servir": d = 0.8; break;
+    case "celular": e = 1.1; d = 1.2 + Math.sin(s * 1.5) * 0.15; break;
+    case "bracos_cruzados": e = d = 1.25; break;
+    case "rir": e = 0.8; d = 0.9; break;
+    case "correr": e = d = 1.3; break;
+  }
+  return [Math.max(0, e), Math.max(0, d)];
+}
+
+// Ponto do braço (fr de 0 a 1 ao longo do comprimento) no espaço do ombro, com cotovelo no meio.
+export function pontoBraco(M: number[][], dobra: number, comp: number, fr: number): [number, number, number] {
+  const mv = (A: number[][], v: number[]) => A.map((r) => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]) as [number, number, number];
+  if (fr <= 0.5) return mv(M, [0, -comp * fr, 0]);
+  const c = mv(M, [0, -comp * 0.5, 0]);
+  // direção do antebraço: rotação -dobra em x aplicada a (0,-1,0) = (0, -cos, +sin)... em x: y' = y cos - z sin, z' = y sin + z cos com θ=-dobra
+  const th = -dobra;
+  const dl = [0, -Math.cos(th), -Math.sin(th)];
+  const d = mv(M, dl.map((x) => x * comp * (fr - 0.5)));
+  return [c[0] + d[0], c[1] + d[1], c[2] + d[2]];
+}
+
 export type Rot3 = [number, number, number];
-export function bracosDe(gesto: Gesto, s: number, passo: number, riso: number): [Rot3, Rot3] {
-  let bE: Rot3 = [-passo * 0.8 + Math.sin(s * 1.3) * 0.04, 0, 0.12];
-  let bD: Rot3 = [passo * 0.8 + Math.sin(s * 1.1 + 1) * 0.04, 0, -0.12];
+export function bracosDe(gesto: Gesto, s0: number, passo: number, riso: number, ritmo = "firme", abre = 0): [Rot3, Rot3] {
+  // tempo deformado: o movimento acelera e freia em vez de girar em velocidade constante (menos robótico)
+  const s = tempoDe(s0, ritmo);
+  let bE: Rot3 = [-passo * 0.8 + Math.sin(s * 1.3) * 0.04, 0, 0.12 + abre];
+  let bD: Rot3 = [passo * 0.8 + Math.sin(s * 1.1 + 1) * 0.04, 0, -0.12 - abre];
   if (gesto === "aplaude") { const ap = Math.abs(Math.sin(s * 8)); bE = [-1.3, -0.15 + ap * 0.5, 0.2 + ap * 0.2]; bD = [-1.3, 0.15 - ap * 0.5, -0.2 - ap * 0.2]; }
   if (gesto === "coca") { bD = [-0.15, 0, -(2.75 + Math.sin(s * 6) * 0.08)]; bE = [0, 0, 0.3]; }
   if (gesto === "ombros") { const l = 0.5 + Math.sin(s * 2.2) * 0.2; bE = [-0.3, 0, 1.2 + l * 0.3]; bD = [-0.3, 0, -(1.2 + l * 0.3)]; }

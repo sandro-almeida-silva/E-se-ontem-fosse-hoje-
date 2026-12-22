@@ -33,11 +33,11 @@ def quarto_golpista():
 
 planta = {
     "personagens": {
-        "zefa": {"tipo": "idoso", "altura": 1.55, "raio": 0.27},
-        "davi": {"tipo": "adulto", "altura": 1.75, "raio": 0.27},
+        "zefa": {"tipo": "idoso", "altura": 1.5, "raio": 0.31},
+        "davi": {"tipo": "adulto", "altura": 1.82, "raio": 0.22},
         "lari": {"tipo": "crianca", "altura": 1.3, "raio": 0.22},
-        "bia": {"tipo": "crianca", "altura": 1.2, "raio": 0.22},
-        "golpista": {"tipo": "adulto", "altura": 1.7, "raio": 0.25},
+        "bia": {"tipo": "crianca", "altura": 1.15, "raio": 0.25},
+        "golpista": {"tipo": "adulto", "altura": 1.68, "raio": 0.3},
     },
     "cenarios": {
         "sala": sala_zefa(),

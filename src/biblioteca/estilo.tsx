@@ -30,7 +30,7 @@ export const useToon = (cor: string, emissivo?: string, plano?: boolean) =>
 
 const MAT_CONTORNO = new THREE.MeshBasicMaterial({ color: TINTA, side: THREE.BackSide });
 
-type Geo = "caixa" | "cilindro" | "esfera" | "capsula" | "cone";
+type Geo = "caixa" | "cilindro" | "esfera" | "capsula" | "cone" | "toro";
 
 export interface PecaProps {
   geo: Geo;
@@ -57,6 +57,8 @@ function geometria(geo: Geo, args: number[]) {
       return <capsuleGeometry args={[args[0], args[1], 6, 16]} />;
     case "cone":
       return <coneGeometry args={[args[0], args[1], 20]} />;
+    case "toro":
+      return <torusGeometry args={[args[0], args[1], 8, 24]} />;
   }
 }
 

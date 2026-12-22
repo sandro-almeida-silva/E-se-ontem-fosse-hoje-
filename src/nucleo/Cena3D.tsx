@@ -41,6 +41,15 @@ export function acaoEm(a: { acao?: string; sequencia?: { t: number; acao: string
   return atual;
 }
 
+// Ação anterior e quanto da transição (0.45 s) já passou: o Personagem mistura as duas poses
+export function transicaoEm(a: { acao?: string; sequencia?: { t: number; acao: string }[] }, t: number, dur: number): { ant?: string; mistura: number } {
+  if (!a.sequencia?.length) return { mistura: 1 };
+  let ant: string | undefined = a.acao, atual = a.acao, tIni = 0;
+  for (const p of a.sequencia) if (t >= p.t) { ant = atual; atual = p.acao; tIni = p.t; }
+  if (tIni === 0) return { mistura: 1 };
+  return { ant, mistura: Math.min(1, ((t - tIni) * dur) / 0.45) };
+}
+
 // Poeira flutuando no ar (camada de ambiente): pontos pequenos subindo devagar, determinísticos por quadro.
 const Poeira: React.FC<{ c: Cenario; segundos: number }> = ({ c, segundos }) => {
   const n = 90;
@@ -205,7 +214,7 @@ export const Cena3D: React.FC<{ planta: Planta; ep: Episodio; cena: Cena; quadro
         const assento = a.pose === "sentado" ? c.objetos.find((o) => o.id === a.assento)?.assento : undefined;
         return (
           <group key={a.id} position={[x, 0, z]} rotation={[0, rumo, 0]}>
-            <Personagem ficha={ficha} visual={visual} acao={acaoEm(a, t)} tela={ep.cenas[String(cena.n)]?.telas?.[a.id]} sentado={a.pose === "sentado"} alturaAssento={assento} segundos={segundos} andando={percorrido} velocidade={v} semente={i + cena.n} />
+            <Personagem ficha={ficha} visual={visual} acao={acaoEm(a, t)} acaoAnt={transicaoEm(a, t, cena.duracao).ant} mistura={transicaoEm(a, t, cena.duracao).mistura} tela={ep.cenas[String(cena.n)]?.telas?.[a.id]} sentado={a.pose === "sentado"} alturaAssento={assento} segundos={segundos} andando={percorrido} velocidade={v} semente={i + cena.n} />
           </group>
         );
       })}

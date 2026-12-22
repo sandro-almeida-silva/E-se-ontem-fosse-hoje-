@@ -4,7 +4,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import type { FichaPersonagem, Visual } from "../../nucleo/planta";
 import { Peca, PALETA } from "../estilo";
-import { gestoDe, objetoNaMao, bracosDe, type Gesto } from "./poses";
+import { gestoDe, objetoNaMao, bracosDe, cotoveloDe, medidasDe, tempoDe } from "./poses";
 
 export interface PersonagemProps {
   ficha: FichaPersonagem;
@@ -17,6 +17,8 @@ export interface PersonagemProps {
   velocidade: number; // m/s
   semente: number;
   tela?: string; // texto mostrado na tela do celular
+  acaoAnt?: string; // ação anterior (para a transição suave)
+  mistura?: number; // 0 a 1: quanto da transição já passou
 }
 
 function texturaTela(texto: string) {
@@ -42,30 +44,36 @@ function texturaTela(texto: string) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
-const Braco: React.FC<{ lado: 1 | -1; ombro: [number, number, number]; comp: number; rot: [number, number, number]; cor: string; pele: string; mao?: React.ReactNode }> = ({ ombro, comp, rot, cor, mao }) => (
+const Braco: React.FC<{ lado: 1 | -1; ombro: [number, number, number]; comp: number; rot: [number, number, number]; dobra: number; cor: string; pele: string; mao?: React.ReactNode }> = ({ ombro, comp, rot, dobra, cor, mao }) => (
   <group position={ombro} rotation={[rot[0], rot[1], -rot[2]]}>
-    {/* braço de traço único, como nos eps. 1 a 8 */}
-    <Peca geo="capsula" args={[comp * 0.05, comp * 0.85]} pos={[0, -comp * 0.47, 0]} cor={cor} contorno={2.5} />
-    <group position={[0, -comp * 0.95, 0]}>
-      <Peca geo="esfera" args={[comp * 0.085]} cor="#1d1612" contorno={0} />
-      {mao && <group position={[0, -0.02, 0.03]}>{mao}</group>}
+    {/* braço de traço com cotovelo: o antebraço dobra para a frente */}
+    <Peca geo="capsula" args={[comp * 0.05, comp * 0.4]} pos={[0, -comp * 0.25, 0]} cor={cor} contorno={2.5} />
+    <Peca geo="esfera" args={[comp * 0.056]} pos={[0, -comp * 0.5, 0]} cor={cor} contorno={1.5} />
+    <group position={[0, -comp * 0.5, 0]} rotation={[-dobra, 0, 0]}>
+      <Peca geo="capsula" args={[comp * 0.045, comp * 0.36]} pos={[0, -comp * 0.23, 0]} cor={cor} contorno={2.5} />
+      <group position={[0, -comp * 0.45, 0]}>
+        <Peca geo="esfera" args={[comp * 0.085]} cor="#1d1612" contorno={0} />
+        {mao && <group position={[0, -0.02, 0.03]}>{mao}</group>}
+      </group>
     </group>
   </group>
 );
 
-export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sentado, alturaAssento = 0.45, segundos, andando, velocidade, semente, tela }) => {
+const suave = (x: number) => x * x * (3 - 2 * x);
+// transição com antecipação e leve passada do ponto (a pose "estala" um pouco antes de assentar)
+const sobe = (x: number) => { const t = Math.min(1, Math.max(0, x)); const c1 = 1.5; return 1 + (c1 + 1) * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const lerp3 = (a: number[], b: number[], t: number): [number, number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+
+export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sentado, alturaAssento = 0.45, segundos, andando, velocidade, semente, tela, acaoAnt, mistura = 1 }) => {
   const H = ficha.altura;
   const R = ficha.raio;
   const gesto = gestoDe(acao);
-  const crianca = ficha.tipo === "crianca";
-  // Proporções dos eps. 1 a 8 (toon.ts, BUILD): cabeça 1, tronco-feijão 1,1 e pernas 1,4, em alturas de cabeça.
-  // Criança: cabeça maior, pernas mais curtas.
-  const B = crianca ? { torso: 0.85, legs: 1.0 } : { torso: 1.1, legs: 1.4 };
-  const HH = H / (1 + B.torso + B.legs);
-  const cabecaR = HH * 0.52;
-  const pernaL = HH * B.legs;
-  const troncoA = HH * B.torso;
-  const bracoL = HH * 1.05;
+  const gestoAnt = gestoDe(acaoAnt);
+  const forma = visual.forma ?? {};
+  const m = medidasDe(ficha, forma);
+  const { HH, cabecaR, pernaL, troncoA, bracoL } = m;
+  const ritmo = forma.ritmo ?? "firme";
+  const amp = ritmo === "nervoso" ? 1.5 : ritmo === "lento" ? 0.7 : ritmo === "mole" ? 1.1 : 1;
   const TINTA = "#1d1612";
   const misturar = (a: string, b: string, t: number) => {
     const ca = parseInt(a.slice(1), 16), cb = parseInt(b.slice(1), 16);
@@ -79,8 +87,8 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
   // ciclo de passada pela distância andada: o pé nunca "patina" no chão
   const fase = (andando / (pernaL * 1.25)) * Math.PI;
   const passo = velocidade > 0.05 ? Math.sin(fase) * Math.min(0.7, 0.3 + velocidade * 0.25) : 0;
-  const quique = velocidade > 0.05 ? Math.abs(Math.sin(fase)) * 0.03 : 0;
-  const respira = 1 + Math.sin(s * 2.2) * 0.012;
+  const quique = velocidade > 0.05 ? Math.abs(Math.sin(fase)) * 0.03 : (ritmo === "saltitante" && !sentado ? Math.abs(Math.sin(s * 3.3)) * 0.022 : 0);
+  const respira = 1 + Math.sin(s * 2.2) * 0.012 * (ritmo === "lento" ? 1.6 : 1);
   const act = (acao ?? "").toLowerCase();
   const susto = /susto|tremendo|assusta|pálid|palid|espanta/.test(act);
   const braba = /desconfia|séria|seria|franz|vigia|segura a mão|segura a mao|cruza/.test(act);
@@ -90,9 +98,29 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
 
   const quadrilY = sentado ? alturaAssento + 0.05 : pernaL + quique;
   const ombroY = troncoA * 0.86;
+  const ombroX = m.ombroX;
+  const [cintBaixo, cintAlto] = m.cintura;
 
   // braços: rotação [x (frente/trás), y, z (abrir)]
-  const [bE, bD] = bracosDe(gesto, s, passo, riso);
+  const mix = sobe(mistura);
+  let [bE, bD] = bracosDe(gesto, s, passo, riso, ritmo, m.abre);
+  let [cE, cD] = cotoveloDe(gesto, s, ritmo);
+  if (mistura < 1 && acaoAnt !== undefined) {
+    const [aE, aD] = bracosDe(gestoAnt, s, passo, riso, ritmo, m.abre);
+    const [dE, dD] = cotoveloDe(gestoAnt, s, ritmo);
+    bE = lerp3(aE, bE, mix); bD = lerp3(aD, bD, mix);
+    cE = dE + (cE - dE) * mix; cD = dD + (cD - dD) * mix;
+  }
+  // movimento secundário: peso que passa de um pé para o outro, torção do tronco e cabeça que atrasa em relação ao corpo
+  const ts = tempoDe(s, ritmo);
+  const parado = velocidade < 0.05;
+  const balanco = parado ? Math.sin(ts * 0.62 + semente) * 0.022 * amp : 0;
+  const rolagem = -balanco * 1.8 + (parado ? Math.sin(ts * 1.1) * 0.015 * amp : 0);
+  const torcao = Math.sin(ts * 0.8 + 0.5) * 0.07 * amp + (gesto === "gesticula" || gesto === "apontar" ? Math.sin(ts * 2.6) * 0.1 : 0);
+  const curvado = (forma.curvado ?? 0) + (ritmo === "mole" ? 0.05 : 0) + (gesto === "bordar" || gesto === "digitar" || gesto === "celular" ? 0.12 : 0) + (gesto === "correr" ? 0.25 : 0);
+  const cabX = Math.sin(ts * 0.9 - 0.7) * 0.05 * amp - curvado * 0.7 + (falando ? Math.sin(s * 7.5) * 0.05 : 0) + (susto ? -0.12 : 0);
+  const cabY = Math.sin(ts * 0.6 - 0.9) * 0.14 * amp - torcao * 0.6;
+  const cabZ = Math.sin(ts * 0.7 - 0.4) * 0.05 * amp + (braba ? 0.04 : 0);
   const texTela = useMemo(() => (tela ? texturaTela(tela) : null), [tela]);
 
   const item = objetoNaMao(acao);
@@ -137,6 +165,17 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
       <Peca geo="caixa" args={[0.03, 0.22, 0.05]} pos={[0, -0.1, 0.02]} cor={PALETA.madeira} contorno={0.6} />
     ) : null;
 
+  const sob = forma.sobrancelha ?? "grossa";
+  const sobE = sob === "fina" ? 0.024 : 0.045, sobL = sob === "fina" ? 0.26 : 0.3, sobArq = sob === "arqueada" ? 0.3 : 0;
+  const ol = forma.olhos ?? "oval";
+  const olR = ol === "grande" ? 0.14 : ol === "pequeno" ? 0.068 : 0.1;
+  const olEy = ol === "grande" ? 1.5 : ol === "semi" ? 0.95 : ol === "pequeno" ? 1.25 : 1.7;
+  const olEx = ol === "semi" ? 1.2 : 0.9;
+  const extras = forma.extras ?? [];
+  const estiloCabelo = forma.cabelo ?? "curto";
+  const corCabelo = visual.cabelo ?? "#3a2a1f";
+  const corSombra = misturar(visual.pele, TINTA, 0.3);
+
   const pernaRot = (lado: 1 | -1): [number, number, number] => (sentado ? [-Math.PI / 2, 0, 0] : [lado * passo, 0, 0]);
 
   return (
@@ -153,9 +192,9 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
           <Peca key={"c" + lado} geo="capsula" args={[pernaL * 0.045, alturaAssento * 0.75]} pos={[lado * R * 0.32, alturaAssento * 0.5, pernaL * 0.85]} cor={corPerna} contorno={2.5} />
         ))}
       {/* tronco-feijão: mais largo embaixo, sem pescoço */}
-      <group position={[0, quadrilY, 0]} rotation={[gesto === "correr" ? 0.25 : riso * 2, 0, 0]} scale={[respira, respira, respira]}>
-        <Peca geo="esfera" args={[1]} pos={[0, troncoA * 0.42, 0]} esc={[R * 0.95, troncoA * 0.56, R * 0.8]} cor={visual.roupa} contorno={1.2} />
-        <Peca geo="esfera" args={[1]} pos={[0, troncoA * 0.78, 0]} esc={[R * 0.72, troncoA * 0.32, R * 0.62]} cor={visual.roupa} contorno={1.2} />
+      <group position={[balanco, quadrilY, 0]} rotation={[curvado + riso * 2, torcao, rolagem]} scale={[respira, respira, respira]}>
+        <Peca geo="esfera" args={[1]} pos={[0, troncoA * 0.42, 0]} esc={[R * cintBaixo, troncoA * 0.56, R * 0.8]} cor={visual.roupa} contorno={1.2} />
+        <Peca geo="esfera" args={[1]} pos={[0, troncoA * 0.78, 0]} esc={[R * cintAlto, troncoA * 0.32, R * 0.62]} cor={visual.roupa} contorno={1.2} />
         {visual.acessorio === "xale" && <Peca geo="esfera" args={[1]} pos={[0, troncoA * 0.84, 0]} esc={[R * 0.82, troncoA * 0.2, R * 0.7]} cor={visual.assinatura} contorno={1.2} />}
         {visual.acessorio === "fone" && (
           <group position={[0, troncoA * 0.98, 0]}>
@@ -167,15 +206,15 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
         {visual.acessorio !== "xale" && [0.35, 0.55].map((f) => (
           <Peca key={f} geo="esfera" args={[R * 0.06]} pos={[0, troncoA * f, R * 0.79]} cor={visual.assinatura === visual.roupa ? "#ffffff" : visual.assinatura} contorno={0.8} />
         ))}
-        <Braco lado={-1} ombro={[-R * 0.74, ombroY, 0]} comp={bracoL} rot={bE} cor={corBraco} pele={visual.pele} />
-        <Braco lado={1} ombro={[R * 0.74, ombroY, 0]} comp={bracoL} rot={bD} cor={corBraco} pele={visual.pele} mao={mao} />
+        <Braco lado={-1} ombro={[-ombroX, ombroY, 0]} comp={bracoL} rot={bE} dobra={cE} cor={corBraco} pele={visual.pele} />
+        <Braco lado={1} ombro={[ombroX, ombroY, 0]} comp={bracoL} rot={bD} dobra={cD} cor={corBraco} pele={visual.pele} mao={mao} />
         {/* cabeça redonda grande */}
-        <group position={[0, troncoA + cabecaR * 0.86, 0]} rotation={[gesto === "ouvido" ? 0 : Math.sin(s * 0.9) * 0.05, gesto === "ouvido" ? 0.5 : Math.sin(s * 0.6) * 0.12, gesto === "ouvido" ? -0.25 : 0]}>
+        <group position={[0, troncoA + cabecaR * 0.86, 0]} rotation={gesto === "ouvido" ? [0, 0.5, -0.25] : [cabX, cabY, cabZ]}>
           {/* cabeça do Ricks Clips: clara, mais larga que alta, sem nariz, contorno grosso de pincel, sem luz de cena */}
           <Peca geo="esfera" args={[cabecaR]} esc={[1.1, 0.98, 0.96]} cor={visual.pele} contorno={2.6} plano />
           {/* sobrancelhas grossas e arqueadas, sempre visíveis e altas na testa */}
           {[-1, 1].map((l) => (
-            <Peca key={"s" + l} geo="capsula" args={[cabecaR * 0.045, cabecaR * 0.3]} pos={[l * cabecaR * 0.4, cabecaR * (0.5 + (susto ? 0.12 : 0) + Math.sin(s * 1.9 + l) * 0.025 + (falando ? Math.max(0, Math.sin(s * 6 + l * 2)) * 0.05 : 0)), cabecaR * 0.86]} rot={[0, 0, Math.PI / 2 + (braba ? -l * 0.4 : susto ? l * 0.25 : l * 0.12)]} cor={TINTA} contorno={0} plano />
+            <Peca key={"s" + l} geo="capsula" args={[cabecaR * sobE, cabecaR * sobL]} pos={[l * cabecaR * 0.4, cabecaR * (0.5 + (susto ? 0.12 : 0) + Math.sin(s * 1.9 + l) * 0.025 + (falando ? Math.max(0, Math.sin(s * 6 + l * 2)) * 0.05 : 0)), cabecaR * 0.86]} rot={[0, 0, Math.PI / 2 + (braba ? -l * 0.4 : susto ? l * 0.25 : l * 0.12) + l * sobArq]} cor={TINTA} contorno={0} plano />
           ))}
           {/* olhos: ovais altos; anel branco no susto; traço no riso; meia pálpebra na cara fechada */}
           {[-1, 1].map((l) =>
@@ -190,7 +229,7 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
                 <Peca geo="esfera" args={[cabecaR * 0.06]} pos={[0, 0, cabecaR * 0.07]} esc={[1, 1, 0.5]} cor={TINTA} contorno={0} plano />
               </group>
             ) : (
-              <Peca key={l} geo="esfera" args={[cabecaR * 0.1]} pos={[l * cabecaR * 0.34 + Math.sin(s * 0.9 + semente) * cabecaR * 0.05, cabecaR * 0.16, cabecaR * 0.92]} esc={[0.9, (piscando ? 0.18 : 1.7), 0.5]} cor={TINTA} contorno={0} plano />
+              <Peca key={l} geo="esfera" args={[cabecaR * olR]} pos={[l * cabecaR * 0.34 + Math.sin(s * 0.9 + semente) * cabecaR * 0.05, cabecaR * 0.16, cabecaR * 0.92]} esc={[olEx, (piscando ? 0.18 : olEy), 0.5]} cor={TINTA} contorno={0} plano />
             ),
           )}
           {/* boca: sorriso em D com fileira de dentes quando ri, fala ou sorri; traço pesado quando brava */}
@@ -205,7 +244,35 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
             <Peca geo="capsula" args={[cabecaR * 0.04, cabecaR * 0.24]} rot={[0, 0, Math.PI / 2]} pos={[0, -cabecaR * 0.36, cabecaR * 0.9]} cor={TINTA} contorno={0} plano />
           )}
           {/* cabelo só no alto e atrás: nunca cobre olhos e boca */}
-          <Peca geo="esfera" args={[cabecaR * 1.02]} pos={[0, cabecaR * 0.2, -cabecaR * 0.14]} esc={[1, 0.88, 0.92]} cor={visual.cabelo ?? "#3a2a1f"} contorno={0} />
+          {estiloCabelo !== "calvo" && estiloCabelo !== "cacho" && <Peca geo="esfera" args={[cabecaR * 1.02]} pos={[0, cabecaR * 0.2, -cabecaR * 0.14]} esc={[1, 0.88, 0.92]} cor={corCabelo} contorno={0} />}
+          {estiloCabelo === "coque" && <Peca geo="esfera" args={[cabecaR * 0.34]} pos={[0, cabecaR * 1.0, -cabecaR * 0.42]} cor={corCabelo} contorno={1.2} />}
+          {estiloCabelo === "topete" && <Peca geo="capsula" args={[cabecaR * 0.2, cabecaR * 0.55]} pos={[0, cabecaR * 1.08, cabecaR * 0.12]} rot={[-0.9, 0, 0.25]} cor={corCabelo} contorno={1.2} />}
+          {estiloCabelo === "franja" && <Peca geo="capsula" args={[cabecaR * 0.11, cabecaR * 0.95]} pos={[0, cabecaR * 0.8, cabecaR * 0.62]} rot={[0, 0, Math.PI / 2]} cor={corCabelo} contorno={0.8} />}
+          {estiloCabelo === "trancas" && [-1, 1].map((l) => (
+            <group key={"t" + l}>
+              <Peca geo="capsula" args={[cabecaR * 0.15, cabecaR * 0.85]} pos={[l * cabecaR * 1.02, -cabecaR * 0.35, -cabecaR * 0.1]} rot={[0, 0, l * 0.12]} cor={corCabelo} contorno={1.2} />
+              <Peca geo="esfera" args={[cabecaR * 0.17]} pos={[l * cabecaR * 1.0, cabecaR * 0.12, -cabecaR * 0.08]} cor={visual.assinatura} contorno={1} />
+            </group>
+          ))}
+          {estiloCabelo === "cacho" && (
+            <group>
+              <Peca geo="esfera" args={[cabecaR * 1.08]} pos={[0, cabecaR * 0.62, -cabecaR * 0.5]} esc={[1.1, 1, 0.9]} cor={corCabelo} contorno={1.4} />
+              {[-1, 1].map((l) => <Peca key={"p" + l} geo="esfera" args={[cabecaR * 0.42]} pos={[l * cabecaR * 1.05, cabecaR * 0.5, -cabecaR * 0.15]} cor={corCabelo} contorno={1.2} />)}
+            </group>
+          )}
+          {extras.includes("oculos") && (
+            <group position={[0, cabecaR * 0.16, cabecaR * 0.93]}>
+              {[-1, 1].map((l) => <Peca key={"o" + l} geo="toro" args={[cabecaR * 0.2, cabecaR * 0.028]} pos={[l * cabecaR * 0.34, 0, 0]} cor={TINTA} contorno={0} plano />)}
+              <Peca geo="capsula" args={[cabecaR * 0.02, cabecaR * 0.16]} rot={[0, 0, Math.PI / 2]} cor={TINTA} contorno={0} plano />
+            </group>
+          )}
+          {extras.includes("bigode") && <Peca geo="capsula" args={[cabecaR * 0.07, cabecaR * 0.4]} pos={[0, -cabecaR * 0.2, cabecaR * 0.92]} rot={[0, 0, Math.PI / 2]} cor={corCabelo} contorno={0} plano />}
+          {extras.includes("barba") && <Peca geo="esfera" args={[cabecaR * 0.58]} pos={[0, -cabecaR * 0.5, cabecaR * 0.42]} esc={[1.35, 0.6, 0.75]} cor={corSombra} contorno={0} plano />}
+          {extras.includes("sardas") && [[-1, 0.5], [-1, 0.7], [-1, 0.6], [1, 0.5], [1, 0.7], [1, 0.6]].map(([l, x], i) => (
+            <Peca key={"sd" + i} geo="esfera" args={[cabecaR * 0.028]} pos={[l * cabecaR * x * 0.85, -cabecaR * (0.02 + (i % 3) * 0.08), cabecaR * 0.84]} cor={misturar(visual.pele, "#a8643a", 0.75)} contorno={0} plano />
+          ))}
+          {extras.includes("bochechas") && [-1, 1].map((l) => <Peca key={"b" + l} geo="esfera" args={[cabecaR * 0.16]} pos={[l * cabecaR * 0.62, -cabecaR * 0.14, cabecaR * 0.78]} esc={[1.2, 0.8, 0.3]} cor="#f0a39a" contorno={0} plano />)}
+          {extras.includes("rugas") && [-1, 1].map((l) => [0, 1].map((k) => <Peca key={"r" + l + k} geo="capsula" args={[cabecaR * 0.012, cabecaR * 0.12]} pos={[l * cabecaR * 0.62, cabecaR * (0.16 - k * 0.08), cabecaR * 0.78]} rot={[0, l * 0.5, Math.PI / 2 + l * (0.3 - k * 0.5)]} cor={misturar(visual.pele, TINTA, 0.5)} contorno={0} plano />))}
           {visual.acessorio === "lenco" && <Peca geo="esfera" args={[cabecaR * 1.06]} pos={[0, cabecaR * 0.36, -cabecaR * 0.1]} esc={[1, 0.62, 0.95]} cor={visual.assinatura} />}
           {visual.acessorio === "touca" && <Peca geo="cilindro" args={[cabecaR * 0.9, cabecaR * 0.95, cabecaR * 0.8]} pos={[0, cabecaR * 1.0, 0]} cor="#f6f3ea" />}
           {visual.acessorio === "chapeu" && <Peca geo="cilindro" args={[cabecaR * 1.5, cabecaR * 1.5, cabecaR * 0.1]} pos={[0, cabecaR * 0.82, 0]} cor={visual.assinatura} />}

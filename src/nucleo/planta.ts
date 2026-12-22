@@ -77,7 +77,21 @@ export interface Planta {
 }
 
 // Camada de direção de arte do episódio (episodio.json): o que a planta não descreve.
+// Silhueta e jeito próprios de cada personagem (sem isto todos saem do mesmo molde)
+export interface Forma {
+  cabeca?: number; // escala da cabeça (1 = padrão)
+  corpo?: "pera" | "barril" | "magro"; // formato do tronco
+  bracos?: number; // escala do comprimento dos braços
+  cabelo?: "calvo" | "coque" | "topete" | "trancas" | "cacho" | "franja" | "curto";
+  olhos?: "oval" | "grande" | "pequeno" | "semi";
+  sobrancelha?: "grossa" | "fina" | "arqueada";
+  extras?: ("oculos" | "bigode" | "barba" | "sardas" | "bochechas" | "rugas" | "laco")[];
+  ritmo?: "lento" | "nervoso" | "saltitante" | "mole" | "firme"; // como se move
+  curvado?: number; // inclinação do tronco para a frente (rad)
+}
+
 export interface Visual {
+  forma?: Forma;
   pele: string;
   roupa: string;
   assinatura: string; // cor-assinatura
