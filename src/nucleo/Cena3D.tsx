@@ -41,6 +41,13 @@ export function acaoEm(a: { acao?: string; sequencia?: { t: number; acao: string
   return atual;
 }
 
+// Expressão e olhar ativos no instante t (a sequência pode trocar os dois junto com a ação)
+export function rostoEm(a: { expressao?: string; olhar?: string; sequencia?: { t: number; expressao?: string; olhar?: string }[] }, t: number): { expressao?: string; olhar?: string } {
+  let e = a.expressao, o = a.olhar;
+  for (const p of a.sequencia ?? []) if (t >= p.t) { if (p.expressao) e = p.expressao; if (p.olhar) o = p.olhar; }
+  return { expressao: e, olhar: o };
+}
+
 // Ação anterior e quanto da transição (0.45 s) já passou: o Personagem mistura as duas poses
 export function transicaoEm(a: { acao?: string; sequencia?: { t: number; acao: string }[] }, t: number, dur: number): { ant?: string; mistura: number } {
   if (!a.sequencia?.length) return { mistura: 1 };
@@ -216,6 +223,14 @@ export const Cena3D: React.FC<{ planta: Planta; ep: Episodio; cena: Cena; quadro
         }
         const rumo = Math.atan2(alvoX - x, alvoZ - z);
         const assento = a.pose === "sentado" ? c.objetos.find((o) => o.id === a.assento)?.assento : undefined;
+        const rs = rostoEm(a, t);
+        let olharX = 0, olharY = 0;
+        if (rs.olhar === "baixo") olharY = -1; else if (rs.olhar === "cima") olharY = 1;
+        else if (rs.olhar === "esquerda") olharX = 1; else if (rs.olhar === "direita") olharX = -1;
+        else if (rs.olhar && rs.olhar !== "camera") {
+          const o = cena.atores.find((b) => b.id === rs.olhar);
+          if (o) { const [ox, oz] = posAtor(o, t); const ang = Math.atan2(ox - x, oz - z) - rumo; olharX = Math.max(-1, Math.min(1, Math.sin(ang) * 1.6)); }
+        }
         const carregado = c.objetos.find((o) => objetoEm(o, bases[o.id], cena.objetosMov?.[o.id], t).naMao === a.id);
         const carrega = carregado ? (
           <group position={[0, -carregado.tamanho[2] * 0.45, 0.04]}>
@@ -224,7 +239,7 @@ export const Cena3D: React.FC<{ planta: Planta; ep: Episodio; cena: Cena; quadro
         ) : undefined;
         return (
           <group key={a.id} position={[x, 0, z]} rotation={[0, rumo, 0]}>
-            <Personagem ficha={ficha} visual={visual} acao={acaoEm(a, t)} acaoAnt={transicaoEm(a, t, cena.duracao).ant} mistura={transicaoEm(a, t, cena.duracao).mistura} tela={ep.cenas[String(cena.n)]?.telas?.[a.id]} sentado={a.pose === "sentado"} alturaAssento={assento} segundos={segundos} andando={percorrido} velocidade={v} semente={i + cena.n} carrega={carrega} />
+            <Personagem ficha={ficha} visual={visual} acao={acaoEm(a, t)} acaoAnt={transicaoEm(a, t, cena.duracao).ant} mistura={transicaoEm(a, t, cena.duracao).mistura} tela={ep.cenas[String(cena.n)]?.telas?.[a.id]} sentado={a.pose === "sentado"} alturaAssento={assento} segundos={segundos} andando={percorrido} velocidade={v} semente={i + cena.n} carrega={carrega} expressao={rs.expressao} olharX={olharX} olharY={olharY} />
           </group>
         );
       })}

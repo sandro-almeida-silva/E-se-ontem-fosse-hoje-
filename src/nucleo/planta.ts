@@ -37,7 +37,10 @@ export interface Ator {
   assento?: string;
   acao?: string;
   // vários gestos na mesma cena: a ação ativa é a última com t <= progresso (0 a 1)
-  sequencia?: { t: number; acao: string }[];
+  sequencia?: { t: number; acao: string; expressao?: string; olhar?: string }[];
+  // expressão do rosto (src/biblioteca/personagens/rosto.ts) e para onde os olhos olham: "camera", "baixo", "cima", "esquerda", "direita" ou id de outro ator
+  expressao?: string;
+  olhar?: string;
   // caminho com vários pontos (de -> rota... -> ate) e janela da caminhada no tempo da cena (0 a 1)
   rota?: Vec2[];
   anda?: [number, number];

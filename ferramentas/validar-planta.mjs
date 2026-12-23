@@ -245,6 +245,11 @@ function projetar(cam, p) {
   return [(nx + 1) / 2, (1 - ny) / 2]; // fração da largura e da altura, a partir do canto superior esquerdo
 }
 const ATOR_AMOSTRAS = 21;
+import { EXPRESSOES as EXPR_LISTA } from "../src/biblioteca/personagens/rosto.ts";
+const EXPRESSOES = [...EXPR_LISTA];
+const HUMORES = ["leve", "comico", "tenso", "conflito", "susto", "alivio", "emocionante", "revelacao", "misterio", "reflexivo"];
+const HUMANOS = new Set(["adulto", "idoso", "crianca", "bebe"]);
+const usoExpr = {}, cenasDe = {};
 
 for (const cena of planta.cenas || []) {
   const onde = `cena ${cena.n}`;
@@ -431,6 +436,59 @@ for (const cena of planta.cenas || []) {
       }
     }
   }
+  // Ninguém na frente de ninguém: a cabeça ou o corpo de quem está mais perto da câmera não pode tapar o rosto de quem está atrás.
+  // Sobre o ombro proposital: liste o id de quem fica de costas em "sobreOmbro" (o rosto dele não precisa aparecer).
+  {
+    const sobre = new Set(cena.sobreOmbro || []);
+    const vis = atores.filter((a) => visiveis.has(a.id));
+    const tapados = {};
+    const N = 11;
+    for (let k = 0; k < N; k++) {
+      const t = k / (N - 1), q = cameraEm(cam, t);
+      for (const tras of vis) {
+        if (sobre.has(tras.id)) continue;
+        const [tx, tz] = posAtor(tras, t);
+        const yc = tras.base + tras.altura - tras.raioCabeca * 1.05, rc = tras.raioCabeca * 0.75;
+        const amostra = [[0, 0], ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => [Math.cos((i * Math.PI) / 4) * rc, Math.sin((i * Math.PI) / 4) * rc])].map(([dx, dy]) => projetar(q, [tx + dx, yc + dy, tz]));
+        if (amostra.some((p) => !p)) continue;
+        const dTras = v.len(v.sub([tx, yc, tz], q.pos));
+        for (const frente of vis) {
+          if (frente === tras) continue;
+          const [fx, fz] = posAtor(frente, t);
+          const fc = frente.base + frente.altura - frente.raioCabeca * 1.05;
+          if (v.len(v.sub([fx, fc, fz], q.pos)) >= dTras - 0.05) continue; // só quem está mais perto da câmera tapa
+          const cabF = projetar(q, [fx, fc, fz]), bordaF = projetar(q, [fx + frente.raioCabeca, fc, fz]);
+          const ombroF = projetar(q, [fx, frente.base + frente.altura * 0.62, fz]), peF = projetar(q, [fx, frente.base, fz]), ladoF = projetar(q, [fx + frente.raio, frente.base + frente.altura * 0.4, fz]);
+          if (!cabF || !bordaF || !ombroF || !peF || !ladoF) continue;
+          const rr = Math.abs(bordaF[0] - cabF[0]) * quadro.aspecto, meia = Math.abs(ladoF[0] - ombroF[0]);
+          const cobre = amostra.filter(([sx, sy]) => Math.hypot((sx - cabF[0]) * quadro.aspecto, sy - cabF[1]) < rr || (Math.abs(sx - ombroF[0]) < meia && sy > ombroF[1] && sy < peF[1])).length;
+          if (cobre >= 4) { const ch = frente.id + ">" + tras.id; tapados[ch] = (tapados[ch] || 0) + 1; }
+        }
+      }
+    }
+    for (const [ch, n] of Object.entries(tapados)) {
+      if (n / N < 0.2) continue;
+      const [f, tr] = ch.split(">");
+      erro(onde, `"${f}" fica na frente de "${tr}" e tapa o rosto dele em ${Math.round((n / N) * 100)}% da cena. Abra os dois em diagonal para a câmera, mude o ângulo ou, se for sobre o ombro proposital, ponha "${tr}" fora do rosto e liste "${f}" em "sobreOmbro".`);
+    }
+  }
+  // Regras de rosto (regrasDeCena >= 2, obrigatório do ep. 12 em diante): toda cena diz o humor,
+  // todo personagem visível diz a expressão, e "brava" só aparece em cena de conflito.
+  if ((planta.regrasDeCena ?? 0) >= 2) {
+    if (!HUMORES.includes(cena.humor)) erro(onde, `cena sem "humor" válido (${HUMORES.join(", ")}). Ver docs/regras-de-cena.md.`);
+    for (const a of atores) {
+      if (!visiveis.has(a.id) || !HUMANOS.has(a.ficha.tipo)) continue;
+      const exprs = [a.expressao, ...(a.sequencia || []).map((p) => p.expressao)].filter(Boolean);
+      if (!a.expressao) erro(onde, `"${a.id}" visível sem "expressao" (o rosto não pode ficar no automático).`);
+      for (const e of exprs) {
+        if (!EXPRESSOES.includes(e)) erro(onde, `"${a.id}": expressão "${e}" não existe (ver src/biblioteca/personagens/rosto.ts).`);
+        if (e === "brava" && !["conflito", "tenso"].includes(cena.humor)) erro(onde, `"${a.id}" brava numa cena de humor "${cena.humor}": brava só em conflito ou tensão.`);
+        (usoExpr[a.id] ||= new Set()).add(e);
+      }
+      if (!a.olhar && !a.olhaPara) aviso(onde, `"${a.id}" sem "olhar": diga para onde os olhos vão (camera, baixo, objeto ou id de outro personagem).`);
+      (cenasDe[a.id] ||= 0), cenasDe[a.id]++;
+    }
+  }
   // Objetos que precisam aparecer inteiros (placas, telas, cestas, o foco do detalhe)
   const objVis = [...(cena.objetosVisiveis || []), ...(cena.foco && !String(cena.foco).startsWith("maos:") ? [cena.foco] : [])];
   for (const id of objVis) {
@@ -452,6 +510,9 @@ for (const cena of planta.cenas || []) {
     if (escala === "medio" && (maior > 0.9 || menor < 0.35)) aviso(onde, `plano "medio" com "${principal}" ocupando ${Math.round(menor * 100)} a ${Math.round(maior * 100)}% da altura (ideal 40 a 85%).`);
   }
 }
+
+// Variedade de rosto: quem aparece em 6+ cenas precisa de 4+ expressões diferentes no episódio
+for (const [id, n] of Object.entries(cenasDe)) if (n >= 6 && (usoExpr[id]?.size ?? 0) < 4) erro("rostos", `"${id}" aparece em ${n} cenas com só ${usoExpr[id]?.size ?? 0} expressões (${[...(usoExpr[id] ?? [])].join(", ")}). Mínimo 4: o rosto precisa contar a história.`);
 
 // ---------- Regras de sequência entre cenas ----------
 const cenas = planta.cenas || [];

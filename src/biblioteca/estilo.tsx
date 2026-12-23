@@ -58,7 +58,7 @@ function geometria(geo: Geo, args: number[]) {
     case "cone":
       return <coneGeometry args={[args[0], args[1], 20]} />;
     case "toro":
-      return <torusGeometry args={[args[0], args[1], 8, 24]} />;
+      return <torusGeometry args={[args[0], args[1], 8, 24, args[2] ?? Math.PI * 2]} />;
   }
 }
 

@@ -60,7 +60,39 @@ test("HUD sobre a legenda", () => {
 
 // ep. 12 (Sandro, 22/12: "não estão bem enquadrados"): a cabeça real é bem mais larga que o tronco
 const elenco = () => JSON.parse(fs.readFileSync(new URL("./fixtures/planta-elenco12.json", import.meta.url), "utf8"));
-test("elenco do ep. 12 aprovado", () => assert.equal(roda(elenco()).ok, true));
+// Davi parava bem na frente da Zefa na cena 1 (teste de 23/12); a versão aprovada para ele mais ao lado
+const elencoOk = () => { const p = elenco(); p.cenas[0].atores.find((a) => a.id === "davi").ate = [1.35, -1.0]; return p; };
+test("elenco do ep. 12 aprovado", () => assert.equal(roda(elencoOk()).ok, true));
+
+// Sandro, 23/12: "evitar ficar um na frente do outro considerando o ângulo da câmera"
+test("um personagem na frente do outro (ep. 12: Davi tapando a Zefa)", () => {
+  assert.match(roda(elenco()).saida, /"davi" fica na frente de "zefa"/);
+});
+test("sobre o ombro proposital não reprova", () => {
+  const p = elenco(); p.cenas[0].sobreOmbro = ["zefa"];
+  assert.doesNotMatch(roda(p).saida, /fica na frente de "zefa"/);
+});
+
+// Sandro, 23/12: "eles parecem tudo bravo e a cena não pede isso"
+const comRegras = () => { const p = elencoOk(); p.regrasDeCena = 2; const ex = ["simpatica", "alegre", "curiosa", "calma", "surpresa", "orgulhosa"];
+  p.cenas.forEach((c, i) => { c.humor = "leve"; for (const a of c.atores) { a.expressao = ex[i % ex.length]; a.olhar = "camera"; } }); return p; };
+test("regras de rosto: sempre a mesma cara reprova", () => {
+  const p = comRegras(); for (const c of p.cenas) for (const a of c.atores) a.expressao = "simpatica";
+  assert.match(roda(p).saida, /Mínimo 4: o rosto precisa contar a história/);
+});
+test("regras de rosto: tudo declarado aprova", () => assert.equal(roda(comRegras()).ok, true));
+test("regras de rosto: personagem sem expressão", () => {
+  const p = comRegras(); delete p.cenas[0].atores[0].expressao;
+  assert.match(roda(p).saida, /visível sem "expressao"/);
+});
+test("regras de rosto: brava fora de conflito", () => {
+  const p = comRegras(); p.cenas[0].atores[0].sequencia = [{ t: 0.5, acao: "fala", expressao: "brava" }];
+  assert.match(roda(p).saida, /brava numa cena de humor "leve"/);
+});
+test("regras de rosto: cena sem humor", () => {
+  const p = comRegras(); delete p.cenas[1].humor;
+  assert.match(roda(p).saida, /cena sem "humor"/);
+});
 
 test("cabeça cortada na borda em plano de dois (ep. 12: Davi sem metade da cabeça)", () => {
   const p = elenco();
