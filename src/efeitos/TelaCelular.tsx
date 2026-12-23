@@ -63,7 +63,7 @@ export const TelaCelular: React.FC<{ texto: string; tremor?: boolean }> = ({ tex
     const nome = digitando ? corpo : tipo;
     const enviada = corpo.startsWith(">");
     const msg = digitando ? "" : corpo.replace(/^>/, "");
-    const n = Math.floor(interpolate(f, [3, 3 + msg.length * 0.6], [0, msg.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+    const n = Math.floor(interpolate(f, [3, 4 + msg.length * 0.6], [0, msg.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
     miolo = (
       <div style={tela}>
         {barra(nome)}

@@ -207,7 +207,8 @@
    "telas": {
     "davi": "Filho, troquei de número! Preciso de 1.500, urgente!"
    },
-   "telaCheia": "Mãe (número novo)|Filho, troquei de número! Preciso de 1.500, urgente!"
+   "telaCheia": "Mãe (número novo)|Filho, troquei de número! Preciso de 1.500, urgente!",
+   "tremor": true
   },
   "13": {
    "luz": "fria",
@@ -339,13 +340,13 @@
    "texto": "LAR"
   },
   "nome_g": {
-   "texto": "NOME"
+   "texto": "FALAS"
   },
   "foto_g": {
    "texto": "FOTO"
   },
   "falas_g": {
-   "texto": "FALAS"
+   "texto": "NOME"
   },
   "papel": {
    "cor": "#fbf8ef"

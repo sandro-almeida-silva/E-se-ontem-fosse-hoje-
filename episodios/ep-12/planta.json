@@ -1270,7 +1270,7 @@
       0.85,
       -1.2
      ],
-     "acao": "bate palmas rindo",
+     "acao": "aponta e ri",
      "expressao": "rindo",
      "olhar": "davi",
      "sequencia": [
@@ -2583,12 +2583,20 @@
     {
      "id": "golpista",
      "de": [
-      1.7,
-      1.15
+      1.2,
+      1.65
      ],
      "acao": "aponta e mostra",
      "expressao": "debochada",
      "olhar": "camera",
+     "ate": [
+      -1.3,
+      1.65
+     ],
+     "anda": [
+      0,
+      0.85
+     ],
      "sequencia": [
       {
        "t": 0.5,
@@ -2604,40 +2612,35 @@
     "golpista"
    ],
    "enquadramento": "busto",
-   "objetosVisiveis": [
-    "nome_g",
-    "foto_g",
-    "falas_g"
-   ],
    "camera": {
     "pontos": [
      {
       "t": 0,
       "pos": [
-       1.73,
-       1.943,
-       -4.592
+       -1.058,
+       1.916,
+       -4.64
       ],
       "alvo": [
-       1.308,
-       0.875,
-       1.45
+       0.986,
+       0.836,
+       1.65
       ],
-      "fov": 71
+      "fov": 50
      },
      {
       "t": 1,
       "pos": [
-       1.716,
-       1.908,
-       -4.395
+       -1.114,
+       1.996,
+       -4.64
       ],
       "alvo": [
-       1.308,
-       0.875,
-       1.45
+       -1.273,
+       0.836,
+       1.65
       ],
-      "fov": 71
+      "fov": 50
      }
     ]
    }
@@ -2646,36 +2649,40 @@
    "n": 26,
    "frase": 12,
    "cenario": "golpista",
-   "escala": "detalhe",
+   "escala": "medio",
    "duracao": 1.7333,
    "humor": "revelacao",
    "atores": [
     {
      "id": "golpista",
      "de": [
-      1.7,
-      1.15
+      -1.3,
+      1.65
      ],
      "acao": "arruma as fotos",
      "expressao": "desconfiada",
-     "olhar": "esquerda"
+     "olhar": "esquerda",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "aponta e mostra",
+       "expressao": "debochada",
+       "olhar": "camera"
+      }
+     ]
     }
    ],
    "principal": "golpista",
    "visiveis": [],
    "enquadramento": "busto",
-   "foco": "falas_g",
-   "objetosVisiveis": [
-    "falas_g"
-   ],
    "camera": {
     "pontos": [
      {
       "t": 0,
       "pos": [
-       0.221,
-       1.76,
-       0.352
+       0.5,
+       1.55,
+       0.05
       ],
       "alvo": [
        0.85,
@@ -2687,12 +2694,12 @@
      {
       "t": 1,
       "pos": [
-       0.694,
-       1.76,
-       0.266
+       -0.5,
+       1.55,
+       0.05
       ],
       "alvo": [
-       0.85,
+       -0.85,
        1.55,
        2.45
       ],
@@ -2715,7 +2722,7 @@
       0.25,
       -1.05
      ],
-     "acao": "mostra a foto do sítio",
+     "acao": "aponta e mostra",
      "expressao": "orgulhosa",
      "olhar": "davi",
      "sequencia": [
@@ -2752,17 +2759,6 @@
     "davi"
    ],
    "enquadramento": "busto",
-   "objetosMov": {
-    "porta_retrato": {
-     "mao": {
-      "ator": "zefa",
-      "t": [
-       0,
-       1.01
-      ]
-     }
-    }
-   },
    "hud": [
     {
      "id": "familia",
@@ -2793,9 +2789,9 @@
      {
       "t": 1,
       "pos": [
-       1.626,
-       1.338,
-       -4.443
+       0.898,
+       1.39,
+       -5.251
       ],
       "alvo": [
        -0.125,
@@ -2818,76 +2814,61 @@
     {
      "id": "zefa",
      "de": [
-      0.25,
-      -1.05
+      2.0,
+      1.75
      ],
-     "acao": "mostra a foto do sítio",
+     "acao": "alisa o porta-retrato",
      "expressao": "orgulhosa",
      "olhar": "baixo",
      "sequencia": [
       {
        "t": 0.5,
-       "acao": "ergue a foto",
+       "acao": "ri baixinho",
        "expressao": "alegre",
-       "olhar": "davi"
+       "olhar": "camera"
       }
-     ],
-     "olhaPara": [
-      1.9,
-      -3.555
      ]
     }
    ],
    "principal": "zefa",
    "visiveis": [],
    "enquadramento": "busto",
-   "foco": "maos:zefa",
-   "objetosMov": {
-    "porta_retrato": {
-     "mao": {
-      "ator": "zefa",
-      "t": [
-       0,
-       1.01
-      ]
-     }
-    }
-   },
+   "foco": "porta_retrato",
+   "objetosVisiveis": [
+    "porta_retrato"
+   ],
    "camera": {
     "pontos": [
      {
       "t": 0,
       "pos": [
-       1.629,
-       1.369,
-       -1.421
+       1.738,
+       1.395,
+       -0.474
       ],
       "alvo": [
-       0.47,
-       1.235,
-       -1.384
+       2.7,
+       1.12,
+       0.9
       ],
-      "fov": 44
+      "fov": 34
      },
      {
       "t": 1,
       "pos": [
-       1.51,
-       1.355,
-       -1.417
+       1.908,
+       1.346,
+       -0.232
       ],
       "alvo": [
-       0.47,
-       1.235,
-       -1.384
+       2.7,
+       1.12,
+       0.9
       ],
-      "fov": 44
+      "fov": 34
      }
     ]
-   },
-   "sobreOmbro": [
-    "zefa"
-   ]
+   }
   },
   {
    "n": 29,
@@ -3230,12 +3211,20 @@
     {
      "id": "lari",
      "de": [
-      1.1,
-      -1.4
+      2.2,
+      -2.3
      ],
      "acao": "levanta o celular bem alto",
      "expressao": "alegre",
      "olhar": "camera",
+     "ate": [
+      1.1,
+      -1.4
+     ],
+     "anda": [
+      0,
+      0.4
+     ],
      "sequencia": [
       {
        "t": 0.55,
@@ -3248,12 +3237,20 @@
     {
      "id": "bia",
      "de": [
-      1.8,
-      -0.75
+      1.95,
+      0.25
      ],
      "acao": "mostra o celular",
      "expressao": "rindo",
      "olhar": "camera",
+     "ate": [
+      1.8,
+      -0.75
+     ],
+     "anda": [
+      0.05,
+      0.45
+     ],
      "sequencia": [
       {
        "t": 0.5,
@@ -3277,30 +3274,30 @@
      {
       "t": 0,
       "pos": [
-       1.088,
-       2.49,
-       -6.454
+       2.196,
+       2.373,
+       -6.627
       ],
       "alvo": [
-       0.525,
-       0.946,
-       -1.1
+       0.606,
+       0.719,
+       -1.082
       ],
-      "fov": 71
+      "fov": 74
      },
      {
       "t": 1,
       "pos": [
-       1.088,
-       2.49,
-       -6.454
+       2.196,
+       2.373,
+       -6.627
       ],
       "alvo": [
-       0.525,
-       0.946,
-       -1.1
+       0.606,
+       0.719,
+       -1.082
       ],
-      "fov": 71,
+      "fov": 74,
       "roll": 3
      }
     ]

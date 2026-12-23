@@ -151,7 +151,7 @@ cena(4, "sala", "close", 1.7, "comico", [at("davi", DV, "zomba falando e gesticu
      principal="davi", textos={"seg": "2 SEG"}, hud=hud("seg"), _cam=("auto", 22, -6, 36, "gira", True, 3))
 cena(4, "sala", "medio", 1.6, "comico", [
     zs("borda em silêncio", "calma", "baixo", seq=[(0.5, "borda e puxa a linha", "simpatica", "davi")]),
-    at("lari", [0.85, -1.2], "bate palmas rindo", "rindo", "davi", seq=[(0.5, "dá de ombros rindo", "alegre", "bia")]),
+    at("lari", [0.85, -1.2], "aponta e ri", "rindo", "davi", seq=[(0.5, "dá de ombros rindo", "alegre", "bia")]),
     at("bia", [1.55, -0.75], "ri", "rindo", "lari", seq=[(0.45, "bate palmas e comemora", "alegre", "davi")])],
     principal="zefa", _cam=("auto", -26, 14, 46, "arco"))
 # F5 Zefa só sorri e borda --------------------------------------------------------------------
@@ -165,7 +165,7 @@ cena(6, "sala", "aberto", 2.0, "tenso", [
     zs("borda uma toalha", "calma", "baixo", seq=[(0.6, "borda e olha de lado", "curiosa", "davi")])],
     principal="davi", luz="nublado", transicao="zoom", telas={"davi": MSG}, _cam=("auto", 18, 18, 50, "recua"))
 cena(6, "sala", "detalhe", 1.8, "tenso", [at("davi", DV, "lê a mensagem no celular", "preocupada", "baixo", seq=[(0.5, "rola a tela do celular", "preocupada", "baixo")])],
-     principal="davi", foco="maos:davi", visiveis=[], luz="nublado", telas={"davi": MSG}, telaCheia="Mãe (número novo)|" + MSG, _cam=("maos", "davi", -0.5, "gira"))
+     principal="davi", foco="maos:davi", visiveis=[], luz="nublado", telas={"davi": MSG}, telaCheia="Mãe (número novo)|" + MSG, tremor=True, _cam=("maos", "davi", -0.5, "gira"))
 # F7 foto da mãe, jeito de escrever, apelido ---------------------------------------------------
 cena(7, "golpista", "medio", 2.0, "tenso", [at("golpista", [0, 0.9], "digita as mensagens", "concentrada", "baixo", pose="sentado", assento="cadeira_g", seq=[(0.55, "esfrega as mãos rindo", "debochada", "camera")])],
      principal="golpista", luz="fria", transicao="chicote", telas={"golpista": "Enviando foto da mãe... 'Davizinho, é a mamãe'"}, _cam=("auto", 16, 12, 44, "arco"))
@@ -205,18 +205,19 @@ cena(11, "sala", "medio", 1.6, "alivio", [
     at("davi", DV, "agradece juntando as mãos", "aliviada", "zefa", seq=[(0.55, "coça a cabeça", "envergonhada", "baixo")])],
     principal="zefa", telas={"zefa": "Visto por último há 1 minuto"}, _cam=("auto", 18, 8, 44, "recua"))
 # F12 o golpista comprou nome, foto e roteiro -------------------------------------------------
-cena(12, "golpista", "medio", 2.0, "revelacao", [at("golpista", [1.7, 1.15], "aponta e mostra", "debochada", "camera", seq=[(0.5, "arruma as fotos", "desconfiada", "esquerda")])],
-     principal="golpista", luz="fria", objetosVisiveis=["nome_g", "foto_g", "falas_g"], _cam=("auto", -16, 10, 50, "arco"))
-cena(12, "golpista", "detalhe", 1.6, "revelacao", [at("golpista", [1.7, 1.15], "arruma as fotos", "desconfiada", "esquerda")],
-     principal="golpista", foco="falas_g", visiveis=[], luz="fria", objetosVisiveis=["falas_g"], _cam=("det", "falas_g", -0.3, 0.1, 1.0, 34, "arco"))
+cena(12, "golpista", "medio", 2.0, "revelacao", [at("golpista", [1.2, 1.65], "aponta e mostra", "debochada", "camera", ate=[-1.3, 1.65], anda=[0, 0.85], seq=[(0.5, "arruma as fotos", "desconfiada", "esquerda")])],
+     principal="golpista", luz="fria", _cam=("auto", -8, 10, 50, "segue"))
+# travelling pelo quadro: NOME, FOTO, FALAS passam na ordem em que a narração fala
+cena(12, "golpista", "medio", 1.6, "revelacao", [at("golpista", [-1.3, 1.65], "arruma as fotos", "desconfiada", "esquerda", seq=[(0.5, "aponta e mostra", "debochada", "camera")])],
+     principal="golpista", visiveis=[], luz="fria", _cam=("fixo", [(0, [0.5, 1.55, 0.05], [0.85, 1.55, 2.45], 34, 0), (1, [-0.5, 1.55, 0.05], [-0.85, 1.55, 2.45], 34, 0)]))
 # F13 o que a família lembra junto (impacto) ---------------------------------------------------
 cena(13, "sala", "medio", 2.0, "emocionante", [
-    at("zefa", [0.25, -1.05], "mostra a foto do sítio", "orgulhosa", "davi", seq=[(0.55, "ri baixinho", "alegre", "davi")]),
+    at("zefa", [0.25, -1.05], "aponta e mostra", "orgulhosa", "davi", seq=[(0.55, "ri baixinho", "alegre", "davi")]),
     at("davi", [-0.5, -1.25], "olha a foto do sítio", "envergonhada", "zefa", seq=[(0.5, "ri", "alegre", "zefa")])],
-    principal="zefa", objetosMov={"porta_retrato": {"mao": {"ator": "zefa", "t": [0, 1.01]}}}, textos={"familia": "SÓ A FAMÍLIA SABE"}, hud=hud("familia"),
-    _cam=("auto", 14, 6, 42, "arco"))
-cena(13, "sala", "detalhe", 1.4, "emocionante", [at("zefa", [0.25, -1.05], "mostra a foto do sítio", "orgulhosa", "baixo", seq=[(0.5, "ergue a foto", "alegre", "davi")])],
-     principal="zefa", foco="maos:zefa", visiveis=[], objetosMov={"porta_retrato": {"mao": {"ator": "zefa", "t": [0, 1.01]}}}, _cam=("maos", "zefa", 0.3, "empurra"))
+    principal="zefa", textos={"familia": "SÓ A FAMÍLIA SABE"}, hud=hud("familia"),
+    _cam=("auto", 14, 6, 42, "recua"))
+cena(13, "sala", "detalhe", 1.4, "emocionante", [at("zefa", [2.0, 1.75], "alisa o porta-retrato", "orgulhosa", "baixo", seq=[(0.5, "ri baixinho", "alegre", "camera")])],
+     principal="zefa", foco="porta_retrato", visiveis=[], objetosVisiveis=["porta_retrato"], _cam=("det", "porta_retrato", -0.7, 0.2, 1.0, 34, "empurra"))
 # F14 a mãe verdadeira, tranquila, tirando bolo do forno ----------------------------------------
 cena(14, "cozinha", "aberto", 2.4, "alivio", [at("mae", [1.6, 1.3], "pega o bolo do forno", "alegre", "baixo", ate=[0.6, 0.35], anda=[0.25, 0.75], seq=[(0.75, "fala no celular", "alegre", "camera")])],
      principal="mae", transicao="wipe", telas={"mae": "Davi chamando..."},
@@ -232,10 +233,10 @@ cena(15, "sala", "detalhe", 1.7, "reflexivo", [at("davi", [0, 0.8], "alisa o pap
 cena(16, "sala", "medio", 3.4, "emocionante", [
     at("zefa", [0.15, -0.9], "levanta o celular e vibra", "orgulhosa", "camera", seq=[(0.5, "bate palmas e comemora", "alegre", "davi")]),
     at("davi", [-0.95, -1.35], "mostra o celular", "alegre", "camera", seq=[(0.45, "levanta o celular e vibra", "rindo", "zefa")]),
-    at("lari", [1.1, -1.4], "levanta o celular bem alto", "alegre", "camera", seq=[(0.55, "pula e comemora", "rindo", "bia")]),
-    at("bia", [1.8, -0.75], "mostra o celular", "rindo", "camera", seq=[(0.5, "bate palmas e comemora", "alegre", "lari")])],
+    at("lari", [2.2, -2.3], "levanta o celular bem alto", "alegre", "camera", ate=[1.1, -1.4], anda=[0, 0.4], seq=[(0.55, "pula e comemora", "rindo", "bia")]),
+    at("bia", [1.95, 0.25], "mostra o celular", "rindo", "camera", ate=[1.8, -0.75], anda=[0.05, 0.45], seq=[(0.5, "bate palmas e comemora", "alegre", "lari")])],
     principal="zefa", telas={"zefa": "Pergunta secreta salva", "davi": "Pergunta secreta salva", "lari": "Pergunta secreta salva", "bia": "Pergunta secreta salva"},
-    _cam=("auto", 6, 16, 50, "sobe"))
+    _cam=("auto", 6, 16, 50, "arco"))
 
 # ---------- tempo: cada frase dura o que a narração leva (0,29 s por palavra a 1,2x) ----------
 ROT = [l.strip() for l in open(os.path.join(D, "roteiro.txt"), encoding="utf-8") if l.strip()]
@@ -264,7 +265,9 @@ MAOS = json.load(open(os.path.join(D, "maos.json"))) if os.path.exists(os.path.j
 for c in C:
     spec = c.pop("_cam")
     c["_caixasVis"] = [caixa(c["cenario"], o) for o in c.get("objetosVisiveis", [])] if spec[0] == "auto" else []
-    if spec[0] == "auto":
+    if spec[0] == "fixo":
+        c["camera"] = cam(*spec[1])
+    elif spec[0] == "auto":
         _, yaw, pitch, fov, mov, *resto = spec
         busto = resto[0] if resto else False
         roll = resto[1] if len(resto) > 1 else 0
@@ -303,7 +306,7 @@ for c in C: c.pop("_caixasVis", None)
 json.dump(planta, open(os.path.join(D, "planta.json"), "w"), ensure_ascii=False, indent=1)
 EP["roteiro"] = ROT
 EP["cenas"] = {str(n): m for n, m in META.items()}
-EP["objetos"] = {"porta_retrato": {"texto": "SÍTIO"}, "quadro2": {"texto": "LAR"}, "nome_g": {"texto": "NOME"}, "foto_g": {"texto": "FOTO"},
-                 "falas_g": {"texto": "FALAS"}, "papel": {"cor": "#fbf8ef"}}
+EP["objetos"] = {"porta_retrato": {"texto": "SÍTIO"}, "quadro2": {"texto": "LAR"}, "nome_g": {"texto": "FALAS"}, "foto_g": {"texto": "FOTO"},
+                 "falas_g": {"texto": "NOME"}, "papel": {"cor": "#fbf8ef"}}
 json.dump(EP, open(os.path.join(D, "episodio.json"), "w"), ensure_ascii=False, indent=1)
 print(len(C), "cenas", round(sum(c["duracao"] for c in C), 1), "s")
