@@ -7,11 +7,11 @@
 
 **Descrição**
 
-Dona Zefa, de 71 anos, tem uma pergunta secreta para todo parente que pede dinheiro. O neto Davi, cheio de aplicativos de banco, acha isso coisa de museu. Até que, no mesmo minuto, os dois recebem mensagens de número novo pedindo Pix urgente.
+Dona Zefa, de 71 anos, tem uma pergunta secreta para todo parente que pede dinheiro. O neto Davi, cheio de aplicativos de banco, acha isso coisa de museu. Até que chega uma mensagem da "mãe" dele, de número novo, com foto, jeito de escrever e apelido de casa, pedindo um Pix urgente.
 
-A história é ficção; a dica é real: no golpe do falso parente o criminoso copia nome e foto e cria pressa, mas não sabe o que só a família sabe. Antes de pagar qualquer pedido de dinheiro vindo de número novo, ligue para o número antigo da pessoa ou faça uma pergunta que só ela saberia responder.
+A história é ficção; a dica é real: no golpe do falso parente o criminoso compra nome, foto e até roteiro de conversa, e cria pressa, mas não sabe o que só a família lembra junto. Antes de pagar qualquer pedido de dinheiro vindo de número novo, ligue para o número antigo da pessoa ou faça uma pergunta que só ela saberia responder.
 
-Se ontem fosse hoje, todo celular teria uma pergunta secreta colada atrás da capinha.
+Se ontem fosse hoje, todo celular teria uma pergunta secreta debaixo da capinha.
 
 Fontes: notícias sobre o golpe do falso parente no WhatsApp (operação da PCDF, outubro/2026) e orientação de combinar uma pergunta de segurança com a família.
 

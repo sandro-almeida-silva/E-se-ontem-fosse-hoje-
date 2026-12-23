@@ -14,27 +14,34 @@
 | Abertura da revelação | "O truque:" | Ep. 11: "O segredo:" |
 | Padrão de título | "Você..." | Ep. 11: "Por que..." |
 
-**Verdade x invenção:** Dona Zefa, Davi, os primos e o golpista são inventados, assim como os valores (R$ 2.800 e R$ 1.500). É real o golpe do falso parente no WhatsApp: o criminoso usa nome e foto do parente, diz que trocou de número e pede Pix urgente (operação da PCDF em out/2026 contra uma quadrilha que mirava inclusive pessoas de 75 e 83 anos; caso de R$ 113 mil em fev/2026 em São José do Rio Preto). É real a orientação de confirmar por outro canal (ligar para o número antigo) e de combinar uma pergunta que só a família sabe. Percentuais de prevalência não foram usados porque não consegui checar a fonte original.
+**Verdade x invenção:** Dona Zefa, Davi, os primos e o golpista são inventados, assim como o valor (R$ 1.500) e a mãe do Davi. É real o golpe do falso parente no WhatsApp: o criminoso usa nome e foto do parente, diz que trocou de número e pede Pix urgente (operação da PCDF em out/2026 contra uma quadrilha que mirava inclusive pessoas de 75 e 83 anos; caso de R$ 113 mil em fev/2026 em São José do Rio Preto). É real a orientação de confirmar por outro canal (ligar para o número antigo) e de combinar uma pergunta que só a família sabe. Percentuais de prevalência não foram usados porque não consegui checar a fonte original.
 
 **Fontes:** [Jornal de Brasília](https://jornaldebrasilia.com.br/brasilia/pcdf-prende-cinco-suspeitos-de-golpe-do-falso-parente-no-whatsapp/), [O Hoje](https://ohoje.com/2026/10/07/pcdf-prende-cinco-suspeitos-de-aplicar-golpe-do-falso-parente-pelo-whatsapp-no-df-e-go/), [RP10](https://www.rp10.com.br/2026/02/medico-perde-r-113-mil-em-golpe-do-falso-filho-pelo-whatsapp/).
 
-## 2. Roteiro (229 palavras, ~67 s a 1,2x)
+## 2. Roteiro v4 (23/12: 211 palavras, ~62 s a 1,2x)
 
-1. Uma avó de 71 anos faz a mesma pergunta secreta a todo parente que pede dinheiro.
-2. Dona Zefa guarda a resposta num papel dobrado, escondido atrás do porta-retrato da sala.
-3. O neto Davi, com 3 aplicativos de banco no celular, ri dela na frente dos primos.
-4. Ele zomba: "Vó, pergunta secreta é coisa de museu! Eu pago tudo em 2 segundos!"
-5. Zefa nem responde e continua bordando uma toalha com 12 flores vermelhas.
-6. Davi faz um Pix com um toque, levanta a tela e ganha aplauso da família inteira.
-7. Numa tarde, o celular de Zefa apita: "Vó, é o Davi, troquei de número! Preciso de 2.800!"
-8. No mesmo minuto, o celular de Davi apita, e a "mãe" dele pede um Pix urgente.
-9. Davi, pálido e com as mãos tremendo, digita a senha do Pix de 1.500.
-10. Zefa segura a mão do neto, pega o papel e escreve a pergunta para o número novo.
-11. O golpista lê, trava e some do chat, e o número novo nunca mais responde.
-12. O truque: o golpista copia nome e foto, mas não sabe o que só a família sabe.
-13. Regra de segurança: pedido de dinheiro por número novo só vale depois de ligar no número antigo.
-14. Davi pede o papel emprestado e cola um igual atrás do próprio celular.
-15. Se ontem fosse hoje, todo celular teria uma pergunta secreta colada atrás da capinha.
+1. Uma avó de 71 anos não manda um centavo sem uma pergunta que só a família sabe.
+2. Dona Zefa guarda a resposta num papel dobrado, atrás do porta-retrato.
+3. O neto Davi, com 3 bancos no celular, ri dela na frente dos primos.
+4. "Vó, isso é coisa de museu! Eu pago tudo em 2 segundos!"
+5. Zefa só sorri e continua bordando a toalha de 12 flores vermelhas.
+6. Numa tarde, chega no celular dele: "Filho, troquei de número! Preciso de 1.500, urgente!"
+7. Tem a foto da mãe, o jeito dela escrever, até o apelido de casa.
+8. Com o dedo tremendo, Davi já está em cima do botão de confirmar.
+9. Zefa segura a mão do neto, tira o papel do porta-retrato e digita.
+10. "Qual era o nome do cachorro do sítio?" Do outro lado, o golpista trava.
+11. Ele digita, apaga, digita de novo... e some. O número nunca mais responde.
+12. O golpista comprou o nome, a foto e até o roteiro da conversa.
+13. Só não tinha como comprar o que a família lembra junto.
+14. Davi liga pro número antigo da mãe, e ela atende tranquila, tirando bolo do forno.
+15. Naquela noite, ele copia a pergunta num papel e cola atrás da capinha.
+16. Se ontem fosse hoje, todo celular teria uma pergunta secreta debaixo da capinha.
+
+**Por que o roteiro mudou (pedido do Sandro, 23/12):** a v3 contava dois golpes ao mesmo tempo e terminava numa regra de segurança dita em voz alta. A v4 conta um golpe só, bem feito (foto, jeito de escrever, apelido), mostra o golpista comprando nome, foto e roteiro, e fecha a mensagem do canal numa frase: o que a família lembra junto não se compra. Momentos de impacto: o celular em tela cheia com a mensagem, o dedo tremendo no CONFIRMAR R$ 1.500, a pergunta enviada, o "digitando..." que some e a mãe verdadeira atendendo tranquila, tirando bolo do forno.
+
+**Cenários v4:** sala da Zefa (dia, tarde nublada e noite), quarto do golpista com o quadro NOME/FOTO/FALAS e a cozinha da mãe. Personagem nova: a mãe do Davi.
+
+**Fato conferido em 23/12:** quadrilhas vendem pacotes com dados, fotos e roteiros de conversa para o golpe do falso parente (PCDF, out/2026, [Jornal de Brasília](https://jornaldebrasilia.com.br/brasilia/pcdf-prende-cinco-suspeitos-de-golpe-do-falso-parente-no-whatsapp/)); Serasa e Santander orientam desconfiar de "número novo" pedindo dinheiro e confirmar ligando para o número antigo.
 
 ## 3. Fichas dos personagens (estilo Ricks Clips)
 
