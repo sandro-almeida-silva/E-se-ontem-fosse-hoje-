@@ -73,7 +73,7 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
   const m = medidasDe(ficha, forma);
   const { HH, cabecaR, pernaL, troncoA, bracoL } = m;
   const ritmo = forma.ritmo ?? "firme";
-  const amp = ritmo === "nervoso" ? 1.5 : ritmo === "lento" ? 0.7 : ritmo === "mole" ? 1.1 : 1;
+  const amp = (ritmo === "nervoso" ? 1.5 : ritmo === "lento" ? 0.8 : ritmo === "mole" ? 1.2 : 1) * 1.6;
   const TINTA = "#1d1612";
   const misturar = (a: string, b: string, t: number) => {
     const ca = parseInt(a.slice(1), 16), cb = parseInt(b.slice(1), 16);
@@ -88,6 +88,10 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
   const fase = (andando / (pernaL * 1.25)) * Math.PI;
   const passo = velocidade > 0.05 ? Math.sin(fase) * Math.min(0.7, 0.3 + velocidade * 0.25) : 0;
   const quique = velocidade > 0.05 ? Math.abs(Math.sin(fase)) * 0.03 : (ritmo === "saltitante" && !sentado ? Math.abs(Math.sin(s * 3.3)) * 0.022 : 0);
+  // pisada no lugar: a cada ~2,6 s um pé sai do chão e volta (ninguém fica plantado)
+  const tp = (s * 0.95 + semente * 0.37) / 2.6, kp = Math.floor(tp), fp = tp - kp;
+  const pisa = velocidade <= 0.05 && !sentado && fp < 0.28 ? Math.sin((fp / 0.28) * Math.PI) : 0;
+  const peDaPisada = kp % 2 === 0 ? 1 : -1;
   const respira = 1 + Math.sin(s * 2.2) * 0.012 * (ritmo === "lento" ? 1.6 : 1);
   const act = (acao ?? "").toLowerCase();
   const susto = /susto|tremendo|assusta|pálid|palid|espanta/.test(act);
@@ -96,7 +100,7 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
   const piscando = Math.sin(s * 1.7 + semente) > 0.985 || (s % 3.1) < 0.12;
   const riso = gesto === "rir" ? Math.sin(s * 18) * 0.04 : 0;
 
-  const quadrilY = sentado ? alturaAssento + 0.05 : pernaL + quique;
+  const quadrilY = sentado ? alturaAssento + 0.05 : pernaL + quique + pisa * 0.025 + (falando ? Math.abs(Math.sin(s * 5.2)) * 0.012 : 0);
   const ombroY = troncoA * 0.86;
   const ombroX = m.ombroX;
   const [cintBaixo, cintAlto] = m.cintura;
@@ -114,12 +118,16 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
   // movimento secundário: peso que passa de um pé para o outro, torção do tronco e cabeça que atrasa em relação ao corpo
   const ts = tempoDe(s, ritmo);
   const parado = velocidade < 0.05;
-  const balanco = parado ? Math.sin(ts * 0.62 + semente) * 0.022 * amp : 0;
+  const balanco = parado ? Math.sin(ts * 0.62 + semente) * 0.022 * amp - pisa * peDaPisada * 0.02 : 0;
+  // olhar que muda de direção de vez em quando (segura e vira rápido, como gente)
+  const alvoOlhar = (k: number) => Math.sin(k * 91.7 + semente * 3.1) * 0.38;
+  const tk = ts / 1.7 + semente * 0.21, kk = Math.floor(tk), fk = tk - kk;
+  const olhar = alvoOlhar(kk - 1) + (alvoOlhar(kk) - alvoOlhar(kk - 1)) * suave(Math.min(1, fk / 0.22));
   const rolagem = -balanco * 1.8 + (parado ? Math.sin(ts * 1.1) * 0.015 * amp : 0);
   const torcao = Math.sin(ts * 0.8 + 0.5) * 0.07 * amp + (gesto === "gesticula" || gesto === "apontar" ? Math.sin(ts * 2.6) * 0.1 : 0);
   const curvado = (forma.curvado ?? 0) + (ritmo === "mole" ? 0.05 : 0) + (gesto === "bordar" || gesto === "digitar" || gesto === "celular" ? 0.12 : 0) + (gesto === "correr" ? 0.25 : 0);
   const cabX = Math.sin(ts * 0.9 - 0.7) * 0.05 * amp - curvado * 0.7 + (falando ? Math.sin(s * 7.5) * 0.05 : 0) + (susto ? -0.12 : 0);
-  const cabY = Math.sin(ts * 0.6 - 0.9) * 0.14 * amp - torcao * 0.6;
+  const cabY = Math.sin(ts * 0.6 - 0.9) * 0.06 * amp - torcao * 0.6 + olhar;
   const cabZ = Math.sin(ts * 0.7 - 0.4) * 0.05 * amp + (braba ? 0.04 : 0);
   const texTela = useMemo(() => (tela ? texturaTela(tela) : null), [tela]);
 
@@ -176,7 +184,7 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
   const corCabelo = visual.cabelo ?? "#3a2a1f";
   const corSombra = misturar(visual.pele, TINTA, 0.3);
 
-  const pernaRot = (lado: 1 | -1): [number, number, number] => (sentado ? [-Math.PI / 2, 0, 0] : [lado * passo, 0, 0]);
+  const pernaRot = (lado: 1 | -1): [number, number, number] => (sentado ? [-Math.PI / 2, 0, 0] : [lado * passo - (lado === peDaPisada ? pisa * 0.35 : 0), 0, 0]);
 
   return (
     <group>
@@ -236,7 +244,9 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
           {gesto === "rir" || falando ? (
             <group position={[0, -cabecaR * 0.36, cabecaR * 0.88]} scale={[1, falando ? 0.5 + Math.abs(Math.sin(s * 11)) * 0.75 : 1, 1]}>
               <Peca geo="esfera" args={[cabecaR * 0.26]} esc={[1.25, 0.8, 0.4]} cor="#3a1512" contorno={0.5} plano />
-              <Peca geo="caixa" args={[cabecaR * 0.42, cabecaR * 0.07, cabecaR * 0.03]} pos={[0, cabecaR * 0.1, cabecaR * 0.07]} cor="#ffffff" contorno={0} plano />
+              {/* fileira de dentes arredondada (sem cantos que parecem presas) e língua */}
+              <Peca geo="esfera" args={[cabecaR * 0.26]} pos={[0, cabecaR * 0.12, cabecaR * 0.05]} esc={[0.92, 0.3, 0.42]} cor="#fbf7ef" contorno={0} plano />
+              <Peca geo="esfera" args={[cabecaR * 0.26]} pos={[0, -cabecaR * 0.11, cabecaR * 0.05]} esc={[0.7, 0.32, 0.42]} cor="#e0646a" contorno={0} plano />
             </group>
           ) : braba ? (
             <Peca geo="capsula" args={[cabecaR * 0.045, cabecaR * 0.3]} rot={[0, 0, Math.PI / 2 - 0.12]} pos={[0, -cabecaR * 0.4, cabecaR * 0.9]} cor={TINTA} contorno={0} plano />

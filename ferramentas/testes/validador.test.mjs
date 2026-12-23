@@ -56,3 +56,19 @@ test("HUD sobre a legenda", () => {
   p.cenas[0].hud[0].caixa = [0.1, 0.6, 0.6, 0.7];
   assert.match(roda(p).saida, /invade a faixa da legenda/);
 });
+
+// ep. 12 (Sandro, 22/12: "não estão bem enquadrados"): a cabeça real é bem mais larga que o tronco
+const elenco = () => JSON.parse(fs.readFileSync(new URL("./fixtures/planta-elenco12.json", import.meta.url), "utf8"));
+test("elenco do ep. 12 aprovado", () => assert.equal(roda(elenco()).ok, true));
+
+test("cabeça cortada na borda em plano de dois (ep. 12: Davi sem metade da cabeça)", () => {
+  const p = elenco();
+  for (const q of p.cenas[0].camera.pontos) { q.pos = [0.15, 1.05, -4.0]; q.alvo = [0, 0.95, -1.8]; }
+  assert.match(roda(p).saida, /"davi" cortado na borda/);
+});
+
+test("close com a cabeça estourando a largura do 9:16 (ep. 12: golpista)", () => {
+  const p = elenco();
+  for (const q of p.cenas[2].camera.pontos) { q.pos = [-0.6, 1.3, -3.3]; q.alvo = [0, 1.18, -1.8]; q.fov = 40; }
+  assert.match(roda(p).saida, /a cabeça ocupa \d+% da largura/);
+});

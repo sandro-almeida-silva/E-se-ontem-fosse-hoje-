@@ -26,6 +26,16 @@ if (!arquivo) {
   process.exit(2);
 }
 const planta = JSON.parse(fs.readFileSync(arquivo, "utf8"));
+// Cabeça de verdade (mesmas medidas do render): a cabeça é bem mais larga que o tronco e o cabelo sobe acima dela.
+import { medidasDe } from "../src/biblioteca/personagens/poses.ts";
+const arqEp = path.join(path.dirname(arquivo), "episodio.json");
+const visuais = fs.existsSync(arqEp) ? JSON.parse(fs.readFileSync(arqEp, "utf8")).visual ?? {} : {};
+function cabecaDe(id, ficha) {
+  const forma = visuais[id]?.forma ?? {};
+  const m = medidasDe(ficha, forma);
+  const cabelo = ["coque", "topete", "cacho"].includes(forma.cabelo) ? 0.35 : 0.05;
+  return { raio: m.cabecaR * 1.15, topo: m.troncoA + m.pernaL + m.cabecaR * (0.86 + 0.98 + cabelo) };
+}
 const saida = saidaArg || path.dirname(path.resolve(arquivo));
 
 const TOL = 0.01; // 1 cm de tolerância de contato
@@ -256,7 +266,9 @@ for (const cena of planta.cenas || []) {
       }
       altura = p.altura * 0.72; // topo da cabeça sentado
     }
-    return { ...a, ficha: p, de, ate, base, altura, raio: p.raio };
+    const cab = cabecaDe(a.id, p);
+    const escalaSent = a.pose === "sentado" ? 0.72 : 1;
+    return { ...a, ficha: p, de, ate, base, altura: Math.max(altura, cab.topo * escalaSent), raio: p.raio, raioCabeca: cab.raio };
   }).filter(Boolean);
   const posAtor = (a, t) => { const u = smootherstep(t); return [a.de[0] + (a.ate[0] - a.de[0]) * u, a.de[1] + (a.ate[1] - a.de[1]) * u]; };
 
@@ -349,7 +361,7 @@ for (const cena of planta.cenas || []) {
       if (enq !== "inteiro" && a.id !== principal) continue; // em close, só o principal precisa caber
       const pts = [];
       for (const h of deAte) for (let ang = 0; ang < 8; ang++) {
-        const r = a.raio * (h > 0.7 ? 0.55 : 1);
+        const r = h > 0.7 ? Math.max(a.raio * 0.55, a.raioCabeca ?? 0) : a.raio;
         pts.push([ax + Math.cos((ang * Math.PI) / 4) * r, a.base + a.altura * h, az + Math.sin((ang * Math.PI) / 4) * r]);
       }
       const proj = pts.map((p) => projetar(q, p));
@@ -366,7 +378,12 @@ for (const cena of planta.cenas || []) {
       if (a.id === principal && enq === "busto" && !jaCam.has("escala")) {
         const topo = projetar(q, [ax, a.base + a.altura, az]), ombro = projetar(q, [ax, a.base + a.altura * 0.72, az]);
         const alt = topo && ombro ? ombro[1] - topo[1] : 0;
-        if (alt < 0.3 || alt > 0.7) { jaCam.add("escala"); aviso(onde, `close de "${a.id}": cabeça e ombros ocupam ${(alt * 100).toFixed(0)}% da altura ${quando} (ideal 40 a 60%).`); }
+        // no 9:16 quem manda é a largura: a cabeça (bem mais larga que o tronco) não pode passar de 75% da largura
+        const rc = a.raioCabeca ?? a.raio * 0.55, yc = a.base + a.altura * 0.85;
+        const e1 = projetar(q, [ax - rc, yc, az]), e2 = projetar(q, [ax + rc, yc, az]);
+        const larg = e1 && e2 ? Math.abs(e2[0] - e1[0]) : 0;
+        if (larg > 0.75) { jaCam.add("escala"); erro(onde, `close de "${a.id}": a cabeça ocupa ${(larg * 100).toFixed(0)}% da largura ${quando} (máx 75%). Afaste a câmera.`); }
+        else if (alt < 0.2 || alt > 0.7) { jaCam.add("escala"); aviso(onde, `close de "${a.id}": cabeça e ombros ocupam ${(alt * 100).toFixed(0)}% da altura ${quando} (ideal 20 a 60% no 9:16).`); }
       }
       if (a.id === principal && !jaCam.has("visao")) {
         const olho = [ax, a.base + a.altura * 0.92, az];

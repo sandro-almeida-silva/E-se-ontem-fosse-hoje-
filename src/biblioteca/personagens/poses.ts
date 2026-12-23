@@ -98,13 +98,13 @@ export type Rot3 = [number, number, number];
 export function bracosDe(gesto: Gesto, s0: number, passo: number, riso: number, ritmo = "firme", abre = 0): [Rot3, Rot3] {
   // tempo deformado: o movimento acelera e freia em vez de girar em velocidade constante (menos robótico)
   const s = tempoDe(s0, ritmo);
-  let bE: Rot3 = [-passo * 0.8 + Math.sin(s * 1.3) * 0.04, 0, 0.12 + abre];
-  let bD: Rot3 = [passo * 0.8 + Math.sin(s * 1.1 + 1) * 0.04, 0, -0.12 - abre];
+  let bE: Rot3 = [-passo * 0.8 + Math.sin(s * 1.3) * 0.12, 0, 0.12 + abre + Math.max(0, Math.sin(s * 0.9)) * 0.12];
+  let bD: Rot3 = [passo * 0.8 + Math.sin(s * 1.1 + 1) * 0.12, 0, -0.12 - abre - Math.max(0, Math.sin(s * 0.8 + 2)) * 0.12];
   if (gesto === "aplaude") { const ap = Math.abs(Math.sin(s * 8)); bE = [-1.3, -0.15 + ap * 0.5, 0.2 + ap * 0.2]; bD = [-1.3, 0.15 - ap * 0.5, -0.2 - ap * 0.2]; }
   if (gesto === "coca") { bD = [-0.15, 0, -(2.75 + Math.sin(s * 6) * 0.08)]; bE = [0, 0, 0.3]; }
   if (gesto === "ombros") { const l = 0.5 + Math.sin(s * 2.2) * 0.2; bE = [-0.3, 0, 1.2 + l * 0.3]; bD = [-0.3, 0, -(1.2 + l * 0.3)]; }
   if (gesto === "reza") { bE = [-1.1, 0.8, 0.15]; bD = [-1.1, -0.8, -0.15]; }
-  if (gesto === "gesticula") { bD = [-1.0 + Math.sin(s * 3.1) * 0.35, 0.2, -(0.5 + Math.sin(s * 2.3) * 0.2)]; bE = [-0.7 + Math.sin(s * 2.6 + 1) * 0.3, -0.2, 0.55 + Math.cos(s * 2) * 0.15]; }
+  if (gesto === "gesticula") { bD = [-1.1 + Math.sin(s * 3.1) * 0.55, 0.2, -(0.55 + Math.sin(s * 2.3) * 0.3)]; bE = [-0.8 + Math.sin(s * 2.6 + 1) * 0.5, -0.2, 0.6 + Math.cos(s * 2) * 0.25]; }
   if (gesto === "bordar") { bE = [-1.0 + Math.sin(s * 3) * 0.05, 0.5, 0.35]; bD = [-1.05 + Math.sin(s * 5) * 0.22, -0.5, -0.35]; }
   if (gesto === "digitar") { bE = [-1.25, 0.45, 0.35]; bD = [-1.15 + Math.sin(s * 9) * 0.12, -0.2, -0.3]; }
   if (gesto === "apontar") bD = [-2.0, 0, -0.3 + Math.sin(s * 2) * 0.05];

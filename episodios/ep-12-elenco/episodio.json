@@ -4,6 +4,7 @@
  "roteiro": [
   "",
   "",
+  "",
   ""
  ],
  "visual": {
@@ -120,6 +121,9 @@
    "luz": "sol_duro"
   },
   "3": {
+   "luz": "sol_duro"
+  },
+  "4": {
    "luz": "sol_duro"
   }
  },
