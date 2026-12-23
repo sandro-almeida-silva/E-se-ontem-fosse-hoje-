@@ -6,7 +6,7 @@ import { useThree } from "@react-three/fiber";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import type { Cena, Cenario, Episodio, Luz, Objeto, Planta } from "./planta";
-import { cameraEm, posAtor, respiracao, smootherstep } from "./tempo";
+import { cameraEm, comprimentoCaminho, fracaoAndada, objetoEm, posAtor, respiracao } from "./tempo";
 import { componenteDoTipo } from "../biblioteca/objetos";
 import { Personagem } from "../biblioteca/personagens/Personagem";
 import { PALETA, useToon } from "../biblioteca/estilo";
@@ -185,26 +185,30 @@ export const Cena3D: React.FC<{ planta: Planta; ep: Episodio; cena: Cena; quadro
       <PosProducao cena={cena} foco={focoPonto} luz={luz} />
       <Sala c={c} luz={luz} />
       {!c.externo && <Poeira c={c} segundos={segundos} />}
-      {c.objetos.map((o) => (
-        <ObjetoNaCena key={o.id} o={o} base={bases[o.id]} segundos={segundos} ep={ep} centro={centro} />
-      ))}
+      {c.objetos.map((o) => {
+        const e = objetoEm(o, bases[o.id], cena.objetosMov?.[o.id], t);
+        if (e.naMao) return null;
+        return <ObjetoNaCena key={o.id} o={{ ...o, centro: e.centro, rotacao: e.rotacao }} base={e.base} segundos={segundos} ep={ep} centro={centro} />;
+      })}
       {cena.atores.map((a, i) => {
         const ficha = planta.personagens[a.id];
         const visual = ep.visual[a.id];
         const [x, z] = posAtor(a, t);
-        const ate = a.ate ?? a.de;
-        const dist = Math.hypot(ate[0] - a.de[0], ate[1] - a.de[1]);
-        const percorrido = dist * smootherstep(t);
+        const L = comprimentoCaminho(a);
+        const percorrido = L * fracaoAndada(a, t);
         const dt = 1 / Math.max(1, quadros);
-        const v = (dist * (smootherstep(Math.min(1, t + dt)) - smootherstep(t))) / (dur * dt);
+        const [x2, z2] = posAtor(a, Math.min(1, t + dt));
+        const v = Math.hypot(x2 - x, z2 - z) / (dur * dt);
         // direção: andando olha para onde vai; parado olha para o foco, o assento ou a câmera
         let alvoX: number, alvoZ: number;
-        if (dist > 0.05) { alvoX = ate[0]; alvoZ = ate[1]; }
+        if (v > 0.08) { alvoX = x + (x2 - x) * 50; alvoZ = z + (z2 - z) * 50; }
         else {
           const focoObj = c.objetos.find((o) => o.id === cena.foco) ?? c.objetos.filter((o) => o.tipo !== "casa_terrea" && o.tipo !== "placa").sort((p, q) => Math.hypot(p.centro[0] - x, p.centro[1] - z) - Math.hypot(q.centro[0] - x, q.centro[1] - z))[0];
           const perto = focoObj && Math.hypot(focoObj.centro[0] - x, focoObj.centro[1] - z) < 1.3;
           const q = cameraEm(cena.camera.pontos, t);
-          if (a.pose === "sentado") { const s = c.objetos.find((o) => o.id === a.assento)!; alvoX = x - (s.rotacao ? 0 : 0); alvoZ = z - 1; }
+          const olha = a.olhaPara === undefined ? undefined : typeof a.olhaPara === "string" ? (() => { const o = cena.atores.find((b) => b.id === a.olhaPara); return o ? posAtor(o, t) : undefined; })() : a.olhaPara;
+          if (olha && a.pose !== "sentado") { alvoX = olha[0]; alvoZ = olha[1]; }
+          else if (a.pose === "sentado") { const s = c.objetos.find((o) => o.id === a.assento)!; alvoX = x - (s.rotacao ? 0 : 0); alvoZ = z - 1; }
           else if (perto && cena.escala === "detalhe" && !String(cena.foco).startsWith("maos:")) { alvoX = focoObj.centro[0]; alvoZ = focoObj.centro[1]; }
           // perto de algo e fora do detalhe: três quartos (70% para a câmera, 30% para o objeto), rosto sempre legível
           else if (perto) { alvoX = focoObj.centro[0] * 0.3 + q.pos[0] * 0.7; alvoZ = focoObj.centro[1] * 0.3 + q.pos[2] * 0.7; }
@@ -212,9 +216,15 @@ export const Cena3D: React.FC<{ planta: Planta; ep: Episodio; cena: Cena; quadro
         }
         const rumo = Math.atan2(alvoX - x, alvoZ - z);
         const assento = a.pose === "sentado" ? c.objetos.find((o) => o.id === a.assento)?.assento : undefined;
+        const carregado = c.objetos.find((o) => objetoEm(o, bases[o.id], cena.objetosMov?.[o.id], t).naMao === a.id);
+        const carrega = carregado ? (
+          <group position={[0, -carregado.tamanho[2] * 0.45, 0.04]}>
+            <ObjetoNaCena o={{ ...carregado, centro: [0, 0], rotacao: 0 }} base={0} segundos={segundos} ep={ep} centro={[0, 1]} />
+          </group>
+        ) : undefined;
         return (
           <group key={a.id} position={[x, 0, z]} rotation={[0, rumo, 0]}>
-            <Personagem ficha={ficha} visual={visual} acao={acaoEm(a, t)} acaoAnt={transicaoEm(a, t, cena.duracao).ant} mistura={transicaoEm(a, t, cena.duracao).mistura} tela={ep.cenas[String(cena.n)]?.telas?.[a.id]} sentado={a.pose === "sentado"} alturaAssento={assento} segundos={segundos} andando={percorrido} velocidade={v} semente={i + cena.n} />
+            <Personagem ficha={ficha} visual={visual} acao={acaoEm(a, t)} acaoAnt={transicaoEm(a, t, cena.duracao).ant} mistura={transicaoEm(a, t, cena.duracao).mistura} tela={ep.cenas[String(cena.n)]?.telas?.[a.id]} sentado={a.pose === "sentado"} alturaAssento={assento} segundos={segundos} andando={percorrido} velocidade={v} semente={i + cena.n} carrega={carrega} />
           </group>
         );
       })}

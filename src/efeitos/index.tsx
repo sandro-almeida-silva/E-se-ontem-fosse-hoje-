@@ -114,8 +114,12 @@ export const Glitch: React.FC<{ inicio: number; children: React.ReactNode }> = (
 };
 
 // Máscara de entrada da cena nova sobre a anterior (a anterior continua renderizada por baixo).
-export function mascaraDeEntrada(tipo: "wipe" | "match", progresso: number): React.CSSProperties {
+export function mascaraDeEntrada(tipo: "wipe" | "match" | "chicote" | "zoom", progresso: number): React.CSSProperties {
   const p = easy(Math.min(1, Math.max(0, progresso)));
+  // chicote: a imagem nova entra varrendo de lado com rastro de movimento (whip pan)
+  if (tipo === "chicote") return { transform: `translateX(${(1 - p) * 100}%)`, filter: `blur(${(1 - p) * 28}px)` };
+  // zoom: a imagem nova chega de perto e assenta (punch in)
+  if (tipo === "zoom") return { transform: `scale(${1 + (1 - p) * 0.6})`, filter: `blur(${(1 - p) * 14}px)`, opacity: Math.min(1, p * 2.5) };
   if (tipo === "wipe") return { clipPath: `polygon(${100 - p * 130}% 0, 100% 0, 100% 100%, ${130 - p * 130}% 100%)` };
   return { clipPath: `circle(${p * 120}% at 50% 42%)` };
 }

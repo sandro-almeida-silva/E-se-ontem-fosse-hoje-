@@ -33,6 +33,7 @@ for (const c of planta.cenas) {
       if (!passivo(g) || anda) seq = 1;
       if (falando(q.acao)) camadas.add("B");
       if (objetoNaMao(q.acao)) camadas.add("E");
+    if (Object.keys(c.objetosMov || {}).length) camadas.add("E"); // objeto da cena que se move ou vai na mão de alguém
     }
     if (seq) ativos.push(a.id);
     if (a.id === c.principal && seq) camadas.add("A");

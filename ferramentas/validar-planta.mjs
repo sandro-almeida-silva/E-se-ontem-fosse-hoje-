@@ -28,6 +28,7 @@ if (!arquivo) {
 const planta = JSON.parse(fs.readFileSync(arquivo, "utf8"));
 // Cabeça de verdade (mesmas medidas do render): a cabeça é bem mais larga que o tronco e o cabelo sobe acima dela.
 import { medidasDe } from "../src/biblioteca/personagens/poses.ts";
+import { posAtor as posAtorTempo } from "../src/nucleo/tempo.ts";
 const arqEp = path.join(path.dirname(arquivo), "episodio.json");
 const visuais = fs.existsSync(arqEp) ? JSON.parse(fs.readFileSync(arqEp, "utf8")).visual ?? {} : {};
 function cabecaDe(id, ficha) {
@@ -270,7 +271,7 @@ for (const cena of planta.cenas || []) {
     const escalaSent = a.pose === "sentado" ? 0.72 : 1;
     return { ...a, ficha: p, de, ate, base, altura: Math.max(altura, cab.topo * escalaSent), raio: p.raio, raioCabeca: cab.raio };
   }).filter(Boolean);
-  const posAtor = (a, t) => { const u = smootherstep(t); return [a.de[0] + (a.ate[0] - a.de[0]) * u, a.de[1] + (a.ate[1] - a.de[1]) * u]; };
+  const posAtor = (a, t) => posAtorTempo(a, t); // mesma interpolação do render (src/nucleo/tempo.ts), com rota e janela
 
   for (const a of atores) {
     const L = c.L;
@@ -341,6 +342,22 @@ for (const cena of planta.cenas || []) {
     h._r = [x0, y0, x1, y1];
   }
   const tamanhoPrincipal = [];
+  // de costas: quem é o principal e anda para longe da câmera aparece de costas (o render vira o corpo para onde anda)
+  {
+    const pr = atores.find((a) => a.id === principal);
+    if (pr) {
+      let costas = 0, n = 0;
+      for (let k = 0; k < 20; k++) {
+        const t = k / 20, [x0, z0] = posAtor(pr, t), [x1, z1] = posAtor(pr, t + 0.05);
+        const vx = x1 - x0, vz = z1 - z0, vl = Math.hypot(vx, vz);
+        n++;
+        if (vl / (0.05 * cena.duracao) < 0.1) continue;
+        const q = cameraEm(cam, t), cx = x0 - q.pos[0], cz = z0 - q.pos[2], cl = Math.hypot(cx, cz);
+        if ((vx * cx + vz * cz) / (vl * cl) > 0.55) costas++;
+      }
+      if (costas / n > 0.3) erro(onde, `"${pr.id}" (principal) anda de costas para a câmera em ${Math.round((costas / n) * 100)}% da cena. Ponha a câmera na frente de quem anda.`);
+    }
+  }
   for (let k = 0; k < amostrasCam; k++) {
     const t = k / (amostrasCam - 1);
     const q = cameraEm(cam, t);

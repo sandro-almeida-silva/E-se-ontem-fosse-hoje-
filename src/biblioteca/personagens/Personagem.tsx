@@ -19,6 +19,7 @@ export interface PersonagemProps {
   tela?: string; // texto mostrado na tela do celular
   acaoAnt?: string; // ação anterior (para a transição suave)
   mistura?: number; // 0 a 1: quanto da transição já passou
+  carrega?: React.ReactNode; // objeto da cena que está na mão direita
 }
 
 function texturaTela(texto: string) {
@@ -64,10 +65,11 @@ const suave = (x: number) => x * x * (3 - 2 * x);
 const sobe = (x: number) => { const t = Math.min(1, Math.max(0, x)); const c1 = 1.5; return 1 + (c1 + 1) * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
 const lerp3 = (a: number[], b: number[], t: number): [number, number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 
-export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sentado, alturaAssento = 0.45, segundos, andando, velocidade, semente, tela, acaoAnt, mistura = 1 }) => {
+export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sentado, alturaAssento = 0.45, segundos, andando, velocidade, semente, tela, acaoAnt, mistura = 1, carrega }) => {
   const H = ficha.altura;
   const R = ficha.raio;
-  const gesto = gestoDe(acao);
+  const gesto0 = gestoDe(acao);
+  const gesto = carrega && (gesto0 === "parado" || gesto0 === "pegar") ? "carregar" : gesto0;
   const gestoAnt = gestoDe(acaoAnt);
   const forma = visual.forma ?? {};
   const m = medidasDe(ficha, forma);
@@ -132,7 +134,7 @@ export const Personagem: React.FC<PersonagemProps> = ({ ficha, visual, acao, sen
   const texTela = useMemo(() => (tela ? texturaTela(tela) : null), [tela]);
 
   const item = objetoNaMao(acao);
-  const mao =
+  const mao = carrega ? carrega :
     item === "garrafa" ? (
       <group position={[0, -0.12, 0]}>
         <Peca geo="cilindro" args={[0.04, 0.045, 0.2]} cor={PALETA.vidro} contorno={0.6} />

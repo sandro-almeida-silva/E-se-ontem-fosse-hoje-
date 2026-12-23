@@ -38,6 +38,16 @@ export interface Ator {
   acao?: string;
   // vários gestos na mesma cena: a ação ativa é a última com t <= progresso (0 a 1)
   sequencia?: { t: number; acao: string }[];
+  // caminho com vários pontos (de -> rota... -> ate) e janela da caminhada no tempo da cena (0 a 1)
+  rota?: Vec2[];
+  anda?: [number, number];
+  olhaPara?: string | Vec2; // vira para outro ator (id) ou ponto, em vez da câmera
+}
+
+// Objeto que se mexe na cena: posições-chave no tempo (0 a 1) e, opcionalmente, um trecho em que vai na mão de alguém
+export interface MovObjeto {
+  quadros?: { t: number; centro: Vec2; base?: number; rotacao?: number }[];
+  mao?: { ator: string; t: [number, number] } | { ator: string; t: [number, number] }[];
 }
 
 export interface PontoCamera {
@@ -67,6 +77,7 @@ export interface Cena {
   objetosVisiveis?: string[];
   hud?: Hud[];
   camera: { pontos: PontoCamera[] };
+  objetosMov?: Record<string, MovObjeto>;
 }
 
 export interface Planta {
@@ -101,7 +112,7 @@ export interface Visual {
 }
 
 export type Luz = "madrugada" | "amanhecer" | "sol_duro" | "fria" | "dourado" | "nublado";
-export type Transicao = "corte" | "wipe" | "match" | "glitch";
+export type Transicao = "corte" | "wipe" | "match" | "glitch" | "chicote" | "zoom";
 
 export interface Episodio {
   titulo: string;

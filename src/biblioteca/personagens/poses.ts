@@ -1,6 +1,6 @@
 // Poses puras (sem JSX): usadas pelo Personagem e pelo harness de qualidade (ferramentas/checar-membros.mjs).
 // Rotação do braço = [x (frente/trás), y, z (abrir)] em radianos; z positivo abre o braço ESQUERDO e z negativo abre o DIREITO, aplicada no ombro, braço pendendo para -y.
-export type Gesto = "coca" | "ombros" | "gesticula" | "reza" | "aplaude" | "bordar" | "digitar" | "apontar" | "esfregar" | "erguer" | "ouvido" | "pegar" | "rir" | "bracos_cruzados" | "dar" | "correr" | "celular" | "servir" | "parado";
+export type Gesto = "coca" | "ombros" | "gesticula" | "reza" | "aplaude" | "bordar" | "digitar" | "apontar" | "esfregar" | "erguer" | "ouvido" | "pegar" | "rir" | "bracos_cruzados" | "dar" | "correr" | "celular" | "servir" | "carregar" | "parado";
 
 export function gestoDe(acao = ""): Gesto {
   const a = acao.toLowerCase();
@@ -73,6 +73,7 @@ export function cotoveloDe(gesto: Gesto, s0: number, ritmo = "firme"): [number, 
     case "ouvido": d = 1.6; break;
     case "pegar": d = 0.55 + Math.max(0, Math.sin(s * 1.6)) * 0.4; break;
     case "dar": d = 0.4; break;
+    case "carregar": d = 1.0; break;
     case "servir": d = 0.8; break;
     case "celular": e = 1.1; d = 1.2 + Math.sin(s * 1.5) * 0.15; break;
     case "bracos_cruzados": e = d = 1.25; break;
@@ -113,6 +114,7 @@ export function bracosDe(gesto: Gesto, s0: number, passo: number, riso: number, 
   if (gesto === "erguer") bD = [-2.3 + Math.sin(s * 1.5) * 0.08, 0, -0.2];
   if (gesto === "ouvido") bD = [-0.35, 0, 2.75 + Math.sin(s * 9) * 0.04];
   if (gesto === "pegar") bD = [-0.8 - Math.max(0, Math.sin(s * 1.6)) * 0.5, 0, -0.15];
+  if (gesto === "carregar") bD = [-0.55 + Math.sin(s * 2) * 0.04, 0, -0.18 - abre];
   if (gesto === "dar") bD = [-1.4 + Math.sin(s * 2) * 0.1, 0, -0.1];
   if (gesto === "servir") bD = [-1.2, 0.2, -0.3 + Math.sin(s * 2) * 0.1];
   if (gesto === "celular") { bE = [-1.3, 0.5, 0.4]; bD = [-0.9 + Math.sin(s * 1.5) * 0.3, 0, -0.2]; }

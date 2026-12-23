@@ -15,6 +15,7 @@ const roda = (planta) => {
   return { ok: r.status === 0, saida: r.stdout };
 };
 
+// fixture do ep. 10: cenas 9 e 17 com a caminhada invertida (andavam de costas para a câmera, pego pela checagem de 23/12)
 test("planta do ep. 10 aprovada", () => assert.equal(roda(base()).ok, true));
 
 test("objeto dentro da parede (ep. 1: geladeira na parede)", () => {
@@ -69,6 +70,15 @@ test("cabeça cortada na borda em plano de dois (ep. 12: Davi sem metade da cabe
 
 test("close com a cabeça estourando a largura do 9:16 (ep. 12: golpista)", () => {
   const p = elenco();
-  for (const q of p.cenas[2].camera.pontos) { q.pos = [-0.6, 1.3, -3.3]; q.alvo = [0, 1.18, -1.8]; q.fov = 40; }
+  for (const q of p.cenas[2].camera.pontos) { q.pos = [0.45, 1.3, -1.9]; q.alvo = [0.45, 1.15, -0.98]; q.fov = 40; }
   assert.match(roda(p).saida, /a cabeça ocupa \d+% da largura/);
+});
+
+test("principal andando de costas para a câmera (ep. 12: Davi entrando de costas)", () => {
+  const p = elenco();
+  const c = p.cenas[1];
+  c.atores = [{ id: "davi", de: [0, -3.0], ate: [0, -1.5], acao: "anda" }];
+  c.principal = "davi"; c.visiveis = ["davi"]; c.objetosMov = {};
+  c.camera.pontos = [{ t: 0, pos: [0, 1.6, -5.5], alvo: [0, 1, -2], fov: 50 }, { t: 1, pos: [0, 1.6, -5.4], alvo: [0, 1, -2], fov: 50 }];
+  assert.match(roda(p).saida, /anda de costas/);
 });

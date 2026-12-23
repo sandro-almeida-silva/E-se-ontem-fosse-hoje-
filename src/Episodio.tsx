@@ -46,10 +46,10 @@ export const Episodio: React.FC<EpisodioProps> = ({ pasta, planta, ep, legenda =
         const prox = linha[i + 1];
         const proxTr = prox ? ep.cenas[String(prox.cena.n)]?.transicao : undefined;
         // se a próxima entra com wipe ou match, esta cena continua por baixo durante a transição
-        const extra = proxTr === "wipe" || proxTr === "match" ? TRANSICAO_QUADROS : 0;
+        const extra = proxTr === "wipe" || proxTr === "match" || proxTr === "chicote" || proxTr === "zoom" ? TRANSICAO_QUADROS : 0;
         const tr = meta.transicao ?? "corte";
         const local = frame - l.inicio;
-        const estilo = (tr === "wipe" || tr === "match") && local < TRANSICAO_QUADROS ? mascaraDeEntrada(tr, local / TRANSICAO_QUADROS) : undefined;
+        const estilo = (tr === "wipe" || tr === "match" || tr === "chicote" || tr === "zoom") && local < TRANSICAO_QUADROS ? mascaraDeEntrada(tr, local / TRANSICAO_QUADROS) : undefined;
         const conteudo = (
           <AbsoluteFill style={estilo}>
             <Cena3D planta={planta} ep={ep} cena={l.cena} quadros={l.quadros} />

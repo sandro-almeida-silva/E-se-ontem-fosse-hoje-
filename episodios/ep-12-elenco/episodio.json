@@ -5,6 +5,8 @@
   "",
   "",
   "",
+  "",
+  "",
   ""
  ],
  "visual": {
@@ -121,10 +123,19 @@
    "luz": "sol_duro"
   },
   "3": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "transicao": "zoom"
   },
   "4": {
+   "luz": "sol_duro",
+   "transicao": "chicote"
+  },
+  "5": {
    "luz": "sol_duro"
+  },
+  "6": {
+   "luz": "sol_duro",
+   "transicao": "wipe"
   }
  },
  "objetos": {
@@ -139,6 +150,12 @@
   },
   "aviso_g": {
    "texto": "SENHAS"
+  },
+  "lata": {
+   "cor": "#c8362e"
+  },
+  "caixa": {
+   "cor": "#b27a46"
   }
  }
 }
