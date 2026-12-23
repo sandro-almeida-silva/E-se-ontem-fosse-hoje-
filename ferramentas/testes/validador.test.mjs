@@ -61,7 +61,12 @@ test("HUD sobre a legenda", () => {
 // ep. 12 (Sandro, 22/12: "não estão bem enquadrados"): a cabeça real é bem mais larga que o tronco
 const elenco = () => JSON.parse(fs.readFileSync(new URL("./fixtures/planta-elenco12.json", import.meta.url), "utf8"));
 // Davi parava bem na frente da Zefa na cena 1 (teste de 23/12); a versão aprovada para ele mais ao lado
-const elencoOk = () => { const p = elenco(); p.cenas[0].atores.find((a) => a.id === "davi").ate = [1.35, -1.0]; return p; };
+// e as câmeras de 3 pontos (paravam no meio) viram um movimento só
+const elencoOk = () => { const p = elenco(); p.cenas[0].atores.find((a) => a.id === "davi").ate = [1.35, -1.0]; for (const c of p.cenas) { const q = c.camera.pontos; if (q.length > 2) c.camera.pontos = [q[0], q.at(-1)]; } return p; };
+// tutorial de referência (Sandro, 23/12): câmera que para e recomeça é tranco
+test("câmera com tranco (para no meio e anda de novo)", () => {
+  assert.match(roda(elenco()).saida, /câmera dá tranco/);
+});
 test("elenco do ep. 12 aprovado", () => assert.equal(roda(elencoOk()).ok, true));
 
 // Sandro, 23/12: "evitar ficar um na frente do outro considerando o ângulo da câmera"

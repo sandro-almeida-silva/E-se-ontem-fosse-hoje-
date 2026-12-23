@@ -4,6 +4,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remo
 import type { Episodio as Ep, Planta } from "./nucleo/planta";
 import { linhaDoTempo } from "./nucleo/tempo";
 import { Cena3D } from "./nucleo/Cena3D";
+import { TelaCelular } from "./efeitos/TelaCelular";
 import { Etiqueta, Glitch, Grao, HudTexto, Legenda, mascaraDeEntrada, Palavra, PapelPintado, TRANSICAO_QUADROS, Vinheta } from "./efeitos";
 
 export type EpisodioProps = { pasta: string; planta: Planta; ep: Ep; legenda?: boolean; grao?: boolean } & Record<string, unknown>;
@@ -52,7 +53,10 @@ export const Episodio: React.FC<EpisodioProps> = ({ pasta, planta, ep, legenda =
         const estilo = (tr === "wipe" || tr === "match" || tr === "chicote" || tr === "zoom") && local < TRANSICAO_QUADROS ? mascaraDeEntrada(tr, local / TRANSICAO_QUADROS) : undefined;
         const conteudo = (
           <AbsoluteFill style={estilo}>
-            <Cena3D planta={planta} ep={ep} cena={l.cena} quadros={l.quadros} />
+            <AbsoluteFill style={meta.telaCheia ? { filter: "blur(6px) brightness(0.8)" } : undefined}>
+              <Cena3D planta={planta} ep={ep} cena={l.cena} quadros={l.quadros} />
+            </AbsoluteFill>
+            {meta.telaCheia && <TelaCelular texto={meta.telaCheia} tremor={meta.tremor} />}
             {(l.cena.hud ?? []).map((h) => {
               const texto = meta.textos?.[h.id];
               return texto ? <HudTexto key={h.id} caixa={h.caixa} texto={texto} inicio={0} /> : null;

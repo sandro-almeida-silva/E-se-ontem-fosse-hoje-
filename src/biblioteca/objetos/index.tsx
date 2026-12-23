@@ -266,7 +266,10 @@ function texturaTexto(texto: string, larg: number, alt: number) {
   g.lineWidth = c.height * 0.08;
   g.strokeRect(0, 0, c.width, c.height);
   g.fillStyle = "#1d1612";
-  g.font = `900 ${Math.round(c.height * 0.62)}px Inter, Arial Black, sans-serif`;
+  // a letra encolhe até caber com folga (texto de placa cortado nas bordas era erro recorrente)
+  let tam = Math.round(c.height * 0.62);
+  g.font = `900 ${tam}px Inter, Arial Black, sans-serif`;
+  while (tam > 8 && g.measureText(texto).width > c.width * 0.84) { tam -= 2; g.font = `900 ${tam}px Inter, Arial Black, sans-serif`; }
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.fillText(texto, c.width / 2, c.height * 0.54);
@@ -521,6 +524,38 @@ const Poste: React.FC<ObjetoProps> = ({ tam }) => {
   );
 };
 
+// Bolo caseiro saindo do forno: massa dourada, cobertura escorrendo e fumacinha
+const Bolo: React.FC<ObjetoProps> = ({ tam, segundos }) => {
+  const [w, , h] = tam;
+  const r = w / 2;
+  return (
+    <group>
+      <Peca geo="cilindro" args={[r * 1.12, r * 1.12, 0.02]} pos={[0, 0.01, 0]} cor="#d9dde2" />
+      <Peca geo="cilindro" args={[r, r, h * 0.8]} pos={[0, h * 0.42, 0]} cor="#d99a4e" />
+      <Peca geo="cilindro" args={[r * 1.02, r * 1.02, h * 0.16]} pos={[0, h * 0.86, 0]} cor="#5a2f1d" />
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <Peca key={i} geo="esfera" args={[r * 0.12]} esc={[1, 1.8, 1]} pos={[Math.cos(i * 0.785) * r * 0.98, h * (0.74 - (i % 3) * 0.05), Math.sin(i * 0.785) * r * 0.98]} cor="#5a2f1d" contorno={0} />
+      ))}
+      <Peca geo="esfera" args={[r * 0.13]} pos={[0, h * 0.98, 0]} cor="#d8323a" contorno={0.6} />
+      {[0, 1, 2].map((i) => {
+        const f = (segundos * 0.5 + i / 3) % 1;
+        return <Peca key={"f" + i} geo="esfera" args={[r * (0.15 + f * 0.25)]} pos={[Math.sin(i * 2 + segundos) * r * 0.3, h + f * 0.35, Math.cos(i * 2) * r * 0.2]} cor="#ffffff" contorno={0} plano />;
+      })}
+    </group>
+  );
+};
+
+// Papel dobrado (a pergunta secreta): branco, com as linhas de caneta azul
+const Papel: React.FC<ObjetoProps> = ({ tam }) => {
+  const [w, d] = tam;
+  return (
+    <group>
+      <Bloco tam={[w, 0.006, d]} pos={[0, 0.003, 0]} cor="#fbf8ef" linha={0.004} />
+      {[-0.25, 0, 0.25].map((k) => <Bloco key={k} tam={[w * 0.7, 0.002, d * 0.06]} pos={[0, 0.007, k * d]} cor="#3e5fb8" linha={0} />)}
+    </group>
+  );
+};
+
 const Generico: React.FC<ObjetoProps> = ({ tam, cor }) => <Bloco tam={[tam[0], tam[2], tam[1]]} pos={[0, tam[2] / 2, 0]} cor={cor ?? "#a89f8c"} />;
 
 export const OBJETOS: Record<string, React.FC<any>> = {
@@ -550,6 +585,8 @@ export const OBJETOS: Record<string, React.FC<any>> = {
   tapete: Tapete,
   estante: Estante,
   planta: PlantaVaso,
+  bolo: Bolo,
+  papel: Papel,
 };
 
 export const componenteDoTipo = (tipo?: string): React.FC<any> => (tipo && OBJETOS[tipo]) || Generico;

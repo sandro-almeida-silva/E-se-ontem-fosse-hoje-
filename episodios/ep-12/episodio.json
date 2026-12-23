@@ -2,21 +2,22 @@
  "titulo": "Ep. 12 · O golpe da vó",
  "fps": 30,
  "roteiro": [
-  "Uma avó de 71 anos faz a mesma pergunta secreta a todo parente que pede dinheiro.",
-  "Dona Zefa guarda a resposta num papel dobrado, escondido atrás do porta-retrato da sala.",
-  "O neto Davi, com 3 aplicativos de banco no celular, ri dela na frente dos primos.",
-  "Ele zomba: \"Vó, pergunta secreta é coisa de museu! Eu pago tudo em 2 segundos!\"",
-  "Zefa nem responde e continua bordando uma toalha com 12 flores vermelhas.",
-  "Davi faz um Pix com um toque, levanta a tela e ganha aplauso da família inteira.",
-  "Numa tarde, o celular de Zefa apita: \"Vó, é o Davi, troquei de número! Preciso de 2.800!\"",
-  "No mesmo minuto, o celular de Davi apita, e a \"mãe\" dele pede um Pix urgente.",
-  "Davi, pálido e com as mãos tremendo, digita a senha do Pix de 1.500.",
-  "Zefa segura a mão do neto, pega o papel e escreve a pergunta para o número novo.",
-  "O golpista lê, trava e some do chat, e o número novo nunca mais responde.",
-  "O truque: o golpista copia nome e foto, mas não sabe o que só a família sabe.",
-  "Regra de segurança: pedido de dinheiro por número novo só vale depois de ligar no número antigo.",
-  "Davi pede o papel emprestado e cola um igual atrás do próprio celular.",
-  "Se ontem fosse hoje, todo celular teria uma pergunta secreta colada atrás da capinha."
+  "Uma avó de 71 anos não manda um centavo sem uma pergunta que só a família sabe.",
+  "Dona Zefa guarda a resposta num papel dobrado, atrás do porta-retrato.",
+  "O neto Davi, com 3 bancos no celular, ri dela na frente dos primos.",
+  "\"Vó, isso é coisa de museu! Eu pago tudo em 2 segundos!\"",
+  "Zefa só sorri e continua bordando a toalha de 12 flores vermelhas.",
+  "Numa tarde, chega no celular dele: \"Filho, troquei de número! Preciso de 1.500, urgente!\"",
+  "Tem a foto da mãe, o jeito dela escrever, até o apelido de casa.",
+  "Com o dedo tremendo, Davi já está em cima do botão de confirmar.",
+  "Zefa segura a mão do neto, tira o papel do porta-retrato e digita.",
+  "\"Qual era o nome do cachorro do sítio?\" Do outro lado, o golpista trava.",
+  "Ele digita, apaga, digita de novo... e some. O número nunca mais responde.",
+  "O golpista comprou o nome, a foto e até o roteiro da conversa.",
+  "Só não tinha como comprar o que a família lembra junto.",
+  "Davi liga pro número antigo da mãe, e ela atende tranquila, tirando bolo do forno.",
+  "Naquela noite, ele copia a pergunta num papel e cola atrás da capinha.",
+  "Se ontem fosse hoje, todo celular teria uma pergunta secreta debaixo da capinha."
  ],
  "visual": {
   "zefa": {
@@ -122,11 +123,34 @@
     "ritmo": "firme",
     "curvado": 0.18
    }
+  },
+  "mae": {
+   "pele": "#f1d0b0",
+   "roupa": "#3b8fd0",
+   "assinatura": "#ffffff",
+   "cabelo": "#3a2418",
+   "acessorio": "avental",
+   "calca": "#5b4a3a",
+   "forma": {
+    "cabeca": 1.0,
+    "corpo": "pera",
+    "bracos": 1.0,
+    "cabelo": "franja",
+    "olhos": "oval",
+    "sobrancelha": "arqueada",
+    "extras": [
+     "bochechas"
+    ],
+    "ritmo": "firme"
+   }
   }
  },
  "cenas": {
   "1": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "textos": {
+    "idade": "71 ANOS"
+   }
   },
   "2": {
    "luz": "sol_duro"
@@ -138,210 +162,170 @@
    "luz": "sol_duro"
   },
   "5": {
-   "luz": "sol_duro"
+   "luz": "sol_duro",
+   "telas": {
+    "davi": "3 apps de banco abertos e prontos"
+   },
+   "textos": {
+    "bancos": "3 BANCOS"
+   }
   },
   "6": {
    "luz": "sol_duro",
-   "textos": {
-    "apps": "3 APPS"
-   },
    "telas": {
     "davi": "3 apps de banco abertos e prontos"
-   }
+   },
+   "telaCheia": "APPS|3"
   },
   "7": {
-   "luz": "sol_duro",
-   "telas": {
-    "davi": "3 apps de banco abertos e prontos"
-   }
-  },
-  "8": {
-   "luz": "sol_duro",
-   "telas": {
-    "davi": "3 apps de banco abertos e prontos"
-   }
-  },
-  "9": {
-   "luz": "sol_duro"
-  },
-  "10": {
    "luz": "sol_duro",
    "textos": {
     "seg": "2 SEG"
    }
   },
-  "11": {
+  "8": {
    "luz": "sol_duro"
   },
-  "12": {
-   "luz": "sol_duro"
-  },
-  "13": {
+  "9": {
    "luz": "sol_duro",
    "textos": {
     "flores": "12 FLORES"
    }
   },
-  "14": {
-   "luz": "sol_duro",
+  "10": {
+   "luz": "sol_duro"
+  },
+  "11": {
+   "luz": "nublado",
    "telas": {
-    "davi": "PIX|Pix de R$ 50 para o primo"
+    "davi": "Filho, troquei de número! Preciso de 1.500, urgente!"
+   },
+   "transicao": "zoom"
+  },
+  "12": {
+   "luz": "nublado",
+   "telas": {
+    "davi": "Filho, troquei de número! Preciso de 1.500, urgente!"
+   },
+   "telaCheia": "Mãe (número novo)|Filho, troquei de número! Preciso de 1.500, urgente!"
+  },
+  "13": {
+   "luz": "fria",
+   "telas": {
+    "golpista": "Enviando foto da mãe... 'Davizinho, é a mamãe'"
+   },
+   "transicao": "chicote"
+  },
+  "14": {
+   "luz": "nublado",
+   "telas": {
+    "davi": "Davizinho, é a mamãe. Manda logo, filho"
+   },
+   "textos": {
+    "mae": "É A MÃE?"
    }
   },
   "15": {
-   "luz": "sol_duro",
+   "luz": "nublado",
    "telas": {
-    "davi": "PIX|Pix de R$ 50 para o primo"
-   }
+    "davi": "PIX|R$ 1.500 · CONFIRMAR"
+   },
+   "telaCheia": "PIX|R$ 1.500",
+   "tremor": true
   },
   "16": {
-   "luz": "sol_duro",
+   "luz": "nublado",
    "telas": {
-    "davi": "PIX|Pix de R$ 50 para o primo"
+    "davi": "PIX|R$ 1.500 · CONFIRMAR"
    }
   },
   "17": {
-   "luz": "sol_duro",
+   "luz": "nublado",
    "telas": {
-    "zefa": "Vó, é o Davi, troquei de número! Preciso de 2.800!"
+    "davi": "PIX|R$ 1.500 · CONFIRMAR"
    }
   },
   "18": {
-   "luz": "sol_duro",
-   "textos": {
-    "r2800": "R$ 2.800"
-   },
-   "telas": {
-    "zefa": "Vó, é o Davi, troquei de número! Preciso de 2.800!"
-   }
+   "luz": "nublado"
   },
   "19": {
-   "luz": "sol_duro",
-   "telas": {
-    "zefa": "Vó, é o Davi, troquei de número! Preciso de 2.800!"
-   }
+   "luz": "nublado"
   },
   "20": {
-   "luz": "fria",
+   "luz": "nublado",
    "telas": {
-    "davi": "Filho, perdi meu telefone! Faz um Pix urgente!"
-   }
+    "zefa": "Qual era o nome do cachorro do sítio?"
+   },
+   "telaCheia": "Mãe (número novo)|>Qual era o nome do cachorro do sítio?"
   },
   "21": {
-   "luz": "sol_duro",
+   "luz": "fria",
    "telas": {
-    "davi": "Filho, perdi meu telefone! Faz um Pix urgente!"
-   }
+    "golpista": "Qual era o nome do cachorro do sítio?"
+   },
+   "transicao": "chicote"
   },
   "22": {
-   "luz": "sol_duro",
+   "luz": "fria",
    "telas": {
-    "davi": "Filho, perdi meu telefone! Faz um Pix urgente!"
-   }
+    "golpista": "digitando..."
+   },
+   "telaCheia": "DIGITANDO|Davi (filho)",
+   "tremor": true
   },
   "23": {
-   "luz": "nublado",
-   "textos": {
-    "r1500": "R$ 1.500"
-   },
-   "telas": {
-    "davi": "PIX|Pix de R$ 1.500 para conta desconhecida"
-   }
+   "luz": "fria"
   },
   "24": {
-   "luz": "nublado",
+   "luz": "sol_duro",
    "telas": {
-    "davi": "PIX|Pix de R$ 1.500 para conta desconhecida"
+    "zefa": "Visto por último há 1 minuto"
    }
   },
   "25": {
-   "luz": "nublado",
-   "telas": {
-    "davi": "PIX|Pix de R$ 1.500 para conta desconhecida"
-   }
+   "luz": "fria"
   },
   "26": {
-   "luz": "sol_duro",
-   "telas": {
-    "zefa": "Qual era o nome do cachorro do sítio?"
-   }
+   "luz": "fria"
   },
   "27": {
-   "luz": "sol_duro",
-   "telas": {
-    "zefa": "Qual era o nome do cachorro do sítio?"
-   }
-  },
-  "28": {
-   "luz": "sol_duro",
-   "telas": {
-    "zefa": "Qual era o nome do cachorro do sítio?"
-   }
-  },
-  "29": {
-   "luz": "fria",
-   "textos": {
-    "golpe": "GOLPE!"
-   },
-   "telas": {
-    "golpista": "BLOQ|Mensagem não enviada",
-    "zefa": "BLOQ|Número bloqueado"
-   }
-  },
-  "30": {
-   "luz": "fria",
-   "telas": {
-    "golpista": "BLOQ|Mensagem não enviada",
-    "zefa": "BLOQ|Número bloqueado"
-   }
-  },
-  "31": {
-   "luz": "sol_duro",
-   "telas": {
-    "golpista": "BLOQ|Mensagem não enviada",
-    "zefa": "BLOQ|Número bloqueado"
-   }
-  },
-  "32": {
    "luz": "sol_duro",
    "textos": {
     "familia": "SÓ A FAMÍLIA SABE"
    }
   },
-  "33": {
+  "28": {
    "luz": "sol_duro"
   },
-  "34": {
+  "29": {
    "luz": "sol_duro",
-   "textos": {
-    "antigo": "LIGUE NO NÚMERO ANTIGO"
+   "telas": {
+    "mae": "Davi chamando..."
    },
-   "telas": {
-    "zefa": "Ligando para o número antigo do Davi"
-   }
+   "transicao": "wipe"
   },
-  "35": {
+  "30": {
    "luz": "sol_duro",
    "telas": {
-    "zefa": "Ligando para o número antigo do Davi"
+    "davi": "Mãe · chamada 0:12"
    }
   },
-  "36": {
-   "luz": "sol_duro",
-   "telas": {
-    "davi": "Pergunta secreta salva no celular"
-   }
+  "31": {
+   "luz": "madrugada",
+   "transicao": "zoom"
   },
-  "37": {
-   "luz": "sol_duro",
+  "32": {
+   "luz": "madrugada",
    "telas": {
-    "davi": "Pergunta secreta salva no celular"
-   }
+    "davi": "Pergunta secreta salva"
+   },
+   "telaCheia": "SALVO|Pergunta secreta: qual era o nome do cachorro do sítio?"
   },
-  "38": {
+  "33": {
    "luz": "sol_duro",
    "telas": {
-    "davi": "Pergunta secreta salva no celular",
+    "zefa": "Pergunta secreta salva",
+    "davi": "Pergunta secreta salva",
     "lari": "Pergunta secreta salva",
     "bia": "Pergunta secreta salva"
    }
@@ -349,16 +333,22 @@
  },
  "objetos": {
   "porta_retrato": {
-   "texto": "FOTO"
-  },
-  "quadro1": {
    "texto": "SÍTIO"
   },
   "quadro2": {
    "texto": "LAR"
   },
-  "aviso_g": {
-   "texto": "SENHAS"
+  "nome_g": {
+   "texto": "NOME"
+  },
+  "foto_g": {
+   "texto": "FOTO"
+  },
+  "falas_g": {
+   "texto": "FALAS"
+  },
+  "papel": {
+   "cor": "#fbf8ef"
   }
  }
 }

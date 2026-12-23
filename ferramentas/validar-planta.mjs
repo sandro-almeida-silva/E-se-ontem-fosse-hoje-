@@ -56,7 +56,7 @@ const ALTURAS = {
   filtro_barro: [0.35, 0.6], pote: [0.2, 0.7], moringa: [0.25, 0.45], caixa: [0.2, 0.8],
   barril: [0.8, 1.0], carroca: [1.0, 1.6], carro: [1.4, 1.65], bicicleta: [0.95, 1.15],
   poste: [4.0, 9.0], casa_terrea: [3.0, 4.5], muro: [1.0, 2.5], computador: [0.3, 0.55],
-  panela: [0.15, 0.45], janela: [0.8, 1.6], relogio: [0.2, 0.5], tapete: [0.005, 0.04], planta: [0.3, 1.3], lata: [0.3, 0.7], freezer: [0.8, 0.95],
+  panela: [0.15, 0.45], janela: [0.8, 1.6], relogio: [0.2, 0.5], tapete: [0.005, 0.04], planta: [0.3, 1.3], bolo: [0.08, 0.3], papel: [0.002, 0.03], lata: [0.3, 0.7], freezer: [0.8, 0.95],
   ar_condicionado: [0.25, 0.35], ventilador_pe: [1.0, 1.5], lampiao: [0.25, 0.45],
 };
 // Assento: altura do topo do assento (onde a pessoa senta)
@@ -337,6 +337,25 @@ for (const cena of planta.cenas || []) {
     if (vel > VMAX) { erro(onde, `câmera rápida demais: ${vel.toFixed(2)} m/s (máx ${VMAX}). Alongue a cena ou encurte o trajeto.`); break; }
     if (giro > GMAX) { erro(onde, `câmera gira rápido demais: ${giro.toFixed(0)}°/s (máx ${GMAX}).`); break; }
     if (v.len(v.sub(a.alvo, a.pos)) < 0.6) { erro(onde, `alvo da câmera a menos de 60 cm da lente em ${Math.round(t0 * 100)}%: gera quadro vazio.`); break; }
+  }
+  // Câmera suave (tutorial de referência, 23/12): todo movimento acelera, chega ao pico UMA vez e desacelera.
+  // Parar no meio e andar de novo (tranco) ou tremer reprova: o movimento tem que vir da atuação, não da câmera.
+  {
+    const vs = [];
+    for (let k = 0; k < 60; k++) {
+      const a = cameraEm(cam, k / 60), b = cameraEm(cam, (k + 1) / 60);
+      const fa = v.norm(v.sub(a.alvo, a.pos)), fb = v.norm(v.sub(b.alvo, b.pos));
+      vs.push(v.len(v.sub(b.pos, a.pos)) + Math.acos(Math.min(1, v.dot(fa, fb))) * 2 + Math.abs((b.fov - a.fov) * 0.02) + Math.abs(((b.roll || 0) - (a.roll || 0)) * 0.02));
+    }
+    const max = Math.max(...vs);
+    if (max > 1e-4) {
+      let picos = 0, subindo = false, vale = Infinity, ultimoPico = 0;
+      for (let k = 1; k < vs.length; k++) {
+        if (vs[k] > vs[k - 1] + max * 1e-3) { if (!subindo && ultimoPico && vale < ultimoPico * 0.5) picos++; subindo = true; }
+        else if (vs[k] < vs[k - 1] - max * 1e-3) { if (subindo) { ultimoPico = Math.max(ultimoPico, vs[k - 1]); if (!picos) picos = 1; vale = vs[k]; } subindo = false; vale = Math.min(vale, vs[k]); }
+      }
+      if (picos > 1) erro(onde, `câmera dá tranco: o movimento para e recomeça ${picos - 1} vez(es). Use um movimento só (2 pontos) que acelera e desacelera.`);
+    }
   }
   // HUD, recibos, mapas, setas: retângulos em fração da tela [x0, y0, x1, y1]
   for (const h of cena.hud || []) {
