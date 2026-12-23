@@ -188,6 +188,25 @@
    ],
    "aberturaRevelacao": "O segredo:",
    "padraoTitulo": "por que"
+  },
+  {
+   "n": 12,
+   "canal": "e-se-ontem-fosse-hoje",
+   "titulo": "O golpe da vó",
+   "tema": "pergunta secreta da vó x golpe do falso parente",
+   "serie": "Antes do App",
+   "estrutura": "A",
+   "gancho": "avó com hábito estranho e número (71 anos)",
+   "heroi": "Dona Zefa, avó de 71 anos",
+   "rival": "Davi, neto dos 3 aplicativos de banco",
+   "ameaca": "golpe do falso parente no WhatsApp",
+   "cenarios": [
+    "sala da roça",
+    "quarto do golpista",
+    "rua à tarde"
+   ],
+   "aberturaRevelacao": "O truque:",
+   "padraoTitulo": "você"
   }
  ]
 }

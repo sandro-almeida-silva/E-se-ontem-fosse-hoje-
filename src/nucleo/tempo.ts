@@ -24,10 +24,46 @@ export function cameraEm(pontos: PontoCamera[], t: number): Required<PontoCamera
   return { t: tc, pos: fim.pos, alvo: fim.alvo, fov: fim.fov, roll: fim.roll ?? 0 };
 }
 
+export function caminhoDe(a: Ator): Vec2[] {
+  return [a.de, ...(a.rota ?? []), a.ate ?? a.de];
+}
+export function comprimentoCaminho(a: Ator): number {
+  const c = caminhoDe(a); let L = 0;
+  for (let i = 1; i < c.length; i++) L += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]);
+  return L;
+}
+// fração andada (0 a 1) no instante t, dentro da janela "anda" (padrão: a cena toda)
+export function fracaoAndada(a: Ator, t: number): number {
+  const [t0, t1] = a.anda ?? [0, 1];
+  return smootherstep((t - t0) / Math.max(1e-6, t1 - t0));
+}
 export function posAtor(a: Ator, t: number): Vec2 {
-  const ate = a.ate ?? a.de;
-  const u = smootherstep(t);
-  return [lerp(a.de[0], ate[0], u), lerp(a.de[1], ate[1], u)];
+  const c = caminhoDe(a);
+  const L = comprimentoCaminho(a);
+  if (L < 1e-6) return [c[0][0], c[0][1]];
+  let d = fracaoAndada(a, t) * L;
+  for (let i = 1; i < c.length; i++) {
+    const seg = Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]);
+    if (d <= seg || i === c.length - 1) { const u = seg > 0 ? Math.min(1, d / seg) : 1; return [lerp(c[i - 1][0], c[i][0], u), lerp(c[i - 1][1], c[i][1], u)]; }
+    d -= seg;
+  }
+  return c[c.length - 1];
+}
+
+// Objeto animado: posição/rotação pelas posições-chave (suavizadas); dentro do trecho "mao" ele some da cena e vai na mão do ator
+export function objetoEm(o: { centro: Vec2; rotacao?: number }, base: number, mov: { quadros?: { t: number; centro: Vec2; base?: number; rotacao?: number }[]; mao?: { ator: string; t: [number, number] } | { ator: string; t: [number, number] }[] } | undefined, t: number): { centro: Vec2; base: number; rotacao: number; naMao?: string } {
+  const r0 = { centro: o.centro, base, rotacao: o.rotacao ?? 0 };
+  if (!mov) return r0;
+  for (const m of mov.mao ? (Array.isArray(mov.mao) ? mov.mao : [mov.mao]) : []) if (t >= m.t[0] && t < m.t[1]) return { ...r0, naMao: m.ator };
+  const q = mov.quadros ?? [];
+  if (!q.length) return r0;
+  const k = q.map((p) => ({ t: p.t, centro: p.centro, base: p.base ?? base, rotacao: p.rotacao ?? r0.rotacao }));
+  if (t <= k[0].t) return k[0];
+  for (let i = 1; i < k.length; i++) if (t <= k[i].t) {
+    const u = smootherstep((t - k[i - 1].t) / Math.max(1e-6, k[i].t - k[i - 1].t));
+    return { centro: [lerp(k[i - 1].centro[0], k[i].centro[0], u), lerp(k[i - 1].centro[1], k[i].centro[1], u)], base: lerp(k[i - 1].base, k[i].base, u), rotacao: lerp(k[i - 1].rotacao, k[i].rotacao, u) };
+  }
+  return k[k.length - 1];
 }
 
 // Respiração de câmera: ±2 cm no máximo (cabe na folga de 30 cm que o validador exige).

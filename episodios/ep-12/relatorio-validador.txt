@@ -1,0 +1,8 @@
+Cenários: 3 | Cenas: 38
+
+AVISOS (2):
+  ! [cena 18] plano "medio" com "zefa" ocupando 30 a 32% da altura (ideal 40 a 85%).
+  ! [cenas 27→28] mesma escala e só 28° de diferença: corte pula. Mude a escala ou gire 30° ou mais.
+
+APROVADO: nenhuma sobreposição, atravessamento, câmera fora da sala ou corte no 9:16.
+Plantas vistas de cima em: out/ep-12

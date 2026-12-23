@@ -1,0 +1,355 @@
+{
+ "titulo": "Ep. 12 · O golpe da vó",
+ "fps": 30,
+ "roteiro": [
+  "Uma avó de 71 anos não manda um centavo sem uma pergunta que só a família sabe.",
+  "Dona Zefa guarda a resposta num papel dobrado, atrás do porta-retrato.",
+  "O neto Davi, com 3 bancos no celular, ri dela na frente dos primos.",
+  "\"Vó, isso é coisa de museu! Eu pago tudo em 2 segundos!\"",
+  "Zefa só sorri e continua bordando a toalha de 12 flores vermelhas.",
+  "Numa tarde, chega no celular dele: \"Filho, troquei de número! Preciso de 1.500, urgente!\"",
+  "Tem a foto da mãe, o jeito dela escrever, até o apelido de casa.",
+  "Com o dedo tremendo, Davi já está em cima do botão de confirmar.",
+  "Zefa segura a mão do neto, tira o papel do porta-retrato e digita.",
+  "\"Qual era o nome do cachorro do sítio?\" Do outro lado, o golpista trava.",
+  "Ele digita, apaga, digita de novo... e some. O número nunca mais responde.",
+  "O golpista comprou o nome, a foto e até o roteiro da conversa.",
+  "Só não tinha como comprar o que a família lembra junto.",
+  "Davi liga pro número antigo da mãe, e ela atende tranquila, tirando bolo do forno.",
+  "Naquela noite, ele copia a pergunta num papel e cola atrás da capinha.",
+  "Se ontem fosse hoje, todo celular teria uma pergunta secreta debaixo da capinha."
+ ],
+ "visual": {
+  "zefa": {
+   "pele": "#f7e3cf",
+   "roupa": "#8a5fa8",
+   "assinatura": "#e0a82e",
+   "cabelo": "#d8d3cc",
+   "acessorio": "xale",
+   "calca": "#4a3a55",
+   "forma": {
+    "cabeca": 0.92,
+    "corpo": "pera",
+    "bracos": 0.95,
+    "cabelo": "coque",
+    "olhos": "semi",
+    "sobrancelha": "fina",
+    "extras": [
+     "oculos",
+     "rugas",
+     "bochechas"
+    ],
+    "ritmo": "lento",
+    "curvado": 0.1
+   }
+  },
+  "davi": {
+   "pele": "#f0cfae",
+   "roupa": "#e8833a",
+   "assinatura": "#2fa6c9",
+   "cabelo": "#2a1d16",
+   "acessorio": "fone",
+   "calca": "#2f3a4e",
+   "forma": {
+    "cabeca": 1.0,
+    "corpo": "magro",
+    "bracos": 1.15,
+    "cabelo": "topete",
+    "olhos": "grande",
+    "sobrancelha": "grossa",
+    "extras": [
+     "sardas"
+    ],
+    "ritmo": "nervoso",
+    "curvado": 0.0
+   }
+  },
+  "lari": {
+   "pele": "#f2d2b2",
+   "roupa": "#3f9a6a",
+   "assinatura": "#f2c230",
+   "cabelo": "#5a3a22",
+   "acessorio": "nenhum",
+   "calca": "#3b4f8a",
+   "forma": {
+    "cabeca": 1.22,
+    "corpo": "pera",
+    "cabelo": "trancas",
+    "olhos": "grande",
+    "sobrancelha": "arqueada",
+    "extras": [
+     "sardas"
+    ],
+    "ritmo": "saltitante"
+   }
+  },
+  "bia": {
+   "pele": "#e9c19c",
+   "roupa": "#d6577a",
+   "assinatura": "#ffffff",
+   "cabelo": "#1f1a16",
+   "acessorio": "nenhum",
+   "calca": "#5a3a6a",
+   "forma": {
+    "cabeca": 1.1,
+    "corpo": "barril",
+    "cabelo": "cacho",
+    "olhos": "pequeno",
+    "sobrancelha": "grossa",
+    "extras": [
+     "bochechas"
+    ],
+    "ritmo": "mole"
+   }
+  },
+  "golpista": {
+   "pele": "#efe3d3",
+   "roupa": "#3a3f4a",
+   "assinatura": "#6cf06a",
+   "cabelo": "#15120f",
+   "acessorio": "bone",
+   "calca": "#22252c",
+   "forma": {
+    "cabeca": 1.0,
+    "corpo": "barril",
+    "bracos": 1.0,
+    "cabelo": "curto",
+    "olhos": "semi",
+    "sobrancelha": "grossa",
+    "extras": [
+     "barba",
+     "oculos"
+    ],
+    "ritmo": "firme",
+    "curvado": 0.18
+   }
+  },
+  "mae": {
+   "pele": "#f1d0b0",
+   "roupa": "#3b8fd0",
+   "assinatura": "#ffffff",
+   "cabelo": "#3a2418",
+   "acessorio": "avental",
+   "calca": "#5b4a3a",
+   "forma": {
+    "cabeca": 1.0,
+    "corpo": "pera",
+    "bracos": 1.0,
+    "cabelo": "franja",
+    "olhos": "oval",
+    "sobrancelha": "arqueada",
+    "extras": [
+     "bochechas"
+    ],
+    "ritmo": "firme"
+   }
+  }
+ },
+ "cenas": {
+  "1": {
+   "luz": "sol_duro",
+   "textos": {
+    "idade": "71 ANOS"
+   }
+  },
+  "2": {
+   "luz": "sol_duro"
+  },
+  "3": {
+   "luz": "sol_duro"
+  },
+  "4": {
+   "luz": "sol_duro"
+  },
+  "5": {
+   "luz": "sol_duro",
+   "telas": {
+    "davi": "3 apps de banco abertos e prontos"
+   },
+   "textos": {
+    "bancos": "3 BANCOS"
+   }
+  },
+  "6": {
+   "luz": "sol_duro",
+   "telas": {
+    "davi": "3 apps de banco abertos e prontos"
+   },
+   "telaCheia": "APPS|3"
+  },
+  "7": {
+   "luz": "sol_duro",
+   "textos": {
+    "seg": "2 SEG"
+   }
+  },
+  "8": {
+   "luz": "sol_duro"
+  },
+  "9": {
+   "luz": "sol_duro",
+   "textos": {
+    "flores": "12 FLORES"
+   }
+  },
+  "10": {
+   "luz": "sol_duro"
+  },
+  "11": {
+   "luz": "nublado",
+   "telas": {
+    "davi": "Filho, troquei de número! Preciso de 1.500, urgente!"
+   },
+   "transicao": "zoom"
+  },
+  "12": {
+   "luz": "nublado",
+   "telas": {
+    "davi": "Filho, troquei de número! Preciso de 1.500, urgente!"
+   },
+   "telaCheia": "Mãe (número novo)|Filho, troquei de número! Preciso de 1.500, urgente!",
+   "tremor": true
+  },
+  "13": {
+   "luz": "fria",
+   "telas": {
+    "golpista": "Enviando foto da mãe... 'Davizinho, é a mamãe'"
+   },
+   "transicao": "chicote"
+  },
+  "14": {
+   "luz": "nublado",
+   "telas": {
+    "davi": "Davizinho, é a mamãe. Manda logo, filho"
+   },
+   "textos": {
+    "mae": "É A MÃE?"
+   }
+  },
+  "15": {
+   "luz": "nublado",
+   "telas": {
+    "davi": "PIX|R$ 1.500 · CONFIRMAR"
+   },
+   "telaCheia": "PIX|R$ 1.500",
+   "tremor": true
+  },
+  "16": {
+   "luz": "nublado",
+   "telas": {
+    "davi": "PIX|R$ 1.500 · CONFIRMAR"
+   }
+  },
+  "17": {
+   "luz": "nublado",
+   "telas": {
+    "davi": "PIX|R$ 1.500 · CONFIRMAR"
+   }
+  },
+  "18": {
+   "luz": "nublado"
+  },
+  "19": {
+   "luz": "nublado"
+  },
+  "20": {
+   "luz": "nublado",
+   "telas": {
+    "zefa": "Qual era o nome do cachorro do sítio?"
+   },
+   "telaCheia": "Mãe (número novo)|>Qual era o nome do cachorro do sítio?"
+  },
+  "21": {
+   "luz": "fria",
+   "telas": {
+    "golpista": "Qual era o nome do cachorro do sítio?"
+   },
+   "transicao": "chicote"
+  },
+  "22": {
+   "luz": "fria",
+   "telas": {
+    "golpista": "digitando..."
+   },
+   "telaCheia": "DIGITANDO|Davi (filho)",
+   "tremor": true
+  },
+  "23": {
+   "luz": "fria"
+  },
+  "24": {
+   "luz": "sol_duro",
+   "telas": {
+    "zefa": "Visto por último há 1 minuto"
+   }
+  },
+  "25": {
+   "luz": "fria"
+  },
+  "26": {
+   "luz": "fria"
+  },
+  "27": {
+   "luz": "sol_duro",
+   "textos": {
+    "familia": "SÓ A FAMÍLIA SABE"
+   }
+  },
+  "28": {
+   "luz": "sol_duro"
+  },
+  "29": {
+   "luz": "sol_duro",
+   "telas": {
+    "mae": "Davi chamando..."
+   },
+   "transicao": "wipe"
+  },
+  "30": {
+   "luz": "sol_duro",
+   "telas": {
+    "davi": "Mãe · chamada 0:12"
+   }
+  },
+  "31": {
+   "luz": "madrugada",
+   "transicao": "zoom"
+  },
+  "32": {
+   "luz": "madrugada",
+   "telas": {
+    "davi": "Pergunta secreta salva"
+   },
+   "telaCheia": "SALVO|Pergunta secreta: qual era o nome do cachorro do sítio?"
+  },
+  "33": {
+   "luz": "sol_duro",
+   "telas": {
+    "zefa": "Pergunta secreta salva",
+    "davi": "Pergunta secreta salva",
+    "lari": "Pergunta secreta salva",
+    "bia": "Pergunta secreta salva"
+   }
+  }
+ },
+ "objetos": {
+  "porta_retrato": {
+   "texto": "SÍTIO"
+  },
+  "quadro2": {
+   "texto": "LAR"
+  },
+  "nome_g": {
+   "texto": "FALAS"
+  },
+  "foto_g": {
+   "texto": "FOTO"
+  },
+  "falas_g": {
+   "texto": "NOME"
+  },
+  "papel": {
+   "cor": "#fbf8ef"
+  }
+ }
+}

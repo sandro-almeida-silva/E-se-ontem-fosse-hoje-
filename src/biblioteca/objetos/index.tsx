@@ -91,6 +91,94 @@ const Burro: React.FC<ObjetoProps> = ({ tam, segundos }) => {
   );
 };
 
+// ---- Objetos de vida da sala (ep. 12): janela com feixe de sol, relógio, tapete, estante, planta ----
+const Janela: React.FC<ObjetoProps> = ({ tam, segundos }) => {
+  const [w, d, h] = tam;
+  const bal = Math.sin(segundos * 1.3) * 0.03;
+  return (
+    <group>
+      <Bloco tam={[w + 0.1, h + 0.1, d]} pos={[0, h / 2, 0]} cor={PALETA.madeiraEscura} linha={0.012} />
+      <mesh position={[0, h / 2, -d / 2 - 0.004]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[w, h]} />
+        <meshBasicMaterial color="#bfe3ff" toneMapped={false} />
+      </mesh>
+      <Bloco tam={[0.04, h, 0.04]} pos={[0, h / 2, -d / 2 - 0.01]} cor={PALETA.madeiraEscura} linha={0.006} />
+      <Bloco tam={[w, 0.04, 0.04]} pos={[0, h / 2, -d / 2 - 0.01]} cor={PALETA.madeiraEscura} linha={0.006} />
+      {/* cortinas que balançam */}
+      {[-1, 1].map((l) => (
+        <mesh key={l} position={[l * (w / 2 + 0.02) + bal * l, h / 2 + 0.05, -d / 2 - 0.05]}>
+          <boxGeometry args={[0.22, h + 0.2, 0.03]} />
+          <meshToonMaterial color="#d9534f" />
+        </mesh>
+      ))}
+      {/* feixe de sol entrando pela janela (aditivo, translúcido) */}
+      <mesh position={[0, h * 0.2, -1.4]} rotation={[0.55, 0, 0]}>
+        <boxGeometry args={[w * 0.9, 0.01, 3.2]} />
+        <meshBasicMaterial color="#fff1c2" transparent opacity={0.16} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+};
+
+const Relogio: React.FC<ObjetoProps> = ({ tam, segundos }) => {
+  const r = tam[0] / 2;
+  return (
+    <group position={[0, tam[2] / 2, 0]}>
+      <Peca geo="cilindro" args={[r, r, 0.05]} rot={[Math.PI / 2, 0, 0]} cor="#f6f0df" contorno={1.4} />
+      <group position={[0, 0, -0.03]} rotation={[0, 0, -segundos * 0.5]}>
+        <Peca geo="caixa" args={[0.015, r * 0.8, 0.01]} pos={[0, r * 0.4, 0]} cor="#1d1612" contorno={0} />
+      </group>
+      <group position={[0, 0, -0.03]} rotation={[0, 0, -segundos * 0.04]}>
+        <Peca geo="caixa" args={[0.025, r * 0.55, 0.01]} pos={[0, r * 0.27, 0]} cor="#1d1612" contorno={0} />
+      </group>
+    </group>
+  );
+};
+
+const Tapete: React.FC<ObjetoProps> = ({ tam, cor }) => {
+  const [w, d, h] = tam;
+  return (
+    <group>
+      <Bloco tam={[w, h, d]} pos={[0, h / 2, 0]} cor={cor ?? "#b5473a"} linha={0.006} />
+      <Bloco tam={[w * 0.86, h * 1.4, d * 0.86]} pos={[0, h / 2, 0]} cor="#e8c27a" linha={0.004} />
+      <Bloco tam={[w * 0.6, h * 1.8, d * 0.6]} pos={[0, h / 2, 0]} cor="#3f7f8a" linha={0.004} />
+    </group>
+  );
+};
+
+const Estante: React.FC<ObjetoProps> = ({ tam }) => {
+  const [w, d, h] = tam;
+  const cores = ["#c0392b", "#2e86c1", "#f1c40f", "#27ae60", "#8e44ad", "#e67e22"];
+  return (
+    <group>
+      <Bloco tam={[w, h, d]} pos={[0, h / 2, 0]} cor={PALETA.madeiraEscura} />
+      {[0.2, 0.45, 0.7, 0.92].map((f, k) => (
+        <group key={k} position={[0, h * f, -d / 2 - 0.005]}>
+          <Bloco tam={[w * 0.92, 0.03, d * 0.9]} pos={[0, -0.12, d / 2]} cor={PALETA.madeira} linha={0.006} />
+          {Array.from({ length: 7 }).map((_, i) => (
+            <Bloco key={i} tam={[0.05, 0.16 + ((i * 7 + k) % 3) * 0.03, 0.18]} pos={[-w * 0.38 + i * (w * 0.76) / 6, 0, d / 2]} cor={cores[(i + k) % cores.length]} linha={0.005} />
+          ))}
+        </group>
+      ))}
+    </group>
+  );
+};
+
+const PlantaVaso: React.FC<ObjetoProps> = ({ tam, segundos }) => {
+  const [w, , h] = tam;
+  const bal = Math.sin(segundos * 1.1) * 0.05;
+  return (
+    <group>
+      <Peca geo="cilindro" args={[w * 0.38, w * 0.28, h * 0.35]} pos={[0, h * 0.175, 0]} cor="#b8643a" contorno={1.2} />
+      <group position={[0, h * 0.35, 0]} rotation={[0, 0, bal]}>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <Peca key={i} geo="esfera" args={[w * 0.28]} pos={[Math.sin(i * 1.7) * w * 0.3, h * (0.2 + i * 0.11), Math.cos(i * 1.7) * w * 0.3]} esc={[1, 1.5, 0.35]} rot={[0, i * 1.3, 0.4 * Math.sin(i)]} cor={i % 2 ? "#3f9a4a" : "#2f7d3c"} contorno={0.8} />
+        ))}
+      </group>
+    </group>
+  );
+};
+
 const Mesa: React.FC<ObjetoProps> = ({ tam, cor }) => {
   const [w, d, h] = tam;
   return (
@@ -178,7 +266,10 @@ function texturaTexto(texto: string, larg: number, alt: number) {
   g.lineWidth = c.height * 0.08;
   g.strokeRect(0, 0, c.width, c.height);
   g.fillStyle = "#1d1612";
-  g.font = `900 ${Math.round(c.height * 0.62)}px Inter, Arial Black, sans-serif`;
+  // a letra encolhe até caber com folga (texto de placa cortado nas bordas era erro recorrente)
+  let tam = Math.round(c.height * 0.62);
+  g.font = `900 ${tam}px Inter, Arial Black, sans-serif`;
+  while (tam > 8 && g.measureText(texto).width > c.width * 0.84) { tam -= 2; g.font = `900 ${tam}px Inter, Arial Black, sans-serif`; }
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.fillText(texto, c.width / 2, c.height * 0.54);
@@ -433,6 +524,38 @@ const Poste: React.FC<ObjetoProps> = ({ tam }) => {
   );
 };
 
+// Bolo caseiro saindo do forno: massa dourada, cobertura escorrendo e fumacinha
+const Bolo: React.FC<ObjetoProps> = ({ tam, segundos }) => {
+  const [w, , h] = tam;
+  const r = w / 2;
+  return (
+    <group>
+      <Peca geo="cilindro" args={[r * 1.12, r * 1.12, 0.02]} pos={[0, 0.01, 0]} cor="#d9dde2" />
+      <Peca geo="cilindro" args={[r, r, h * 0.8]} pos={[0, h * 0.42, 0]} cor="#d99a4e" />
+      <Peca geo="cilindro" args={[r * 1.02, r * 1.02, h * 0.16]} pos={[0, h * 0.86, 0]} cor="#5a2f1d" />
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <Peca key={i} geo="esfera" args={[r * 0.12]} esc={[1, 1.8, 1]} pos={[Math.cos(i * 0.785) * r * 0.98, h * (0.74 - (i % 3) * 0.05), Math.sin(i * 0.785) * r * 0.98]} cor="#5a2f1d" contorno={0} />
+      ))}
+      <Peca geo="esfera" args={[r * 0.13]} pos={[0, h * 0.98, 0]} cor="#d8323a" contorno={0.6} />
+      {[0, 1, 2].map((i) => {
+        const f = (segundos * 0.5 + i / 3) % 1;
+        return <Peca key={"f" + i} geo="esfera" args={[r * (0.15 + f * 0.25)]} pos={[Math.sin(i * 2 + segundos) * r * 0.3, h + f * 0.35, Math.cos(i * 2) * r * 0.2]} cor="#ffffff" contorno={0} plano />;
+      })}
+    </group>
+  );
+};
+
+// Papel dobrado (a pergunta secreta): branco, com as linhas de caneta azul
+const Papel: React.FC<ObjetoProps> = ({ tam }) => {
+  const [w, d] = tam;
+  return (
+    <group>
+      <Bloco tam={[w, 0.006, d]} pos={[0, 0.003, 0]} cor="#fbf8ef" linha={0.004} />
+      {[-0.25, 0, 0.25].map((k) => <Bloco key={k} tam={[w * 0.7, 0.002, d * 0.06]} pos={[0, 0.007, k * d]} cor="#3e5fb8" linha={0} />)}
+    </group>
+  );
+};
+
 const Generico: React.FC<ObjetoProps> = ({ tam, cor }) => <Bloco tam={[tam[0], tam[2], tam[1]]} pos={[0, tam[2] / 2, 0]} cor={cor ?? "#a89f8c"} />;
 
 export const OBJETOS: Record<string, React.FC<any>> = {
@@ -457,6 +580,13 @@ export const OBJETOS: Record<string, React.FC<any>> = {
   fogao_lenha: FogaoLenha,
   freezer: Freezer,
   poste: Poste,
+  janela: Janela,
+  relogio: Relogio,
+  tapete: Tapete,
+  estante: Estante,
+  planta: PlantaVaso,
+  bolo: Bolo,
+  papel: Papel,
 };
 
 export const componenteDoTipo = (tipo?: string): React.FC<any> => (tipo && OBJETOS[tipo]) || Generico;

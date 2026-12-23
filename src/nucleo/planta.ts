@@ -36,6 +36,21 @@ export interface Ator {
   pose?: "em pé" | "sentado";
   assento?: string;
   acao?: string;
+  // vários gestos na mesma cena: a ação ativa é a última com t <= progresso (0 a 1)
+  sequencia?: { t: number; acao: string; expressao?: string; olhar?: string }[];
+  // expressão do rosto (src/biblioteca/personagens/rosto.ts) e para onde os olhos olham: "camera", "baixo", "cima", "esquerda", "direita" ou id de outro ator
+  expressao?: string;
+  olhar?: string;
+  // caminho com vários pontos (de -> rota... -> ate) e janela da caminhada no tempo da cena (0 a 1)
+  rota?: Vec2[];
+  anda?: [number, number];
+  olhaPara?: string | Vec2; // vira para outro ator (id) ou ponto, em vez da câmera
+}
+
+// Objeto que se mexe na cena: posições-chave no tempo (0 a 1) e, opcionalmente, um trecho em que vai na mão de alguém
+export interface MovObjeto {
+  quadros?: { t: number; centro: Vec2; base?: number; rotacao?: number }[];
+  mao?: { ator: string; t: [number, number] } | { ator: string; t: [number, number] }[];
 }
 
 export interface PontoCamera {
@@ -65,6 +80,7 @@ export interface Cena {
   objetosVisiveis?: string[];
   hud?: Hud[];
   camera: { pontos: PontoCamera[] };
+  objetosMov?: Record<string, MovObjeto>;
 }
 
 export interface Planta {
@@ -75,7 +91,21 @@ export interface Planta {
 }
 
 // Camada de direção de arte do episódio (episodio.json): o que a planta não descreve.
+// Silhueta e jeito próprios de cada personagem (sem isto todos saem do mesmo molde)
+export interface Forma {
+  cabeca?: number; // escala da cabeça (1 = padrão)
+  corpo?: "pera" | "barril" | "magro"; // formato do tronco
+  bracos?: number; // escala do comprimento dos braços
+  cabelo?: "calvo" | "coque" | "topete" | "trancas" | "cacho" | "franja" | "curto";
+  olhos?: "oval" | "grande" | "pequeno" | "semi";
+  sobrancelha?: "grossa" | "fina" | "arqueada";
+  extras?: ("oculos" | "bigode" | "barba" | "sardas" | "bochechas" | "rugas" | "laco")[];
+  ritmo?: "lento" | "nervoso" | "saltitante" | "mole" | "firme"; // como se move
+  curvado?: number; // inclinação do tronco para a frente (rad)
+}
+
 export interface Visual {
+  forma?: Forma;
   pele: string;
   roupa: string;
   assinatura: string; // cor-assinatura
@@ -85,7 +115,7 @@ export interface Visual {
 }
 
 export type Luz = "madrugada" | "amanhecer" | "sol_duro" | "fria" | "dourado" | "nublado";
-export type Transicao = "corte" | "wipe" | "match" | "glitch";
+export type Transicao = "corte" | "wipe" | "match" | "glitch" | "chicote" | "zoom";
 
 export interface Episodio {
   titulo: string;
@@ -96,6 +126,6 @@ export interface Episodio {
   trilhaVolumeDb?: number;
   tempos?: { palavra: string; inicio: number; fim: number }[]; // tempos reais da voz (segundos); sem eles, distribui pelo tamanho das palavras
   visual: Record<string, Visual>;
-  cenas: Record<string, { luz: Luz; transicao?: Transicao; textos?: Record<string, string>; etiqueta?: string }>;
+  cenas: Record<string, { luz: Luz; transicao?: Transicao; textos?: Record<string, string>; etiqueta?: string; telas?: Record<string, string>; telaCheia?: string; tremor?: boolean }>;
   objetos?: Record<string, { cor?: string; texto?: string }>;
 }

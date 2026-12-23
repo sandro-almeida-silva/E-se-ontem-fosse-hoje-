@@ -1,0 +1,3307 @@
+{
+ "regrasDeCena": 2,
+ "personagens": {
+  "zefa": {
+   "tipo": "idoso",
+   "altura": 1.5,
+   "raio": 0.31
+  },
+  "davi": {
+   "tipo": "adulto",
+   "altura": 1.82,
+   "raio": 0.22
+  },
+  "lari": {
+   "tipo": "crianca",
+   "altura": 1.3,
+   "raio": 0.22
+  },
+  "bia": {
+   "tipo": "crianca",
+   "altura": 1.15,
+   "raio": 0.25
+  },
+  "golpista": {
+   "tipo": "adulto",
+   "altura": 1.68,
+   "raio": 0.3
+  },
+  "mae": {
+   "tipo": "adulto",
+   "altura": 1.64,
+   "raio": 0.27
+  }
+ },
+ "cenarios": {
+  "sala": {
+   "limites": {
+    "x": [
+     -3,
+     3
+    ],
+    "z": [
+     -7.0,
+     2.5
+    ]
+   },
+   "alturaTeto": 2.8,
+   "objetos": [
+    {
+     "id": "tapete",
+     "tipo": "tapete",
+     "centro": [
+      0,
+      -0.2
+     ],
+     "tamanho": [
+      3.0,
+      2.8,
+      0.02
+     ]
+    },
+    {
+     "id": "mesa_borda",
+     "tipo": "mesa",
+     "centro": [
+      0,
+      -0.1
+     ],
+     "tamanho": [
+      1.2,
+      0.8,
+      0.76
+     ]
+    },
+    {
+     "id": "cadeira_zefa",
+     "tipo": "cadeira",
+     "centro": [
+      0,
+      0.8
+     ],
+     "tamanho": [
+      0.45,
+      0.45,
+      0.9
+     ],
+     "assento": 0.45
+    },
+    {
+     "id": "aparador",
+     "tipo": "balcao",
+     "centro": [
+      2.7,
+      0.9
+     ],
+     "tamanho": [
+      1.2,
+      0.5,
+      0.95
+     ],
+     "rotacao": -90
+    },
+    {
+     "id": "porta_retrato",
+     "tipo": "placa",
+     "alturaReal": [
+      0.2,
+      0.5
+     ],
+     "centro": [
+      2.7,
+      0.9
+     ],
+     "tamanho": [
+      0.04,
+      0.5,
+      0.34
+     ],
+     "sobre": "aparador"
+    },
+    {
+     "id": "sofa",
+     "tipo": "banco",
+     "centro": [
+      -1.9,
+      1.5
+     ],
+     "tamanho": [
+      1.5,
+      0.55,
+      0.5
+     ],
+     "assento": 0.45
+    },
+    {
+     "id": "estante",
+     "tipo": "estante",
+     "centro": [
+      -2.4,
+      2.28
+     ],
+     "tamanho": [
+      0.9,
+      0.4,
+      1.9
+     ]
+    },
+    {
+     "id": "janela",
+     "tipo": "janela",
+     "centro": [
+      -0.6,
+      2.46
+     ],
+     "tamanho": [
+      1.1,
+      0.06,
+      1.0
+     ],
+     "base": 1.0
+    },
+    {
+     "id": "relogio",
+     "tipo": "relogio",
+     "centro": [
+      0.75,
+      2.46
+     ],
+     "tamanho": [
+      0.4,
+      0.06,
+      0.4
+     ],
+     "base": 1.7
+    },
+    {
+     "id": "planta",
+     "tipo": "planta",
+     "centro": [
+      2.55,
+      2.1
+     ],
+     "tamanho": [
+      0.5,
+      0.5,
+      0.9
+     ]
+    },
+    {
+     "id": "quadro2",
+     "tipo": "placa",
+     "alturaReal": [
+      0.2,
+      0.7
+     ],
+     "centro": [
+      1.6,
+      2.46
+     ],
+     "tamanho": [
+      0.4,
+      0.04,
+      0.35
+     ],
+     "base": 1.6
+    },
+    {
+     "id": "vaso",
+     "tipo": "pote",
+     "alturaReal": [
+      0.2,
+      0.7
+     ],
+     "centro": [
+      -2.7,
+      0.3
+     ],
+     "tamanho": [
+      0.4,
+      0.4,
+      0.5
+     ]
+    },
+    {
+     "id": "lampiao",
+     "tipo": "lampiao",
+     "centro": [
+      0.42,
+      0.05
+     ],
+     "tamanho": [
+      0.18,
+      0.18,
+      0.35
+     ],
+     "sobre": "mesa_borda"
+    },
+    {
+     "id": "papel",
+     "tipo": "papel",
+     "centro": [
+      -0.3,
+      -0.2
+     ],
+     "tamanho": [
+      0.12,
+      0.09,
+      0.006
+     ],
+     "sobre": "mesa_borda"
+    }
+   ]
+  },
+  "golpista": {
+   "limites": {
+    "x": [
+     -2.5,
+     2.5
+    ],
+    "z": [
+     -5.0,
+     2.5
+    ]
+   },
+   "alturaTeto": 2.8,
+   "objetos": [
+    {
+     "id": "mesa_g",
+     "tipo": "mesa",
+     "centro": [
+      0,
+      0.2
+     ],
+     "tamanho": [
+      1.4,
+      0.7,
+      0.76
+     ]
+    },
+    {
+     "id": "cadeira_g",
+     "tipo": "cadeira",
+     "centro": [
+      0,
+      0.9
+     ],
+     "tamanho": [
+      0.45,
+      0.45,
+      0.9
+     ],
+     "assento": 0.45
+    },
+    {
+     "id": "tapete_g",
+     "tipo": "tapete",
+     "centro": [
+      0,
+      0.5
+     ],
+     "tamanho": [
+      2.4,
+      2.4,
+      0.02
+     ]
+    },
+    {
+     "id": "janela_g",
+     "tipo": "janela",
+     "centro": [
+      -1.9,
+      2.46
+     ],
+     "tamanho": [
+      0.8,
+      0.06,
+      0.9
+     ],
+     "base": 1.1
+    },
+    {
+     "id": "estante_g",
+     "tipo": "estante",
+     "centro": [
+      2.0,
+      2.2
+     ],
+     "tamanho": [
+      0.8,
+      0.4,
+      1.8
+     ]
+    },
+    {
+     "id": "planta_g",
+     "tipo": "planta",
+     "centro": [
+      -2.0,
+      0.6
+     ],
+     "tamanho": [
+      0.5,
+      0.5,
+      0.9
+     ]
+    },
+    {
+     "id": "caixas",
+     "tipo": "caixa",
+     "centro": [
+      -1.9,
+      -1.2
+     ],
+     "tamanho": [
+      0.6,
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "id": "nome_g",
+     "tipo": "placa",
+     "alturaReal": [
+      0.2,
+      0.7
+     ],
+     "centro": [
+      -0.85,
+      2.45
+     ],
+     "tamanho": [
+      0.6,
+      0.04,
+      0.4
+     ],
+     "base": 1.35
+    },
+    {
+     "id": "foto_g",
+     "tipo": "placa",
+     "alturaReal": [
+      0.2,
+      0.7
+     ],
+     "centro": [
+      0.0,
+      2.45
+     ],
+     "tamanho": [
+      0.6,
+      0.04,
+      0.4
+     ],
+     "base": 1.35
+    },
+    {
+     "id": "falas_g",
+     "tipo": "placa",
+     "alturaReal": [
+      0.2,
+      0.7
+     ],
+     "centro": [
+      0.85,
+      2.45
+     ],
+     "tamanho": [
+      0.6,
+      0.04,
+      0.4
+     ],
+     "base": 1.35
+    },
+    {
+     "id": "lampiao_g",
+     "tipo": "lampiao",
+     "centro": [
+      -0.5,
+      0.2
+     ],
+     "tamanho": [
+      0.18,
+      0.18,
+      0.35
+     ],
+     "sobre": "mesa_g"
+    }
+   ]
+  },
+  "cozinha": {
+   "limites": {
+    "x": [
+     -3,
+     3
+    ],
+    "z": [
+     -6.0,
+     2.5
+    ]
+   },
+   "alturaTeto": 2.7,
+   "objetos": [
+    {
+     "id": "fogao",
+     "tipo": "fogao_lenha",
+     "centro": [
+      1.6,
+      2.05
+     ],
+     "tamanho": [
+      1.1,
+      0.7,
+      0.85
+     ]
+    },
+    {
+     "id": "bancada",
+     "tipo": "balcao",
+     "centro": [
+      -0.6,
+      2.2
+     ],
+     "tamanho": [
+      1.6,
+      0.6,
+      0.95
+     ]
+    },
+    {
+     "id": "pia_c",
+     "tipo": "pia",
+     "centro": [
+      -2.1,
+      2.2
+     ],
+     "tamanho": [
+      0.9,
+      0.6,
+      0.9
+     ]
+    },
+    {
+     "id": "geladeira",
+     "tipo": "geladeira",
+     "centro": [
+      -2.6,
+      0.4
+     ],
+     "tamanho": [
+      0.7,
+      0.7,
+      1.8
+     ]
+    },
+    {
+     "id": "mesa_c",
+     "tipo": "mesa",
+     "centro": [
+      0.2,
+      -0.4
+     ],
+     "tamanho": [
+      1.2,
+      0.8,
+      0.76
+     ]
+    },
+    {
+     "id": "cadeira_c",
+     "tipo": "cadeira",
+     "centro": [
+      0.2,
+      -1.2
+     ],
+     "tamanho": [
+      0.45,
+      0.45,
+      0.9
+     ],
+     "assento": 0.45
+    },
+    {
+     "id": "janela_c",
+     "tipo": "janela",
+     "centro": [
+      0.3,
+      2.46
+     ],
+     "tamanho": [
+      0.9,
+      0.06,
+      0.9
+     ],
+     "base": 1.2
+    },
+    {
+     "id": "relogio_c",
+     "tipo": "relogio",
+     "centro": [
+      -1.5,
+      2.46
+     ],
+     "tamanho": [
+      0.35,
+      0.06,
+      0.35
+     ],
+     "base": 1.8
+    },
+    {
+     "id": "planta_c",
+     "tipo": "planta",
+     "centro": [
+      2.6,
+      -0.6
+     ],
+     "tamanho": [
+      0.45,
+      0.45,
+      0.8
+     ]
+    },
+    {
+     "id": "panela_c",
+     "tipo": "panela",
+     "centro": [
+      1.35,
+      2.05
+     ],
+     "tamanho": [
+      0.3,
+      0.3,
+      0.2
+     ],
+     "sobre": "fogao"
+    },
+    {
+     "id": "bolo",
+     "tipo": "bolo",
+     "centro": [
+      1.85,
+      2.0
+     ],
+     "tamanho": [
+      0.3,
+      0.3,
+      0.16
+     ],
+     "sobre": "fogao"
+    },
+    {
+     "id": "tapete_c",
+     "tipo": "tapete",
+     "centro": [
+      0.2,
+      -0.4
+     ],
+     "tamanho": [
+      2.0,
+      1.8,
+      0.02
+     ]
+    }
+   ]
+  }
+ },
+ "cenas": [
+  {
+   "n": 1,
+   "frase": 1,
+   "cenario": "sala",
+   "escala": "aberto",
+   "duracao": 2.9333,
+   "humor": "comico",
+   "atores": [
+    {
+     "id": "zefa",
+     "de": [
+      0,
+      0.8
+     ],
+     "acao": "borda uma toalha",
+     "expressao": "calma",
+     "olhar": "lari",
+     "sequencia": [
+      {
+       "t": 0.45,
+       "acao": "ergue o papel e pergunta",
+       "expressao": "curiosa",
+       "olhar": "lari"
+      }
+     ],
+     "pose": "sentado",
+     "assento": "cadeira_zefa"
+    },
+    {
+     "id": "lari",
+     "de": [
+      1.9,
+      -1.9
+     ],
+     "acao": "corre e pede dinheiro",
+     "expressao": "alegre",
+     "olhar": "zefa",
+     "ate": [
+      0.75,
+      -0.75
+     ],
+     "anda": [
+      0,
+      0.5
+     ],
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "gesticula pedindo dinheiro",
+       "expressao": "alegre",
+       "olhar": "zefa"
+      },
+      {
+       "t": 0.75,
+       "acao": "dá de ombros",
+       "expressao": "surpresa",
+       "olhar": "zefa"
+      }
+     ]
+    }
+   ],
+   "principal": "zefa",
+   "visiveis": [
+    "zefa",
+    "lari"
+   ],
+   "hud": [
+    {
+     "id": "idade",
+     "caixa": [
+      0.12,
+      0.06,
+      0.88,
+      0.16
+     ]
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       1.428,
+       2.373,
+       -6.608
+      ],
+      "alvo": [
+       0.798,
+       0.695,
+       -0.398
+      ],
+      "fov": 58
+     },
+     {
+      "t": 1,
+      "pos": [
+       1.483,
+       2.453,
+       -6.608
+      ],
+      "alvo": [
+       0.375,
+       0.695,
+       0.025
+      ],
+      "fov": 58
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "frase": 1,
+   "cenario": "sala",
+   "escala": "close",
+   "duracao": 2.1333,
+   "humor": "comico",
+   "atores": [
+    {
+     "id": "zefa",
+     "de": [
+      0,
+      0.8
+     ],
+     "acao": "ergue o papel e pergunta",
+     "expressao": "curiosa",
+     "olhar": "camera",
+     "sequencia": [
+      {
+       "t": 0.55,
+       "acao": "aponta e mostra o papel",
+       "expressao": "debochada",
+       "olhar": "camera"
+      }
+     ],
+     "pose": "sentado",
+     "assento": "cadeira_zefa"
+    }
+   ],
+   "principal": "zefa",
+   "visiveis": [
+    "zefa"
+   ],
+   "enquadramento": "busto",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -0.5,
+       1.213,
+       -1.207
+      ],
+      "alvo": [
+       -0.0,
+       0.728,
+       0.8
+      ],
+      "fov": 34
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.5,
+       1.213,
+       -1.207
+      ],
+      "alvo": [
+       -0.0,
+       0.968,
+       0.8
+      ],
+      "fov": 34
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "frase": 2,
+   "cenario": "sala",
+   "escala": "medio",
+   "duracao": 1.8333,
+   "humor": "misterio",
+   "atores": [
+    {
+     "id": "zefa",
+     "de": [
+      0.95,
+      1.75
+     ],
+     "acao": "leva o papel dobrado",
+     "expressao": "concentrada",
+     "olhar": "baixo",
+     "ate": [
+      2.0,
+      1.75
+     ],
+     "anda": [
+      0,
+      0.85
+     ],
+     "sequencia": [
+      {
+       "t": 0.85,
+       "acao": "ajeita o porta-retrato",
+       "expressao": "calma",
+       "olhar": "camera"
+      }
+     ]
+    }
+   ],
+   "principal": "zefa",
+   "visiveis": [
+    "zefa"
+   ],
+   "enquadramento": "busto",
+   "acaoNarrada": "esconde o papel",
+   "objetosMov": {
+    "papel": {
+     "mao": {
+      "ator": "zefa",
+      "t": [
+       0,
+       1.01
+      ]
+     }
+    }
+   },
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       2.648,
+       1.555,
+       -0.337
+      ],
+      "alvo": [
+       1.04,
+       1.178,
+       1.75
+      ],
+      "fov": 44
+     },
+     {
+      "t": 1,
+      "pos": [
+       2.648,
+       1.635,
+       -0.337
+      ],
+      "alvo": [
+       1.989,
+       1.178,
+       1.75
+      ],
+      "fov": 44
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "frase": 2,
+   "cenario": "sala",
+   "escala": "detalhe",
+   "duracao": 1.4667,
+   "humor": "misterio",
+   "atores": [
+    {
+     "id": "zefa",
+     "de": [
+      2.0,
+      1.75
+     ],
+     "acao": "tira o papel e ajeita atrás do porta-retrato",
+     "expressao": "calma",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.6,
+       "acao": "alisa o porta-retrato",
+       "expressao": "orgulhosa",
+       "olhar": "baixo"
+      }
+     ]
+    }
+   ],
+   "principal": "zefa",
+   "visiveis": [],
+   "enquadramento": "busto",
+   "foco": "porta_retrato",
+   "objetosVisiveis": [
+    "porta_retrato"
+   ],
+   "objetosMov": {
+    "papel": {
+     "mao": {
+      "ator": "zefa",
+      "t": [
+       0,
+       0.5
+      ]
+     },
+     "quadros": [
+      {
+       "t": 0.5,
+       "centro": [
+        2.8,
+        0.9
+       ],
+       "base": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       1.535,
+       1.573,
+       -0.395
+      ],
+      "alvo": [
+       2.7,
+       1.12,
+       0.9
+      ],
+      "fov": 34
+     },
+     {
+      "t": 1,
+      "pos": [
+       1.729,
+       1.498,
+       -0.179
+      ],
+      "alvo": [
+       2.7,
+       1.12,
+       0.9
+      ],
+      "fov": 34
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "frase": 3,
+   "cenario": "sala",
+   "escala": "aberto",
+   "duracao": 2.4667,
+   "humor": "comico",
+   "atores": [
+    {
+     "id": "davi",
+     "de": [
+      -1.95,
+      -1.6
+     ],
+     "acao": "anda rindo com o celular",
+     "expressao": "debochada",
+     "olhar": "lari",
+     "ate": [
+      -1.15,
+      -0.95
+     ],
+     "anda": [
+      0,
+      0.7
+     ],
+     "sequencia": [
+      {
+       "t": 0.7,
+       "acao": "mostra o celular e ri",
+       "expressao": "rindo",
+       "olhar": "camera"
+      }
+     ]
+    },
+    {
+     "id": "lari",
+     "de": [
+      0.25,
+      -1.3
+     ],
+     "acao": "ri",
+     "expressao": "rindo",
+     "olhar": "davi",
+     "sequencia": [
+      {
+       "t": 0.6,
+       "acao": "bate palmas rindo",
+       "expressao": "alegre",
+       "olhar": "davi"
+      }
+     ]
+    },
+    {
+     "id": "bia",
+     "de": [
+      0.95,
+      -0.75
+     ],
+     "acao": "ri",
+     "expressao": "alegre",
+     "olhar": "davi",
+     "sequencia": [
+      {
+       "t": 0.55,
+       "acao": "dá risada e coça a cabeça",
+       "expressao": "rindo",
+       "olhar": "davi"
+      }
+     ]
+    },
+    {
+     "id": "zefa",
+     "de": [
+      0,
+      0.8
+     ],
+     "acao": "borda uma toalha",
+     "expressao": "calma",
+     "olhar": "davi",
+     "pose": "sentado",
+     "assento": "cadeira_zefa"
+    }
+   ],
+   "principal": "davi",
+   "visiveis": [
+    "davi",
+    "lari",
+    "bia"
+   ],
+   "hud": [
+    {
+     "id": "bancos",
+     "caixa": [
+      0.12,
+      0.06,
+      0.88,
+      0.16
+     ]
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       2.541,
+       1.239,
+       -6.02
+      ],
+      "alvo": [
+       -0.085,
+       0.946,
+       -1.082
+      ],
+      "fov": 73
+     },
+     {
+      "t": 1,
+      "pos": [
+       2.123,
+       1.255,
+       -6.545
+      ],
+      "alvo": [
+       -0.085,
+       0.946,
+       -1.082
+      ],
+      "fov": 73
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "frase": 3,
+   "cenario": "sala",
+   "escala": "detalhe",
+   "duracao": 1.7,
+   "humor": "comico",
+   "atores": [
+    {
+     "id": "davi",
+     "de": [
+      -1.15,
+      -0.95
+     ],
+     "acao": "mostra a tela do celular e ri",
+     "expressao": "rindo",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "toca na tela do celular",
+       "expressao": "debochada",
+       "olhar": "baixo"
+      }
+     ],
+     "olhaPara": [
+      0.5,
+      -3.455
+     ]
+    }
+   ],
+   "principal": "davi",
+   "visiveis": [],
+   "enquadramento": "busto",
+   "foco": "maos:davi",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.11,
+       1.238,
+       -1.317
+      ],
+      "alvo": [
+       -0.93,
+       1.178,
+       -1.284
+      ],
+      "fov": 44
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.11,
+       1.378,
+       -1.317
+      ],
+      "alvo": [
+       -0.93,
+       1.178,
+       -1.284
+      ],
+      "fov": 44
+     }
+    ]
+   },
+   "sobreOmbro": [
+    "davi"
+   ]
+  },
+  {
+   "n": 7,
+   "frase": 4,
+   "cenario": "sala",
+   "escala": "close",
+   "duracao": 1.8667,
+   "humor": "comico",
+   "atores": [
+    {
+     "id": "davi",
+     "de": [
+      -1.15,
+      -0.95
+     ],
+     "acao": "zomba falando e gesticula",
+     "expressao": "debochada",
+     "olhar": "zefa",
+     "sequencia": [
+      {
+       "t": 0.55,
+       "acao": "dá de ombros zombando",
+       "expressao": "rindo",
+       "olhar": "zefa"
+      }
+     ]
+    }
+   ],
+   "principal": "davi",
+   "visiveis": [
+    "davi"
+   ],
+   "enquadramento": "busto",
+   "hud": [
+    {
+     "id": "seg",
+     "caixa": [
+      0.12,
+      0.06,
+      0.88,
+      0.16
+     ]
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -0.424,
+       1.263,
+       -2.748
+      ],
+      "alvo": [
+       -1.15,
+       1.466,
+       -0.95
+      ],
+      "fov": 43.5
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.379,
+       1.25,
+       -2.859
+      ],
+      "alvo": [
+       -1.15,
+       1.466,
+       -0.95
+      ],
+      "fov": 40.5,
+      "roll": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "frase": 4,
+   "cenario": "sala",
+   "escala": "medio",
+   "duracao": 1.7333,
+   "humor": "comico",
+   "atores": [
+    {
+     "id": "zefa",
+     "de": [
+      0,
+      0.8
+     ],
+     "acao": "borda em silêncio",
+     "expressao": "calma",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "borda e puxa a linha",
+       "expressao": "simpatica",
+       "olhar": "davi"
+      }
+     ],
+     "pose": "sentado",
+     "assento": "cadeira_zefa"
+    },
+    {
+     "id": "lari",
+     "de": [
+      0.85,
+      -1.2
+     ],
+     "acao": "aponta e ri",
+     "expressao": "rindo",
+     "olhar": "davi",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "dá de ombros rindo",
+       "expressao": "alegre",
+       "olhar": "bia"
+      }
+     ]
+    },
+    {
+     "id": "bia",
+     "de": [
+      1.55,
+      -0.75
+     ],
+     "acao": "ri",
+     "expressao": "rindo",
+     "olhar": "lari",
+     "sequencia": [
+      {
+       "t": 0.45,
+       "acao": "bate palmas e comemora",
+       "expressao": "alegre",
+       "olhar": "davi"
+      }
+     ]
+    }
+   ],
+   "principal": "zefa",
+   "visiveis": [
+    "zefa",
+    "lari",
+    "bia"
+   ],
+   "enquadramento": "busto",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -0.765,
+       2.111,
+       -5.84
+      ],
+      "alvo": [
+       0.8,
+       0.695,
+       -0.383
+      ],
+      "fov": 46
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.231,
+       2.05,
+       -5.751
+      ],
+      "alvo": [
+       0.8,
+       0.695,
+       -0.383
+      ],
+      "fov": 46
+     }
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "frase": 5,
+   "cenario": "sala",
+   "escala": "detalhe",
+   "duracao": 1.8667,
+   "humor": "leve",
+   "atores": [
+    {
+     "id": "zefa",
+     "de": [
+      0,
+      0.8
+     ],
+     "acao": "borda uma toalha",
+     "expressao": "concentrada",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.6,
+       "acao": "borda e puxa a linha",
+       "expressao": "simpatica",
+       "olhar": "baixo"
+      }
+     ],
+     "pose": "sentado",
+     "assento": "cadeira_zefa"
+    }
+   ],
+   "principal": "zefa",
+   "visiveis": [],
+   "enquadramento": "busto",
+   "foco": "maos:zefa",
+   "hud": [
+    {
+     "id": "flores",
+     "caixa": [
+      0.12,
+      0.06,
+      0.88,
+      0.16
+     ]
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -0.947,
+       0.925,
+       -0.269
+      ],
+      "alvo": [
+       0.0,
+       0.791,
+       0.4
+      ],
+      "fov": 44
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.85,
+       0.911,
+       -0.2
+      ],
+      "alvo": [
+       0.0,
+       0.791,
+       0.4
+      ],
+      "fov": 44
+     }
+    ]
+   },
+   "sobreOmbro": [
+    "zefa"
+   ]
+  },
+  {
+   "n": 10,
+   "frase": 5,
+   "cenario": "sala",
+   "escala": "close",
+   "duracao": 1.7333,
+   "humor": "leve",
+   "atores": [
+    {
+     "id": "zefa",
+     "de": [
+      0,
+      0.8
+     ],
+     "acao": "borda e sorri",
+     "expressao": "calma",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.55,
+       "acao": "ergue a toalha",
+       "expressao": "orgulhosa",
+       "olhar": "camera"
+      }
+     ],
+     "pose": "sentado",
+     "assento": "cadeira_zefa"
+    }
+   ],
+   "principal": "zefa",
+   "visiveis": [
+    "zefa"
+   ],
+   "enquadramento": "busto",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.442,
+       1.026,
+       -1.705
+      ],
+      "alvo": [
+       -0.0,
+       0.848,
+       0.8
+      ],
+      "fov": 34
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.372,
+       0.998,
+       -1.312
+      ],
+      "alvo": [
+       -0.0,
+       0.848,
+       0.8
+      ],
+      "fov": 34
+     }
+    ]
+   }
+  },
+  {
+   "n": 11,
+   "frase": 6,
+   "cenario": "sala",
+   "escala": "aberto",
+   "duracao": 2.2,
+   "humor": "tenso",
+   "atores": [
+    {
+     "id": "davi",
+     "de": [
+      -1.95,
+      -1.35
+     ],
+     "acao": "lê a mensagem no celular",
+     "expressao": "simpatica",
+     "olhar": "baixo",
+     "ate": [
+      -1.15,
+      -0.95
+     ],
+     "anda": [
+      0,
+      0.45
+     ],
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "ergue o celular espantado",
+       "expressao": "surpresa",
+       "olhar": "baixo"
+      }
+     ]
+    },
+    {
+     "id": "zefa",
+     "de": [
+      0,
+      0.8
+     ],
+     "acao": "borda uma toalha",
+     "expressao": "calma",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.6,
+       "acao": "borda e olha de lado",
+       "expressao": "curiosa",
+       "olhar": "davi"
+      }
+     ],
+     "pose": "sentado",
+     "assento": "cadeira_zefa"
+    }
+   ],
+   "principal": "davi",
+   "visiveis": [
+    "davi",
+    "zefa"
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       1.4,
+       2.421,
+       -6.553
+      ],
+      "alvo": [
+       -0.687,
+       0.227,
+       -0.131
+      ],
+      "fov": 68
+     },
+     {
+      "t": 1,
+      "pos": [
+       1.4,
+       2.421,
+       -6.553
+      ],
+      "alvo": [
+       -0.687,
+       0.227,
+       -0.131
+      ],
+      "fov": 68,
+      "roll": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": 12,
+   "frase": 6,
+   "cenario": "sala",
+   "escala": "detalhe",
+   "duracao": 2.0,
+   "humor": "tenso",
+   "atores": [
+    {
+     "id": "davi",
+     "de": [
+      -1.15,
+      -0.95
+     ],
+     "acao": "lê a mensagem no celular",
+     "expressao": "preocupada",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "rola a tela do celular",
+       "expressao": "preocupada",
+       "olhar": "baixo"
+      }
+     ],
+     "olhaPara": [
+      -2.8,
+      -3.455
+     ]
+    }
+   ],
+   "principal": "davi",
+   "visiveis": [],
+   "enquadramento": "busto",
+   "foco": "maos:davi",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -2.529,
+       1.377,
+       -1.321
+      ],
+      "alvo": [
+       -1.37,
+       1.243,
+       -1.284
+      ],
+      "fov": 44
+     },
+     {
+      "t": 1,
+      "pos": [
+       -2.41,
+       1.363,
+       -1.317
+      ],
+      "alvo": [
+       -1.37,
+       1.243,
+       -1.284
+      ],
+      "fov": 44,
+      "roll": -3
+     }
+    ]
+   },
+   "sobreOmbro": [
+    "davi"
+   ]
+  },
+  {
+   "n": 13,
+   "frase": 7,
+   "cenario": "golpista",
+   "escala": "medio",
+   "duracao": 2.1333,
+   "humor": "tenso",
+   "atores": [
+    {
+     "id": "golpista",
+     "de": [
+      0,
+      0.9
+     ],
+     "acao": "digita as mensagens",
+     "expressao": "concentrada",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.55,
+       "acao": "esfrega as mãos rindo",
+       "expressao": "debochada",
+       "olhar": "camera"
+      }
+     ],
+     "pose": "sentado",
+     "assento": "cadeira_g"
+    }
+   ],
+   "principal": "golpista",
+   "visiveis": [
+    "golpista"
+   ],
+   "enquadramento": "busto",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.553,
+       1.028,
+       -1.028
+      ],
+      "alvo": [
+       -0.0,
+       0.602,
+       0.9
+      ],
+      "fov": 44
+     },
+     {
+      "t": 1,
+      "pos": [
+       1.003,
+       1.028,
+       -0.837
+      ],
+      "alvo": [
+       -0.0,
+       0.602,
+       0.9
+      ],
+      "fov": 44
+     }
+    ]
+   }
+  },
+  {
+   "n": 14,
+   "frase": 7,
+   "cenario": "sala",
+   "escala": "close",
+   "duracao": 2.0333,
+   "humor": "tenso",
+   "atores": [
+    {
+     "id": "davi",
+     "de": [
+      -1.15,
+      -0.95
+     ],
+     "acao": "lê a mensagem no celular",
+     "expressao": "preocupada",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "coça a cabeça",
+       "expressao": "preocupada",
+       "olhar": "baixo"
+      }
+     ]
+    }
+   ],
+   "principal": "davi",
+   "visiveis": [
+    "davi"
+   ],
+   "enquadramento": "busto",
+   "hud": [
+    {
+     "id": "mae",
+     "caixa": [
+      0.12,
+      0.06,
+      0.88,
+      0.16
+     ]
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -1.575,
+       1.609,
+       -2.95
+      ],
+      "alvo": [
+       -1.15,
+       1.346,
+       -0.95
+      ],
+      "fov": 43.5
+     },
+     {
+      "t": 1,
+      "pos": [
+       -1.575,
+       1.609,
+       -2.95
+      ],
+      "alvo": [
+       -1.15,
+       1.586,
+       -0.95
+      ],
+      "fov": 43.5
+     }
+    ]
+   }
+  },
+  {
+   "n": 15,
+   "frase": 8,
+   "cenario": "sala",
+   "escala": "detalhe",
+   "duracao": 2.1333,
+   "humor": "susto",
+   "atores": [
+    {
+     "id": "davi",
+     "de": [
+      -1.15,
+      -0.95
+     ],
+     "acao": "tremendo toca no botão do Pix",
+     "expressao": "apavorada",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.6,
+       "acao": "aperta o botão do Pix",
+       "expressao": "apavorada",
+       "olhar": "baixo"
+      }
+     ],
+     "olhaPara": [
+      0.5,
+      -3.455
+     ]
+    }
+   ],
+   "principal": "davi",
+   "visiveis": [],
+   "enquadramento": "busto",
+   "foco": "maos:davi",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.229,
+       1.39,
+       -1.321
+      ],
+      "alvo": [
+       -0.93,
+       1.256,
+       -1.284
+      ],
+      "fov": 44
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.11,
+       1.376,
+       -1.317
+      ],
+      "alvo": [
+       -0.93,
+       1.256,
+       -1.284
+      ],
+      "fov": 44
+     }
+    ]
+   },
+   "sobreOmbro": [
+    "davi"
+   ]
+  },
+  {
+   "n": 16,
+   "frase": 8,
+   "cenario": "sala",
+   "escala": "close",
+   "duracao": 1.7667,
+   "humor": "susto",
+   "atores": [
+    {
+     "id": "davi",
+     "de": [
+      -1.15,
+      -0.95
+     ],
+     "acao": "tremendo digita a senha do Pix",
+     "expressao": "apavorada",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "gesticula em pânico",
+       "expressao": "apavorada",
+       "olhar": "camera"
+      }
+     ]
+    }
+   ],
+   "principal": "davi",
+   "visiveis": [
+    "davi"
+   ],
+   "enquadramento": "busto",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -0.655,
+       1.019,
+       -2.676
+      ],
+      "alvo": [
+       -1.15,
+       1.466,
+       -0.95
+      ],
+      "fov": 45.5
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.623,
+       0.99,
+       -2.787
+      ],
+      "alvo": [
+       -1.15,
+       1.466,
+       -0.95
+      ],
+      "fov": 44.0,
+      "roll": -4
+     }
+    ]
+   }
+  },
+  {
+   "n": 17,
+   "frase": 9,
+   "cenario": "sala",
+   "escala": "medio",
+   "duracao": 1.4667,
+   "humor": "tenso",
+   "atores": [
+    {
+     "id": "zefa",
+     "de": [
+      1.0,
+      -0.95
+     ],
+     "acao": "segura a mão do neto",
+     "expressao": "calma",
+     "olhar": "davi",
+     "ate": [
+      -0.4,
+      -1.15
+     ],
+     "anda": [
+      0,
+      0.6
+     ]
+    },
+    {
+     "id": "davi",
+     "de": [
+      -1.15,
+      -0.95
+     ],
+     "acao": "tremendo toca no botão do Pix",
+     "expressao": "apavorada",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.6,
+       "acao": "encolhe os braços",
+       "expressao": "surpresa",
+       "olhar": "zefa"
+      }
+     ]
+    }
+   ],
+   "principal": "zefa",
+   "visiveis": [
+    "zefa",
+    "davi"
+   ],
+   "enquadramento": "busto",
+   "acaoNarrada": "segura a mão do neto",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       1.582,
+       1.939,
+       -6.449
+      ],
+      "alvo": [
+       -0.205,
+       0.946,
+       -0.969
+      ],
+      "fov": 56
+     },
+     {
+      "t": 1,
+      "pos": [
+       1.731,
+       2.019,
+       -6.449
+      ],
+      "alvo": [
+       -0.775,
+       0.946,
+       -1.05
+      ],
+      "fov": 56
+     }
+    ]
+   }
+  },
+  {
+   "n": 18,
+   "frase": 9,
+   "cenario": "sala",
+   "escala": "detalhe",
+   "duracao": 1.1667,
+   "humor": "tenso",
+   "atores": [
+    {
+     "id": "zefa",
+     "de": [
+      -0.4,
+      -1.15
+     ],
+     "acao": "segura a mão do neto",
+     "expressao": "calma",
+     "olhar": "davi",
+     "olhaPara": [
+      1.25,
+      -3.655
+     ],
+     "sequencia": [
+      {
+       "t": 0.6,
+       "acao": "pega o celular",
+       "expressao": "desconfiada",
+       "olhar": "baixo"
+      }
+     ]
+    },
+    {
+     "id": "davi",
+     "de": [
+      -1.15,
+      -0.95
+     ],
+     "acao": "dá o celular",
+     "expressao": "surpresa",
+     "olhar": "zefa",
+     "olhaPara": "zefa",
+     "sequencia": [
+      {
+       "t": 0.6,
+       "acao": "encolhe os braços",
+       "expressao": "preocupada",
+       "olhar": "zefa"
+      }
+     ]
+    }
+   ],
+   "principal": "zefa",
+   "visiveis": [],
+   "enquadramento": "busto",
+   "foco": "maos:zefa",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.979,
+       0.669,
+       -1.521
+      ],
+      "alvo": [
+       -0.18,
+       0.535,
+       -1.484
+      ],
+      "fov": 44
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.86,
+       0.655,
+       -1.518
+      ],
+      "alvo": [
+       -0.18,
+       0.535,
+       -1.484
+      ],
+      "fov": 44
+     }
+    ]
+   },
+   "sobreOmbro": [
+    "zefa"
+   ]
+  },
+  {
+   "n": 19,
+   "frase": 9,
+   "cenario": "sala",
+   "escala": "detalhe",
+   "duracao": 1.2333,
+   "humor": "tenso",
+   "atores": [
+    {
+     "id": "zefa",
+     "de": [
+      2.0,
+      1.75
+     ],
+     "acao": "tira o papel do porta-retrato",
+     "expressao": "desconfiada",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "ergue o papel",
+       "expressao": "calma",
+       "olhar": "camera"
+      }
+     ]
+    }
+   ],
+   "principal": "zefa",
+   "visiveis": [],
+   "enquadramento": "busto",
+   "foco": "porta_retrato",
+   "objetosVisiveis": [
+    "porta_retrato"
+   ],
+   "objetosMov": {
+    "papel": {
+     "quadros": [
+      {
+       "t": 0,
+       "centro": [
+        2.8,
+        0.9
+       ],
+       "base": 1.0
+      }
+     ],
+     "mao": {
+      "ator": "zefa",
+      "t": [
+       0.35,
+       1.01
+      ]
+     }
+    }
+   },
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       1.707,
+       1.221,
+       -0.203
+      ],
+      "alvo": [
+       2.7,
+       1.12,
+       0.9
+      ],
+      "fov": 34
+     },
+     {
+      "t": 1,
+      "pos": [
+       1.707,
+       1.541,
+       -0.203
+      ],
+      "alvo": [
+       2.7,
+       1.12,
+       0.9
+      ],
+      "fov": 34
+     }
+    ]
+   }
+  },
+  {
+   "n": 20,
+   "frase": 10,
+   "cenario": "sala",
+   "escala": "detalhe",
+   "duracao": 2.1667,
+   "humor": "revelacao",
+   "atores": [
+    {
+     "id": "zefa",
+     "de": [
+      -0.4,
+      -1.15
+     ],
+     "acao": "digita a pergunta no celular",
+     "expressao": "concentrada",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.7,
+       "acao": "toca na tela do celular",
+       "expressao": "desconfiada",
+       "olhar": "camera"
+      }
+     ],
+     "olhaPara": [
+      -2.05,
+      -3.655
+     ]
+    },
+    {
+     "id": "davi",
+     "de": [
+      -1.15,
+      -0.95
+     ],
+     "acao": "olha o celular",
+     "expressao": "preocupada",
+     "olhar": "zefa"
+    }
+   ],
+   "principal": "zefa",
+   "visiveis": [],
+   "enquadramento": "busto",
+   "foco": "maos:zefa",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -1.779,
+       1.119,
+       -1.521
+      ],
+      "alvo": [
+       -0.62,
+       0.985,
+       -1.484
+      ],
+      "fov": 44
+     },
+     {
+      "t": 1,
+      "pos": [
+       -1.66,
+       1.105,
+       -1.518
+      ],
+      "alvo": [
+       -0.62,
+       0.985,
+       -1.484
+      ],
+      "fov": 44
+     }
+    ]
+   },
+   "sobreOmbro": [
+    "zefa"
+   ]
+  },
+  {
+   "n": 21,
+   "frase": 10,
+   "cenario": "golpista",
+   "escala": "close",
+   "duracao": 2.0333,
+   "humor": "revelacao",
+   "atores": [
+    {
+     "id": "golpista",
+     "de": [
+      0,
+      0.9
+     ],
+     "acao": "lê o celular em pânico",
+     "expressao": "travada",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.55,
+       "acao": "esfrega o rosto",
+       "expressao": "travada",
+       "olhar": "camera"
+      }
+     ],
+     "pose": "sentado",
+     "assento": "cadeira_g"
+    }
+   ],
+   "principal": "golpista",
+   "visiveis": [
+    "golpista"
+   ],
+   "enquadramento": "busto",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -0.344,
+       0.654,
+       -1.05
+      ],
+      "alvo": [
+       -0.0,
+       0.933,
+       0.9
+      ],
+      "fov": 42.0
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.365,
+       0.638,
+       -1.167
+      ],
+      "alvo": [
+       -0.0,
+       0.933,
+       0.9
+      ],
+      "fov": 39.0,
+      "roll": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": 22,
+   "frase": 11,
+   "cenario": "golpista",
+   "escala": "detalhe",
+   "duracao": 1.2667,
+   "humor": "comico",
+   "atores": [
+    {
+     "id": "golpista",
+     "de": [
+      0,
+      0.9
+     ],
+     "acao": "digita e apaga no celular",
+     "expressao": "travada",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "digita de novo no celular",
+       "expressao": "preocupada",
+       "olhar": "baixo"
+      }
+     ],
+     "pose": "sentado",
+     "assento": "cadeira_g"
+    }
+   ],
+   "principal": "golpista",
+   "visiveis": [],
+   "enquadramento": "busto",
+   "foco": "maos:golpista",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.85,
+       0.964,
+       -0.1
+      ],
+      "alvo": [
+       0.0,
+       0.904,
+       0.5
+      ],
+      "fov": 44
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.85,
+       1.104,
+       -0.1
+      ],
+      "alvo": [
+       0.0,
+       0.904,
+       0.5
+      ],
+      "fov": 44
+     }
+    ]
+   },
+   "sobreOmbro": [
+    "golpista"
+   ]
+  },
+  {
+   "n": 23,
+   "frase": 11,
+   "cenario": "golpista",
+   "escala": "medio",
+   "duracao": 1.3333,
+   "humor": "comico",
+   "atores": [
+    {
+     "id": "golpista",
+     "de": [
+      1.6,
+      -0.3
+     ],
+     "acao": "corre e foge",
+     "expressao": "envergonhada",
+     "olhar": "esquerda",
+     "ate": [
+      -0.3,
+      -1.7
+     ],
+     "anda": [
+      0.1,
+      0.9
+     ],
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "corre em pânico",
+       "expressao": "apavorada",
+       "olhar": "esquerda"
+      }
+     ]
+    }
+   ],
+   "principal": "golpista",
+   "visiveis": [
+    "golpista"
+   ],
+   "enquadramento": "busto",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -0.732,
+       1.482,
+       -4.607
+      ],
+      "alvo": [
+       1.543,
+       0.836,
+       -0.342
+      ],
+      "fov": 48
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.882,
+       1.562,
+       -4.607
+      ],
+      "alvo": [
+       -0.243,
+       0.836,
+       -1.658
+      ],
+      "fov": 48
+     }
+    ]
+   }
+  },
+  {
+   "n": 24,
+   "frase": 11,
+   "cenario": "sala",
+   "escala": "medio",
+   "duracao": 1.2667,
+   "humor": "alivio",
+   "atores": [
+    {
+     "id": "zefa",
+     "de": [
+      -0.4,
+      -1.15
+     ],
+     "acao": "dá de ombros",
+     "expressao": "orgulhosa",
+     "olhar": "davi",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "mostra o celular",
+       "expressao": "orgulhosa",
+       "olhar": "camera"
+      }
+     ]
+    },
+    {
+     "id": "davi",
+     "de": [
+      -1.15,
+      -0.95
+     ],
+     "acao": "agradece juntando as mãos",
+     "expressao": "aliviada",
+     "olhar": "zefa",
+     "sequencia": [
+      {
+       "t": 0.55,
+       "acao": "coça a cabeça",
+       "expressao": "envergonhada",
+       "olhar": "baixo"
+      }
+     ]
+    }
+   ],
+   "principal": "zefa",
+   "visiveis": [
+    "zefa",
+    "davi"
+   ],
+   "enquadramento": "busto",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.25,
+       1.412,
+       -4.205
+      ],
+      "alvo": [
+       -0.775,
+       0.946,
+       -1.05
+      ],
+      "fov": 44
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.388,
+       1.475,
+       -4.629
+      ],
+      "alvo": [
+       -0.775,
+       0.946,
+       -1.05
+      ],
+      "fov": 44
+     }
+    ]
+   }
+  },
+  {
+   "n": 25,
+   "frase": 12,
+   "cenario": "golpista",
+   "escala": "medio",
+   "duracao": 2.1667,
+   "humor": "revelacao",
+   "atores": [
+    {
+     "id": "golpista",
+     "de": [
+      1.2,
+      1.65
+     ],
+     "acao": "aponta e mostra",
+     "expressao": "debochada",
+     "olhar": "camera",
+     "ate": [
+      -1.3,
+      1.65
+     ],
+     "anda": [
+      0,
+      0.85
+     ],
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "arruma as fotos",
+       "expressao": "desconfiada",
+       "olhar": "esquerda"
+      }
+     ]
+    }
+   ],
+   "principal": "golpista",
+   "visiveis": [
+    "golpista"
+   ],
+   "enquadramento": "busto",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -1.058,
+       1.916,
+       -4.64
+      ],
+      "alvo": [
+       0.986,
+       0.836,
+       1.65
+      ],
+      "fov": 50
+     },
+     {
+      "t": 1,
+      "pos": [
+       -1.114,
+       1.996,
+       -4.64
+      ],
+      "alvo": [
+       -1.273,
+       0.836,
+       1.65
+      ],
+      "fov": 50
+     }
+    ]
+   }
+  },
+  {
+   "n": 26,
+   "frase": 12,
+   "cenario": "golpista",
+   "escala": "medio",
+   "duracao": 1.7333,
+   "humor": "revelacao",
+   "atores": [
+    {
+     "id": "golpista",
+     "de": [
+      -1.3,
+      1.65
+     ],
+     "acao": "arruma as fotos",
+     "expressao": "desconfiada",
+     "olhar": "esquerda",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "aponta e mostra",
+       "expressao": "debochada",
+       "olhar": "camera"
+      }
+     ]
+    }
+   ],
+   "principal": "golpista",
+   "visiveis": [],
+   "enquadramento": "busto",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.5,
+       1.55,
+       0.05
+      ],
+      "alvo": [
+       0.85,
+       1.55,
+       2.45
+      ],
+      "fov": 34
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.5,
+       1.55,
+       0.05
+      ],
+      "alvo": [
+       -0.85,
+       1.55,
+       2.45
+      ],
+      "fov": 34
+     }
+    ]
+   }
+  },
+  {
+   "n": 27,
+   "frase": 13,
+   "cenario": "sala",
+   "escala": "medio",
+   "duracao": 1.9667,
+   "humor": "emocionante",
+   "atores": [
+    {
+     "id": "zefa",
+     "de": [
+      0.25,
+      -1.05
+     ],
+     "acao": "aponta e mostra",
+     "expressao": "orgulhosa",
+     "olhar": "davi",
+     "sequencia": [
+      {
+       "t": 0.55,
+       "acao": "ri baixinho",
+       "expressao": "alegre",
+       "olhar": "davi"
+      }
+     ]
+    },
+    {
+     "id": "davi",
+     "de": [
+      -0.5,
+      -1.25
+     ],
+     "acao": "olha a foto do sítio",
+     "expressao": "envergonhada",
+     "olhar": "zefa",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "ri",
+       "expressao": "alegre",
+       "olhar": "zefa"
+      }
+     ]
+    }
+   ],
+   "principal": "zefa",
+   "visiveis": [
+    "zefa",
+    "davi"
+   ],
+   "enquadramento": "busto",
+   "hud": [
+    {
+     "id": "familia",
+     "caixa": [
+      0.12,
+      0.06,
+      0.88,
+      0.16
+     ]
+    }
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.789,
+       1.343,
+       -4.817
+      ],
+      "alvo": [
+       -0.125,
+       0.946,
+       -1.15
+      ],
+      "fov": 42
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.898,
+       1.39,
+       -5.251
+      ],
+      "alvo": [
+       -0.125,
+       0.946,
+       -1.15
+      ],
+      "fov": 42
+     }
+    ]
+   }
+  },
+  {
+   "n": 28,
+   "frase": 13,
+   "cenario": "sala",
+   "escala": "detalhe",
+   "duracao": 1.3667,
+   "humor": "emocionante",
+   "atores": [
+    {
+     "id": "zefa",
+     "de": [
+      2.0,
+      1.75
+     ],
+     "acao": "alisa o porta-retrato",
+     "expressao": "orgulhosa",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "ri baixinho",
+       "expressao": "alegre",
+       "olhar": "camera"
+      }
+     ]
+    }
+   ],
+   "principal": "zefa",
+   "visiveis": [],
+   "enquadramento": "busto",
+   "foco": "porta_retrato",
+   "objetosVisiveis": [
+    "porta_retrato"
+   ],
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       1.738,
+       1.395,
+       -0.474
+      ],
+      "alvo": [
+       2.7,
+       1.12,
+       0.9
+      ],
+      "fov": 34
+     },
+     {
+      "t": 1,
+      "pos": [
+       1.908,
+       1.346,
+       -0.232
+      ],
+      "alvo": [
+       2.7,
+       1.12,
+       0.9
+      ],
+      "fov": 34
+     }
+    ]
+   }
+  },
+  {
+   "n": 29,
+   "frase": 14,
+   "cenario": "cozinha",
+   "escala": "aberto",
+   "duracao": 2.5,
+   "humor": "alivio",
+   "atores": [
+    {
+     "id": "mae",
+     "de": [
+      1.6,
+      1.3
+     ],
+     "acao": "pega o bolo do forno",
+     "expressao": "alegre",
+     "olhar": "baixo",
+     "ate": [
+      0.6,
+      0.35
+     ],
+     "anda": [
+      0.25,
+      0.75
+     ],
+     "sequencia": [
+      {
+       "t": 0.75,
+       "acao": "fala no celular",
+       "expressao": "alegre",
+       "olhar": "camera"
+      }
+     ]
+    }
+   ],
+   "principal": "mae",
+   "visiveis": [
+    "mae"
+   ],
+   "objetosMov": {
+    "bolo": {
+     "mao": {
+      "ator": "mae",
+      "t": [
+       0.15,
+       0.78
+      ]
+     },
+     "quadros": [
+      {
+       "t": 0.78,
+       "centro": [
+        0.45,
+        -0.25
+       ],
+       "base": 0.76
+      }
+     ]
+    }
+   },
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -0.372,
+       1.902,
+       -2.91
+      ],
+      "alvo": [
+       1.598,
+       0.816,
+       1.298
+      ],
+      "fov": 48
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.403,
+       2.025,
+       -2.834
+      ],
+      "alvo": [
+       0.602,
+       0.816,
+       0.352
+      ],
+      "fov": 48
+     }
+    ]
+   }
+  },
+  {
+   "n": 30,
+   "frase": 14,
+   "cenario": "sala",
+   "escala": "close",
+   "duracao": 1.9667,
+   "humor": "alivio",
+   "atores": [
+    {
+     "id": "davi",
+     "de": [
+      -1.15,
+      -0.95
+     ],
+     "acao": "fala no celular e ri",
+     "expressao": "aliviada",
+     "olhar": "cima",
+     "sequencia": [
+      {
+       "t": 0.55,
+       "acao": "agradece juntando as mãos",
+       "expressao": "alegre",
+       "olhar": "camera"
+      }
+     ]
+    }
+   ],
+   "principal": "davi",
+   "visiveis": [
+    "davi"
+   ],
+   "enquadramento": "busto",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -1.768,
+       1.466,
+       -2.852
+      ],
+      "alvo": [
+       -1.15,
+       1.466,
+       -0.95
+      ],
+      "fov": 43.5
+     },
+     {
+      "t": 1,
+      "pos": [
+       -1.29,
+       1.466,
+       -2.945
+      ],
+      "alvo": [
+       -1.15,
+       1.466,
+       -0.95
+      ],
+      "fov": 45.0
+     }
+    ]
+   }
+  },
+  {
+   "n": 31,
+   "frase": 15,
+   "cenario": "sala",
+   "escala": "medio",
+   "duracao": 2.1,
+   "humor": "reflexivo",
+   "atores": [
+    {
+     "id": "davi",
+     "de": [
+      0,
+      0.8
+     ],
+     "acao": "escreve a pergunta no papel",
+     "expressao": "concentrada",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.6,
+       "acao": "ergue o papel",
+       "expressao": "simpatica",
+       "olhar": "camera"
+      }
+     ],
+     "pose": "sentado",
+     "assento": "cadeira_zefa"
+    }
+   ],
+   "principal": "davi",
+   "visiveis": [
+    "davi"
+   ],
+   "enquadramento": "busto",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       0.535,
+       1.322,
+       -1.715
+      ],
+      "alvo": [
+       -0.0,
+       0.681,
+       0.8
+      ],
+      "fov": 42
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.454,
+       1.226,
+       -1.335
+      ],
+      "alvo": [
+       -0.0,
+       0.681,
+       0.8
+      ],
+      "fov": 42
+     }
+    ]
+   }
+  },
+  {
+   "n": 32,
+   "frase": 15,
+   "cenario": "sala",
+   "escala": "detalhe",
+   "duracao": 1.7667,
+   "humor": "reflexivo",
+   "atores": [
+    {
+     "id": "davi",
+     "de": [
+      0,
+      0.8
+     ],
+     "acao": "alisa o papel atrás do celular",
+     "expressao": "concentrada",
+     "olhar": "baixo",
+     "sequencia": [
+      {
+       "t": 0.6,
+       "acao": "mostra o celular",
+       "expressao": "orgulhosa",
+       "olhar": "camera"
+      }
+     ],
+     "pose": "sentado",
+     "assento": "cadeira_zefa"
+    }
+   ],
+   "principal": "davi",
+   "visiveis": [],
+   "enquadramento": "busto",
+   "foco": "maos:davi",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       -0.85,
+       0.855,
+       -0.2
+      ],
+      "alvo": [
+       0.0,
+       0.795,
+       0.4
+      ],
+      "fov": 44
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.85,
+       0.995,
+       -0.2
+      ],
+      "alvo": [
+       0.0,
+       0.795,
+       0.4
+      ],
+      "fov": 44
+     }
+    ]
+   },
+   "sobreOmbro": [
+    "davi"
+   ]
+  },
+  {
+   "n": 33,
+   "frase": 16,
+   "cenario": "sala",
+   "escala": "medio",
+   "duracao": 5.1,
+   "humor": "emocionante",
+   "atores": [
+    {
+     "id": "zefa",
+     "de": [
+      0.15,
+      -0.9
+     ],
+     "acao": "levanta o celular e vibra",
+     "expressao": "orgulhosa",
+     "olhar": "camera",
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "bate palmas e comemora",
+       "expressao": "alegre",
+       "olhar": "davi"
+      }
+     ]
+    },
+    {
+     "id": "davi",
+     "de": [
+      -0.95,
+      -1.35
+     ],
+     "acao": "mostra o celular",
+     "expressao": "alegre",
+     "olhar": "camera",
+     "sequencia": [
+      {
+       "t": 0.45,
+       "acao": "levanta o celular e vibra",
+       "expressao": "rindo",
+       "olhar": "zefa"
+      }
+     ]
+    },
+    {
+     "id": "lari",
+     "de": [
+      2.2,
+      -2.3
+     ],
+     "acao": "levanta o celular bem alto",
+     "expressao": "alegre",
+     "olhar": "camera",
+     "ate": [
+      1.1,
+      -1.4
+     ],
+     "anda": [
+      0,
+      0.4
+     ],
+     "sequencia": [
+      {
+       "t": 0.55,
+       "acao": "pula e comemora",
+       "expressao": "rindo",
+       "olhar": "bia"
+      }
+     ]
+    },
+    {
+     "id": "bia",
+     "de": [
+      1.95,
+      0.25
+     ],
+     "acao": "mostra o celular",
+     "expressao": "rindo",
+     "olhar": "camera",
+     "ate": [
+      1.8,
+      -0.75
+     ],
+     "anda": [
+      0.05,
+      0.45
+     ],
+     "sequencia": [
+      {
+       "t": 0.5,
+       "acao": "bate palmas e comemora",
+       "expressao": "alegre",
+       "olhar": "lari"
+      }
+     ]
+    }
+   ],
+   "principal": "zefa",
+   "visiveis": [
+    "zefa",
+    "davi",
+    "lari",
+    "bia"
+   ],
+   "enquadramento": "busto",
+   "camera": {
+    "pontos": [
+     {
+      "t": 0,
+      "pos": [
+       2.196,
+       2.373,
+       -6.627
+      ],
+      "alvo": [
+       0.606,
+       0.719,
+       -1.082
+      ],
+      "fov": 74
+     },
+     {
+      "t": 1,
+      "pos": [
+       2.196,
+       2.373,
+       -6.627
+      ],
+      "alvo": [
+       0.606,
+       0.719,
+       -1.082
+      ],
+      "fov": 74,
+      "roll": 3
+     }
+    ]
+   }
+  }
+ ]
+}

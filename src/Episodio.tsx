@@ -4,7 +4,8 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remo
 import type { Episodio as Ep, Planta } from "./nucleo/planta";
 import { linhaDoTempo } from "./nucleo/tempo";
 import { Cena3D } from "./nucleo/Cena3D";
-import { Etiqueta, Glitch, Grao, HudTexto, Legenda, mascaraDeEntrada, Palavra, TRANSICAO_QUADROS, Vinheta } from "./efeitos";
+import { TelaCelular } from "./efeitos/TelaCelular";
+import { Etiqueta, Glitch, Grao, HudTexto, Legenda, mascaraDeEntrada, Palavra, PapelPintado, TRANSICAO_QUADROS, Vinheta } from "./efeitos";
 
 export type EpisodioProps = { pasta: string; planta: Planta; ep: Ep; legenda?: boolean; grao?: boolean } & Record<string, unknown>;
 
@@ -46,13 +47,16 @@ export const Episodio: React.FC<EpisodioProps> = ({ pasta, planta, ep, legenda =
         const prox = linha[i + 1];
         const proxTr = prox ? ep.cenas[String(prox.cena.n)]?.transicao : undefined;
         // se a próxima entra com wipe ou match, esta cena continua por baixo durante a transição
-        const extra = proxTr === "wipe" || proxTr === "match" ? TRANSICAO_QUADROS : 0;
+        const extra = proxTr === "wipe" || proxTr === "match" || proxTr === "chicote" || proxTr === "zoom" ? TRANSICAO_QUADROS : 0;
         const tr = meta.transicao ?? "corte";
         const local = frame - l.inicio;
-        const estilo = (tr === "wipe" || tr === "match") && local < TRANSICAO_QUADROS ? mascaraDeEntrada(tr, local / TRANSICAO_QUADROS) : undefined;
+        const estilo = (tr === "wipe" || tr === "match" || tr === "chicote" || tr === "zoom") && local < TRANSICAO_QUADROS ? mascaraDeEntrada(tr, local / TRANSICAO_QUADROS) : undefined;
         const conteudo = (
           <AbsoluteFill style={estilo}>
-            <Cena3D planta={planta} ep={ep} cena={l.cena} quadros={l.quadros} />
+            <AbsoluteFill style={meta.telaCheia ? { filter: "blur(6px) brightness(0.8)" } : undefined}>
+              <Cena3D planta={planta} ep={ep} cena={l.cena} quadros={l.quadros} />
+            </AbsoluteFill>
+            {meta.telaCheia && <TelaCelular texto={meta.telaCheia} tremor={meta.tremor} />}
             {(l.cena.hud ?? []).map((h) => {
               const texto = meta.textos?.[h.id];
               return texto ? <HudTexto key={h.id} caixa={h.caixa} texto={texto} inicio={0} /> : null;
@@ -67,6 +71,7 @@ export const Episodio: React.FC<EpisodioProps> = ({ pasta, planta, ep, legenda =
         );
       })}
       <AbsoluteFill style={{ zIndex: 1000 }}>
+        <PapelPintado />
         <Vinheta />
         {grao && <Grao />}
         {legenda && <Legenda palavras={palavras} faixa={faixa} />}

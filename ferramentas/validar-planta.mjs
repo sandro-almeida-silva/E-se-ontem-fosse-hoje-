@@ -26,6 +26,17 @@ if (!arquivo) {
   process.exit(2);
 }
 const planta = JSON.parse(fs.readFileSync(arquivo, "utf8"));
+// Cabeça de verdade (mesmas medidas do render): a cabeça é bem mais larga que o tronco e o cabelo sobe acima dela.
+import { medidasDe } from "../src/biblioteca/personagens/poses.ts";
+import { posAtor as posAtorTempo } from "../src/nucleo/tempo.ts";
+const arqEp = path.join(path.dirname(arquivo), "episodio.json");
+const visuais = fs.existsSync(arqEp) ? JSON.parse(fs.readFileSync(arqEp, "utf8")).visual ?? {} : {};
+function cabecaDe(id, ficha) {
+  const forma = visuais[id]?.forma ?? {};
+  const m = medidasDe(ficha, forma);
+  const cabelo = ["coque", "topete", "cacho"].includes(forma.cabelo) ? 0.35 : 0.05;
+  return { raio: m.cabecaR * 1.15, topo: m.troncoA + m.pernaL + m.cabecaR * (0.86 + 0.98 + cabelo) };
+}
 const saida = saidaArg || path.dirname(path.resolve(arquivo));
 
 const TOL = 0.01; // 1 cm de tolerância de contato
@@ -45,7 +56,7 @@ const ALTURAS = {
   filtro_barro: [0.35, 0.6], pote: [0.2, 0.7], moringa: [0.25, 0.45], caixa: [0.2, 0.8],
   barril: [0.8, 1.0], carroca: [1.0, 1.6], carro: [1.4, 1.65], bicicleta: [0.95, 1.15],
   poste: [4.0, 9.0], casa_terrea: [3.0, 4.5], muro: [1.0, 2.5], computador: [0.3, 0.55],
-  panela: [0.15, 0.45], lata: [0.3, 0.7], freezer: [0.8, 0.95],
+  panela: [0.15, 0.45], janela: [0.8, 1.6], relogio: [0.2, 0.5], tapete: [0.005, 0.04], planta: [0.3, 1.3], bolo: [0.08, 0.3], papel: [0.002, 0.03], lata: [0.3, 0.7], freezer: [0.8, 0.95],
   ar_condicionado: [0.25, 0.35], ventilador_pe: [1.0, 1.5], lampiao: [0.25, 0.45],
 };
 // Assento: altura do topo do assento (onde a pessoa senta)
@@ -198,6 +209,7 @@ for (const [cid, c] of Object.entries(planta.cenarios || {})) {
     for (let j = i + 1; j < lista.length; j++) {
       const a = lista[i], b = lista[j];
       if (a.apoio === b.id || b.apoio === a.id) continue;
+      if (a.tipo === "tapete" || b.tipo === "tapete") continue; // piso: gente e móveis ficam por cima
       if (a.parede && b.parede) continue;
       const pxz = penetracaoXZ(a, b), py = sobreposicaoY(a, b);
       if (pxz > TOL && py > TOL)
@@ -233,6 +245,11 @@ function projetar(cam, p) {
   return [(nx + 1) / 2, (1 - ny) / 2]; // fração da largura e da altura, a partir do canto superior esquerdo
 }
 const ATOR_AMOSTRAS = 21;
+import { EXPRESSOES as EXPR_LISTA } from "../src/biblioteca/personagens/rosto.ts";
+const EXPRESSOES = [...EXPR_LISTA];
+const HUMORES = ["leve", "comico", "tenso", "conflito", "susto", "alivio", "emocionante", "revelacao", "misterio", "reflexivo"];
+const HUMANOS = new Set(["adulto", "idoso", "crianca", "bebe"]);
+const usoExpr = {}, cenasDe = {};
 
 for (const cena of planta.cenas || []) {
   const onde = `cena ${cena.n}`;
@@ -255,9 +272,11 @@ for (const cena of planta.cenas || []) {
       }
       altura = p.altura * 0.72; // topo da cabeça sentado
     }
-    return { ...a, ficha: p, de, ate, base, altura, raio: p.raio };
+    const cab = cabecaDe(a.id, p);
+    const escalaSent = a.pose === "sentado" ? 0.72 : 1;
+    return { ...a, ficha: p, de, ate, base, altura: Math.max(altura, cab.topo * escalaSent), raio: p.raio, raioCabeca: cab.raio };
   }).filter(Boolean);
-  const posAtor = (a, t) => { const u = smootherstep(t); return [a.de[0] + (a.ate[0] - a.de[0]) * u, a.de[1] + (a.ate[1] - a.de[1]) * u]; };
+  const posAtor = (a, t) => posAtorTempo(a, t); // mesma interpolação do render (src/nucleo/tempo.ts), com rota e janela
 
   for (const a of atores) {
     const L = c.L;
@@ -270,7 +289,7 @@ for (const cena of planta.cenas || []) {
         ja.add("lim"); erro(onde, `"${a.id}" ${quando} sai ${c.interno ? "da sala (entra na parede)" : "do cenário"} em (${x.toFixed(2)}, ${z.toFixed(2)}).`);
       }
       for (const b of caixas) {
-        if (ja.has(b.id) || b.id === a.assento) continue;
+        if (ja.has(b.id) || b.id === a.assento || b.tipo === "tapete") continue;
         const corpo = { y0: a.base, y1: a.base + a.altura };
         if (sobreposicaoY(corpo, b) <= TOL) continue;
         const d = distXZ(b, x, z);
@@ -319,6 +338,25 @@ for (const cena of planta.cenas || []) {
     if (giro > GMAX) { erro(onde, `câmera gira rápido demais: ${giro.toFixed(0)}°/s (máx ${GMAX}).`); break; }
     if (v.len(v.sub(a.alvo, a.pos)) < 0.6) { erro(onde, `alvo da câmera a menos de 60 cm da lente em ${Math.round(t0 * 100)}%: gera quadro vazio.`); break; }
   }
+  // Câmera suave (tutorial de referência, 23/12): todo movimento acelera, chega ao pico UMA vez e desacelera.
+  // Parar no meio e andar de novo (tranco) ou tremer reprova: o movimento tem que vir da atuação, não da câmera.
+  {
+    const vs = [];
+    for (let k = 0; k < 60; k++) {
+      const a = cameraEm(cam, k / 60), b = cameraEm(cam, (k + 1) / 60);
+      const fa = v.norm(v.sub(a.alvo, a.pos)), fb = v.norm(v.sub(b.alvo, b.pos));
+      vs.push(v.len(v.sub(b.pos, a.pos)) + Math.acos(Math.min(1, v.dot(fa, fb))) * 2 + Math.abs((b.fov - a.fov) * 0.02) + Math.abs(((b.roll || 0) - (a.roll || 0)) * 0.02));
+    }
+    const max = Math.max(...vs);
+    if (max > 1e-4) {
+      let picos = 0, subindo = false, vale = Infinity, ultimoPico = 0;
+      for (let k = 1; k < vs.length; k++) {
+        if (vs[k] > vs[k - 1] + max * 1e-3) { if (!subindo && ultimoPico && vale < ultimoPico * 0.5) picos++; subindo = true; }
+        else if (vs[k] < vs[k - 1] - max * 1e-3) { if (subindo) { ultimoPico = Math.max(ultimoPico, vs[k - 1]); if (!picos) picos = 1; vale = vs[k]; } subindo = false; vale = Math.min(vale, vs[k]); }
+      }
+      if (picos > 1) erro(onde, `câmera dá tranco: o movimento para e recomeça ${picos - 1} vez(es). Use um movimento só (2 pontos) que acelera e desacelera.`);
+    }
+  }
   // HUD, recibos, mapas, setas: retângulos em fração da tela [x0, y0, x1, y1]
   for (const h of cena.hud || []) {
     const [x0, y0, x1, y1] = h.caixa, m = quadro.margem, [f0, f1] = quadro.faixaLegenda;
@@ -328,6 +366,22 @@ for (const cena of planta.cenas || []) {
     h._r = [x0, y0, x1, y1];
   }
   const tamanhoPrincipal = [];
+  // de costas: quem é o principal e anda para longe da câmera aparece de costas (o render vira o corpo para onde anda)
+  {
+    const pr = atores.find((a) => a.id === principal);
+    if (pr) {
+      let costas = 0, n = 0;
+      for (let k = 0; k < 20; k++) {
+        const t = k / 20, [x0, z0] = posAtor(pr, t), [x1, z1] = posAtor(pr, t + 0.05);
+        const vx = x1 - x0, vz = z1 - z0, vl = Math.hypot(vx, vz);
+        n++;
+        if (vl / (0.05 * cena.duracao) < 0.1) continue;
+        const q = cameraEm(cam, t), cx = x0 - q.pos[0], cz = z0 - q.pos[2], cl = Math.hypot(cx, cz);
+        if ((vx * cx + vz * cz) / (vl * cl) > 0.55) costas++;
+      }
+      if (costas / n > 0.3) erro(onde, `"${pr.id}" (principal) anda de costas para a câmera em ${Math.round((costas / n) * 100)}% da cena. Ponha a câmera na frente de quem anda.`);
+    }
+  }
   for (let k = 0; k < amostrasCam; k++) {
     const t = k / (amostrasCam - 1);
     const q = cameraEm(cam, t);
@@ -348,7 +402,7 @@ for (const cena of planta.cenas || []) {
       if (enq !== "inteiro" && a.id !== principal) continue; // em close, só o principal precisa caber
       const pts = [];
       for (const h of deAte) for (let ang = 0; ang < 8; ang++) {
-        const r = a.raio * (h > 0.7 ? 0.55 : 1);
+        const r = h > 0.7 ? Math.max(a.raio * 0.55, a.raioCabeca ?? 0) : a.raio;
         pts.push([ax + Math.cos((ang * Math.PI) / 4) * r, a.base + a.altura * h, az + Math.sin((ang * Math.PI) / 4) * r]);
       }
       const proj = pts.map((p) => projetar(q, p));
@@ -365,7 +419,12 @@ for (const cena of planta.cenas || []) {
       if (a.id === principal && enq === "busto" && !jaCam.has("escala")) {
         const topo = projetar(q, [ax, a.base + a.altura, az]), ombro = projetar(q, [ax, a.base + a.altura * 0.72, az]);
         const alt = topo && ombro ? ombro[1] - topo[1] : 0;
-        if (alt < 0.3 || alt > 0.7) { jaCam.add("escala"); aviso(onde, `close de "${a.id}": cabeça e ombros ocupam ${(alt * 100).toFixed(0)}% da altura ${quando} (ideal 40 a 60%).`); }
+        // no 9:16 quem manda é a largura: a cabeça (bem mais larga que o tronco) não pode passar de 75% da largura
+        const rc = a.raioCabeca ?? a.raio * 0.55, yc = a.base + a.altura * 0.85;
+        const e1 = projetar(q, [ax - rc, yc, az]), e2 = projetar(q, [ax + rc, yc, az]);
+        const larg = e1 && e2 ? Math.abs(e2[0] - e1[0]) : 0;
+        if (larg > 0.75) { jaCam.add("escala"); erro(onde, `close de "${a.id}": a cabeça ocupa ${(larg * 100).toFixed(0)}% da largura ${quando} (máx 75%). Afaste a câmera.`); }
+        else if (alt < 0.2 || alt > 0.7) { jaCam.add("escala"); aviso(onde, `close de "${a.id}": cabeça e ombros ocupam ${(alt * 100).toFixed(0)}% da altura ${quando} (ideal 20 a 60% no 9:16).`); }
       }
       if (a.id === principal && !jaCam.has("visao")) {
         const olho = [ax, a.base + a.altura * 0.92, az];
@@ -396,6 +455,59 @@ for (const cena of planta.cenas || []) {
       }
     }
   }
+  // Ninguém na frente de ninguém: a cabeça ou o corpo de quem está mais perto da câmera não pode tapar o rosto de quem está atrás.
+  // Sobre o ombro proposital: liste o id de quem fica de costas em "sobreOmbro" (o rosto dele não precisa aparecer).
+  {
+    const sobre = new Set(cena.sobreOmbro || []);
+    const vis = atores.filter((a) => visiveis.has(a.id));
+    const tapados = {};
+    const N = 11;
+    for (let k = 0; k < N; k++) {
+      const t = k / (N - 1), q = cameraEm(cam, t);
+      for (const tras of vis) {
+        if (sobre.has(tras.id)) continue;
+        const [tx, tz] = posAtor(tras, t);
+        const yc = tras.base + tras.altura - tras.raioCabeca * 1.05, rc = tras.raioCabeca * 0.75;
+        const amostra = [[0, 0], ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => [Math.cos((i * Math.PI) / 4) * rc, Math.sin((i * Math.PI) / 4) * rc])].map(([dx, dy]) => projetar(q, [tx + dx, yc + dy, tz]));
+        if (amostra.some((p) => !p)) continue;
+        const dTras = v.len(v.sub([tx, yc, tz], q.pos));
+        for (const frente of vis) {
+          if (frente === tras) continue;
+          const [fx, fz] = posAtor(frente, t);
+          const fc = frente.base + frente.altura - frente.raioCabeca * 1.05;
+          if (v.len(v.sub([fx, fc, fz], q.pos)) >= dTras - 0.05) continue; // só quem está mais perto da câmera tapa
+          const cabF = projetar(q, [fx, fc, fz]), bordaF = projetar(q, [fx + frente.raioCabeca, fc, fz]);
+          const ombroF = projetar(q, [fx, frente.base + frente.altura * 0.62, fz]), peF = projetar(q, [fx, frente.base, fz]), ladoF = projetar(q, [fx + frente.raio, frente.base + frente.altura * 0.4, fz]);
+          if (!cabF || !bordaF || !ombroF || !peF || !ladoF) continue;
+          const rr = Math.abs(bordaF[0] - cabF[0]) * quadro.aspecto, meia = Math.abs(ladoF[0] - ombroF[0]);
+          const cobre = amostra.filter(([sx, sy]) => Math.hypot((sx - cabF[0]) * quadro.aspecto, sy - cabF[1]) < rr || (Math.abs(sx - ombroF[0]) < meia && sy > ombroF[1] && sy < peF[1])).length;
+          if (cobre >= 4) { const ch = frente.id + ">" + tras.id; tapados[ch] = (tapados[ch] || 0) + 1; }
+        }
+      }
+    }
+    for (const [ch, n] of Object.entries(tapados)) {
+      if (n / N < 0.2) continue;
+      const [f, tr] = ch.split(">");
+      erro(onde, `"${f}" fica na frente de "${tr}" e tapa o rosto dele em ${Math.round((n / N) * 100)}% da cena. Abra os dois em diagonal para a câmera, mude o ângulo ou, se for sobre o ombro proposital, ponha "${tr}" fora do rosto e liste "${f}" em "sobreOmbro".`);
+    }
+  }
+  // Regras de rosto (regrasDeCena >= 2, obrigatório do ep. 12 em diante): toda cena diz o humor,
+  // todo personagem visível diz a expressão, e "brava" só aparece em cena de conflito.
+  if ((planta.regrasDeCena ?? 0) >= 2) {
+    if (!HUMORES.includes(cena.humor)) erro(onde, `cena sem "humor" válido (${HUMORES.join(", ")}). Ver docs/regras-de-cena.md.`);
+    for (const a of atores) {
+      if (!visiveis.has(a.id) || !HUMANOS.has(a.ficha.tipo)) continue;
+      const exprs = [a.expressao, ...(a.sequencia || []).map((p) => p.expressao)].filter(Boolean);
+      if (!a.expressao) erro(onde, `"${a.id}" visível sem "expressao" (o rosto não pode ficar no automático).`);
+      for (const e of exprs) {
+        if (!EXPRESSOES.includes(e)) erro(onde, `"${a.id}": expressão "${e}" não existe (ver src/biblioteca/personagens/rosto.ts).`);
+        if (e === "brava" && !["conflito", "tenso"].includes(cena.humor)) erro(onde, `"${a.id}" brava numa cena de humor "${cena.humor}": brava só em conflito ou tensão.`);
+        (usoExpr[a.id] ||= new Set()).add(e);
+      }
+      if (!a.olhar && !a.olhaPara) aviso(onde, `"${a.id}" sem "olhar": diga para onde os olhos vão (camera, baixo, objeto ou id de outro personagem).`);
+      (cenasDe[a.id] ||= 0), cenasDe[a.id]++;
+    }
+  }
   // Objetos que precisam aparecer inteiros (placas, telas, cestas, o foco do detalhe)
   const objVis = [...(cena.objetosVisiveis || []), ...(cena.foco && !String(cena.foco).startsWith("maos:") ? [cena.foco] : [])];
   for (const id of objVis) {
@@ -417,6 +529,9 @@ for (const cena of planta.cenas || []) {
     if (escala === "medio" && (maior > 0.9 || menor < 0.35)) aviso(onde, `plano "medio" com "${principal}" ocupando ${Math.round(menor * 100)} a ${Math.round(maior * 100)}% da altura (ideal 40 a 85%).`);
   }
 }
+
+// Variedade de rosto: quem aparece em 6+ cenas precisa de 4+ expressões diferentes no episódio
+for (const [id, n] of Object.entries(cenasDe)) if (n >= 6 && (usoExpr[id]?.size ?? 0) < 4) erro("rostos", `"${id}" aparece em ${n} cenas com só ${usoExpr[id]?.size ?? 0} expressões (${[...(usoExpr[id] ?? [])].join(", ")}). Mínimo 4: o rosto precisa contar a história.`);
 
 // ---------- Regras de sequência entre cenas ----------
 const cenas = planta.cenas || [];
