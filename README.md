@@ -8,6 +8,25 @@ pedido de uma frase → pesquisa e checagem → roteiro → planta.json → vali
                                checagem de variação (anti-repetição) ──────────┘
 ```
 
+## Skill do canal: instalar em qualquer Claude
+
+A skill `e-se-ontem-fosse-hoje` leva o canal inteiro: pesquisa, roteiro, cenas, animação 3D, som, postagem e Fluintech, para histórias curtas (9:16) e longas (16:9).
+
+**Claude Code** (terminal, aplicativo ou nuvem):
+
+```
+/plugin marketplace add sandro-almeida-silva/E-se-ontem-fosse-hoje-
+/plugin install e-se-ontem-fosse-hoje@ontem-hoje
+```
+
+**Claude.ai e aplicativo:** baixe [`e-se-ontem-fosse-hoje.skill`](https://github.com/sandro-almeida-silva/E-se-ontem-fosse-hoje-/raw/main/instalar/e-se-ontem-fosse-hoje.skill) e envie em Configurações, na parte de skills.
+
+**À mão:** copie `plugins/e-se-ontem-fosse-hoje/skills/e-se-ontem-fosse-hoje` para `~/.claude/skills/`.
+
+Roteiro, cenas e postagem funcionam em todos. O render 3D precisa de Linux, da nuvem do Claude Code ou do Windows com WSL2.
+
+O que vem abaixo é o motor antigo, em three.js, dos primeiros episódios.
+
 ## Por que existe
 
 Nos episódios 1 a 9, o código de render era escrito do zero em cada conversa. Cada vídeo saía de um motor diferente, e os mesmos erros voltavam: geladeira dentro da parede, gente atravessando objeto, personagem agachado em vez de sentado, câmera colada, HUD tapando rosto, quadros piscando. Aqui o espaço é definido uma vez, na planta, e conferido por código antes de gastar render.

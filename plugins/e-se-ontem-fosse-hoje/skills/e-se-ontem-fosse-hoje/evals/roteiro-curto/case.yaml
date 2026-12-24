@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: roteiro-curto
+expected_outcome: |
+  Roteiro curto com fatos checados e fecho do canal.

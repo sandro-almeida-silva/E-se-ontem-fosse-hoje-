@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cenas-de-cinema
+expected_outcome: |
+  Tabela de cenas com câmera variada, cenário de época e passagens dentro do mundo 3D.

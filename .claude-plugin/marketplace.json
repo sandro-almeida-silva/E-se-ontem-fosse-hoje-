@@ -1,0 +1,12 @@
+{
+  "name": "ontem-hoje",
+  "owner": { "name": "E se ontem fosse hoje?" },
+  "metadata": { "description": "Skills do canal \"E se ontem fosse hoje?\"" },
+  "plugins": [
+    {
+      "name": "e-se-ontem-fosse-hoje",
+      "source": "./plugins/e-se-ontem-fosse-hoje",
+      "description": "Produção completa do canal: roteiro, cenas, animação 3D, som, postagem e Fluintech, para histórias curtas e longas."
+    }
+  ]
+}

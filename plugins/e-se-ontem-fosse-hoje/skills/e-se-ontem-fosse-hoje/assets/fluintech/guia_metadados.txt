@@ -1,0 +1,9 @@
+All output in Brazilian Portuguese.
+
+TITLE: one recommended and two alternatives of different types. Up to 60 characters before anything that can be cut; the absurd fact comes first; it must sound natural aloud. Do not reveal the ending, do not promise what the video does not show, do not present tradition as fact. At most one or two emojis. Example: "Os frades processaram as formigas. E elas tinham advogado!" Avoid "Você sabia", "Incrível", "Chocante" and the same pattern as the previous video. Long videos: lead with the question or the consequence.
+
+DESCRIPTION: two sentences with the absurd fact, city and year; one or two sentences separating documented fact from tradition, naming the sources actually used; one question that can be answered in a word, linked to the closing joke; then hashtags. Never invent a source. Long videos also get chapters: first at 00:00, at least three, each 10 s or longer.
+
+HASHTAGS: up to 10, starting with #ESeOntemFosseHoje and #HistóriaDoBrasil, then place, period and theme. #Shorts only on vertical shorts.
+
+THUMBNAIL (prompt in English): one clear conflict between two characters with strong faces; thin-featured original cartoon characters with big ball heads, very slim capsule bodies, stick arms and legs, thin-line mouth, five-finger hands and a thin dark-wine outline; photorealistic 3D period scenery of the real city and year with no outlines; low or high camera angle, shallow depth of field, warm and cool contrast; up to 4 Portuguese words in bold uppercase yellow with a thick black outline at the top, never over a face; bottom 25% free; no logos or watermark. 9:16 for shorts, 16:9 for long videos.
