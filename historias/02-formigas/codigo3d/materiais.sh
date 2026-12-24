@@ -67,7 +67,6 @@ security_camera_01 polyhaven-models-industrial-and-infrastructure
 ship_pinnace polyhaven-models-vehicles-and-transport
 shrub_01 polyhaven-models-nature-5
 shrub_03 polyhaven-models-nature-5
-stationery_supplies polyhaven-models-office-and-stationery
 street_lamp_01 polyhaven-models-lighting
 street_rat polyhaven-models-nature-5
 sweet_potato polyhaven-models-food-and-kitchen
