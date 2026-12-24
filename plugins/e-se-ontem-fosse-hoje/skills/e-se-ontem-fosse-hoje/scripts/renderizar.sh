@@ -23,7 +23,9 @@ folha) # um quadro a cada $1 (12) em folhas de 24 miniaturas: folha-1.png, folha
 rascunho|final) ;; *) sed -n 2,6p "$0"; exit 1;; esac
 S=$T/cenas-$F-$modo; mkdir -p "$S/partes"; "$E" medir > "$S/q.txt"; P=${QUADROS:-8}
 parte() { local o="$S/partes/$1"; [ "$o" -nt "$E" ] || { "$E" cena "$o.tmp.mp4" $2 $3 $4 && mv "$o.tmp.mp4" "$o"; }; }; export -f parte; export S
-while read c n _; do k=$(( (n+P-1)/P )); for ((p=0;p<k;p++)); do printf "c%03d-%03d-de-%03d.mp4 %d %d %d\n" $c $p $k $c $p $k; done; done < "$S/q.txt" | xargs -P $N -L1 bash -c 'parte "$@"' _
+lista() { while read c n _; do k=$(( (n+P-1)/P )); for ((p=0;p<k;p++)); do printf "c%03d-%03d-de-%03d.mp4 %d %d %d\n" $c $p $k $c $p $k; done; done < "$S/q.txt"; }
+# cena pesada pode estourar a memoria com todos os nucleos: o que caiu e refeito com menos partes por vez
+lista | xargs -P $N -L1 bash -c 'parte "$@"' _ || { echo "algumas partes cairam: refazendo de 2 em 2"; lista | xargs -P 2 -L1 bash -c 'parte "$@"' _; }
 while read c n _; do f=$(printf %03d $c); k=$(printf %03d $(( (n+P-1)/P ))); (cd "$S/partes"; ls c$f-*-de-$k.mp4 | sed "s/.*/file '&'/" > $f.txt); ffmpeg -nostdin -v error -y -f concat -safe 0 -i "$S/partes/$f.txt" -c copy "$S/cena-$f.mp4"
   v=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$S/cena-$f.mp4"); [ "$v" = "$n" ] || { echo "cena $c: $v quadros, devia ter $n"; exit 1; }; done < "$S/q.txt"
 (cd "$S"; while read c _; do printf "file 'cena-%03d.mp4'\n" $c; done < q.txt > lista.txt); ffmpeg -nostdin -v error -y -f concat -safe 0 -i "$S/lista.txt" -c copy "$S/mudo.mp4"; echo "pronto: $S/mudo.mp4"
