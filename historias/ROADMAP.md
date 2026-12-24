@@ -2,9 +2,9 @@
 
 Histórias reais e absurdas do Brasil para os Shorts em animação 2D do canal "E se ontem fosse hoje?". O resumo, as fontes e os cuidados de cada uma estão em [pesquisa-1.md](pesquisa-1.md) (1 a 10) e [pesquisa-2.md](pesquisa-2.md) (11 a 15).
 
-**Feitas: 0 de 15**
+**Feitas: 1 de 15**
 
-- [ ] **01. O governo comprou ratos, e um homem virou criador de ratos** · Rio de Janeiro, 1904 · [pesquisa](pesquisa-1.md)
+- [x] **01. O governo comprou ratos, e um homem virou criador de ratos** · Rio de Janeiro, 1904 · [pesquisa](pesquisa-1.md) · feita em 23/12/2026: [arquivos](01-ratos/) e [vídeo](01-ratos/01-ratos-final.mp4)
 - [ ] **02. A rinoceronte mais votada de São Paulo** · São Paulo, 1959 · [pesquisa](pesquisa-1.md)
 - [ ] **03. O ano que teve dois Carnavais** · Rio de Janeiro, 1912 · [pesquisa](pesquisa-1.md)
 - [ ] **04. Brasil e França quase brigaram por lagosta** · Litoral do Nordeste, 1961 a 1963 · [pesquisa](pesquisa-1.md)
