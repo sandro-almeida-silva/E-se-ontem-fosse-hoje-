@@ -20,3 +20,7 @@ Este repositório é o motor de produção dos canais de Shorts animados do Sand
 - Objeto novo: componente em `src/biblioteca/objetos/` registrado por tipo, e a faixa de altura real na tabela `ALTURAS` do validador.
 - Mudou interpolação de câmera ou personagem em `src/nucleo/tempo.ts`? Mude igual em `ferramentas/validar-planta.mjs`.
 - Não use concorrência maior que 1 no render.
+
+## Histórias em 2D
+
+Os Shorts em animação 2D por C++ (skill `animacao-e-se-ontem-fosse-hoje`) seguem `historias/ROADMAP.md`. Vídeo final aprovado pelo Sandro: faça um commit que marca a história como feita e inclui os arquivos gerados em `historias/NN-tema/`. A gravação bruta da voz não entra.
