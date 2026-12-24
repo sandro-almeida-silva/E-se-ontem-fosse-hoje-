@@ -80,13 +80,13 @@ struct Cena { Pista p; double a, t, D; Sorte s; Cena(double t0, double d, int k)
     void operator()(const Onda& o, double q, double g, double lado = 0) { poe(p, o, q - a, g, lado); }
     void fundo(Onda o, double g, double lado = 0, double q = -1) { const double d = o.size() / (double)SR; for (size_t i = 0; i < o.size(); i++) o[i] *= (float)(sobe(i / (double)SR, .10) * sobe(d - i / (double)SR, .24)); (*this)(o, q < 0 ? t : q, g, lado); } };
 struct Sala { double tam, rt, ab, q; }; const Sala ABERTO{30, .5, .6, .07}, SALAO{13, 1.1, .4, .24}, QUARTO{6, .5, .55, .18}, CAIS{34, 1.1, .5, .16}, AGUA{5, .9, .9, .3}, ESTUDIO{5, .3, .7, .12}, ARQUIVO{8, .5, .75, .12};
-struct Plano { int palavra; Sala sala; char tr; function<void(Cena&)> fz; };  // tr: c = virada rapida (som de ar), - = nada
+struct Plano { int palavra; Sala sala; char tr; function<void(Cena&)> fz; };  // tr: c = a cena sai com virada rapida (som de ar no fim), - = nada
 
 static vector<Plano> planos() {
     const double A = .28; auto agua = [=](Cena& c, double g, double perto = .5) { c.fundo(mar(c.D + A, c.s, perto), g, -.25); c.fundo(mar(c.D + A, c.s, perto * .7), g * .8, .35); }; auto conversa = [=](Cena& c, int n, double g) { c.fundo(murmurio(c.D + A, n, c.s), g, .1); };
     return {
-    {0, ABERTO, '-', [=](Cena& c) { agua(c, .26, .7); c.fundo(maquina(c.D + A, c.s, 8), .20); c(buzina(.8, 40, c.s), .15, .22, -.7); c(buzina(.8, 45, c.s), W[8], .20, .7); c(onda(c.s, .8), W[11], .30, 0); }},
-    {13, ABERTO, 'c', [=](Cena& c) { agua(c, .22, .8); for (int i = 0; i < 3; i++) c(ferro(c.s, 1.5, .8, .5), c.t + .3 + i * .9, .16, -.2); c(patas(.6, 11, c.s), W[18], .26, .1); c(gaivota(c.s), c.t + 1.1, .10, .6); }},
+    {0, ABERTO, 'c', [=](Cena& c) { agua(c, .26, .7); c.fundo(maquina(c.D + A, c.s, 8), .20); c(buzina(.8, 40, c.s), .15, .22, -.7); c(buzina(.8, 45, c.s), W[8], .20, .7); c(onda(c.s, .8), W[11], .30, 0); }},
+    {13, ABERTO, '-', [=](Cena& c) { agua(c, .22, .8); for (int i = 0; i < 3; i++) c(ferro(c.s, 1.5, .8, .5), c.t + .3 + i * .9, .16, -.2); c(patas(.6, 11, c.s), W[18], .26, .1); c(gaivota(c.s), c.t + 1.1, .10, .6); }},
     {20, ABERTO, 'c', [=](Cena& c) { agua(c, .24, .8); c.fundo(maquina(c.D + A, c.s, 10, 1.2), .30); c(onda(c.s, 1.2, 1.9), c.t + .45, .42, -.4); c(onda(c.s, 1.2, 1.9), c.t + .6, .40, .4); c(buzina(1.1, 38, c.s), W[24], .26, 0); }},
     {28, QUARTO, '-', [=](Cena& c) { for (int i = 0; i < 3; i++) { c(ferro(c.s, 1.1, .22, .9), W[34] - .9 + i * .36, .26, -.3 + .2 * i); c(madeira(c.s, .9, .6), W[34] - .9 + i * .36, .24, -.3 + .2 * i); } for (double x = .1; x < c.D; x += .25) c(tique(c.s, fmod(x, .5) > .3), c.t + x, .20, .35); c(telefoneToca(.55, c.s), W[39], .15, .35); }},
     {41, AGUA, '-', [=](Cena& c) { c.fundo(fundoMar(c.D + A, c.s), .40); c.fundo(maquina(c.D + A, c.s, 5), .22, .3); c(bolhas(c.D, 34, c.s), c.t, .20, .2); c(patas(.5, 9, c.s), c.t + .7, .10, 0); }},
@@ -168,7 +168,7 @@ static vector<Plano> planos() {
 }
 static Pista efeitos() {
     const vector<Plano> pl = planos(); const int N = (int)pl.size(); vector<double> c; for (auto& x : pl) c.push_back(corte(x.palavra)); c.push_back(DURA); fprintf(stderr, "%d planos com som\n", N);
-    vector<unique_ptr<Cena>> v(N); vector<thread> th; atomic<int> k{0}; for (int q = 0; q < 4; q++) th.emplace_back([&] { for (int i; (i = k++) < N;) { v[i] = make_unique<Cena>(c[i], c[i + 1] - c[i], i); Cena& x = *v[i]; pl[i].fz(x); if (pl[i].tr == 'c') x(pano(.30, .55, x.s), c[i] - .15, .36, i % 2 ? .3 : -.3); const Sala& s = pl[i].sala; sala(x.p, 0, x.D + .9, s.tam, s.rt, s.ab, s.q); } });
+    vector<unique_ptr<Cena>> v(N); vector<thread> th; atomic<int> k{0}; for (int q = 0; q < 4; q++) th.emplace_back([&] { for (int i; (i = k++) < N;) { v[i] = make_unique<Cena>(c[i], c[i + 1] - c[i], i); Cena& x = *v[i]; pl[i].fz(x); if (pl[i].tr == 'c') x(pano(.30, .55, x.s), c[i + 1] - .15, .36, i % 2 ? .3 : -.3); const Sala& s = pl[i].sala; sala(x.p, 0, x.D + .9, s.tam, s.rt, s.ab, s.q); } });
     for (auto& x : th) x.join(); Pista f(DURA); for (auto& x : v) { const long d = lround(x->a * SR); const Sala& r = pl[&x - &v[0]].sala; const float g = r.tam == ABERTO.tam ? .8f : r.tam == CAIS.tam || r.tam == AGUA.tam && r.rt == AGUA.rt ? 1.f : 1.7f;  /* dentro de casa o mar some: sobe o detalhe */ for (size_t i = 0; i < x->p.e.size(); i++) { const long j = d + (long)i; if (j < 0 || j >= (long)f.e.size()) continue; f.e[j] += x->p.e[i] * g; f.d[j] += x->p.d[i] * g; } } return f;
 }
 int main(int n, char** a) {
