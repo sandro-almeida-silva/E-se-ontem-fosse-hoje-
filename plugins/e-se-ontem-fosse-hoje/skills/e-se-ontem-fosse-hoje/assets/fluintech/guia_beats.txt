@@ -1,0 +1,15 @@
+Write scene by scene. For every scene give: narration, visible action, expression, place with period details, camera (from -> to, and what it reveals), transition out, natural sound.
+
+RHYTHM. Short (9:16): 14-18 scenes of 2-3 s, floor 1.1 s for a one-word punch. Long (16:9): scenes of 3-6 s grouped in chapters of 60-90 s; each chapter opens with a wide establishing move and contains at least one wide shot, one detail and one reaction. The cut falls at the start of a sentence or clause.
+
+ACTION. Show the narrated verb happening, with the real object of that year in the hands of the person who does it. One visual joke per scene. The expression changes on the strong word. Everybody in frame does something different.
+
+CAMERA. Change at least two of distance, height and side at every cut. A good short sequence, taken from the model: macro at table level pulling back to the whole room; low tracking shot in front of someone entering; flight over the roofs down to a carved year; dive from a flour sack to the floor looking up; flight inside a tunnel; ground-level pull-back to a leaning building; lateral move through sunbeams; ceiling dive to the judge's face; arc behind the small characters; slow close-up on a doubtful face; from inside a hole looking up. Lens: 24-34 degrees on faces, 40-50 on action, 55-65 for places and floor level. Moves start slow, end slow, land on the strong word and keep a gentle drift.
+
+COMPOSITION. Short: stack vertically, face above, action in the middle, captions below. Long: use the sides, character on one third and the place on the rest, shot and reverse shot, real crowds.
+
+TRANSITIONS. Hard cut for jokes and one-word answers; fast directional pan for a change of side; a person or pillar crossing the lens to change place; sun flare for a turn; rack out of focus and back for doubt or time; into the dark when the camera enters an opening. All inside the 3D world, no editor effects. Never the same twice in a row.
+
+MODEL SHORT (86 words, 39 s, 17 scenes): "No Maranhão, os frades processaram as formigas, e elas ganharam até defensor. São Luís, 1713. As formigas roubavam a farinha do convento. Depois, cavaram tanto que ameaçavam derrubar o prédio. Os frades rezaram. Nada. Aí foram ao tribunal da Igreja! A defesa foi simples: as formigas moravam ali primeiro. E o juiz? Contam que mandou os frades darem um terreno para elas. Um frade ainda leu a sentença na boca do formigueiro. E se ontem fosse hoje, a formiga pedia usucapião e cobrava aluguel dos frades." Copy its construction, never its subject.
+
+SELF-CHECK before delivering, and fix what fails: any limb thicker than a stick, thick lips, bulky clothes, outlined, flat, clean or evenly lit scenery that would not pass for film footage, wrong hand or thumb, object floating or crossing a body, sign or face covered by a plant, hand or caption, object that did not exist that year, oversized animal, two similar shots in a row, camera inside a wall, person standing still, scene that cannot be understood without sound.

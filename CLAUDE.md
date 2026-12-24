@@ -2,6 +2,12 @@
 
 Este repositório é o motor de produção dos canais de Shorts animados do Sandro. Ele quer pedir um episódio com poucas palavras ("faz o próximo do E se ontem fosse hoje") e receber tudo pronto. As checagens são suas, não dele.
 
+## Vídeo novo: use a skill `e-se-ontem-fosse-hoje`
+
+História nova, curta ou longa, segue `plugins/e-se-ontem-fosse-hoje/skills/e-se-ontem-fosse-hoje/SKILL.md`. O modelo de qualidade é o vídeo das formigas. As seções abaixo valem só para os episódios antigos, em three.js.
+
+Mudou a skill? Gere de novo `instalar/e-se-ontem-fosse-hoje.skill`, suba a versão em `plugin.json` e mantenha os textos de `assets/fluintech/` iguais aos do canal.
+
 ## Pedido de episódio: ordem obrigatória
 
 1. Leia `canais/<canal>/perfil.json`, `episodios/registro.json` e a skill do canal (`roteiro-e-se-ontem-fosse-hoje`).

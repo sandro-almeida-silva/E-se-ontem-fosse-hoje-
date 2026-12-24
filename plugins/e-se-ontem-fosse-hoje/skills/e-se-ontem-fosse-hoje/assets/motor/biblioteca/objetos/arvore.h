@@ -1,0 +1,16 @@
+// Arvore de calcada em escala real: 6 a 7 metros, com copa de folhas que balanca no vento.
+#pragma once
+#include "../nucleo/mundo.h"
+
+struct Arvore { V3 p; int id; };
+inline vector<pair<V3, double>> copa(const Arvore& a, double t) { vector<pair<V3, double>> r; const double w = .05 * sin(t * 1.7 + a.id), e = .92 + .22 * hsh(a.id, 1); for (int i = 0; i < 11; i++) { const double g = i * 2.4 + hsh(a.id, i, 2), d = i ? .72 + .42 * hsh(a.id, i, 3) : 0, h = 4.4 + (i ? .8 * sin(i * 1.9 + a.id) : .25); r.push_back({a.p + V3{cos(g) * d * e + w, sin(g) * d * e * .9, h * (.95 + .1 * e)}, (i ? .74 + .28 * hsh(a.id, i, 4) : 1.3) * e}); } return r; }
+inline void sombraArvore(Sombras& s, const Arvore& a, double t) { s.tubo(a.p, a.p + V3{0, 0, 3.6}, .16, .1); for (auto& c : copa(a, t)) { s.bola(c.first, c.second); s.copas.push_back(c); } }
+inline void arvore(const Mundo& m, const Arvore& a, double t) {
+    const double z = m.fundo(a.p); if (z < .5 || z > 130) return; const double k = m.metro(a.p); auto T = [&](double x, double h) { P p = m.tela(a.p); return P{p.x + x * k, p.y - h * k}; }; const double tr = max(1., .02 * k); auto L = [&](C c) { return m.longe(c, z); };
+    Path tronco{fita(curva({T(0, -.04), T(.03, .9), T(-.03, 1.9), T(.02, 3.4)})[0], [&](double u) { return (.36 - .15 * u + .14 * pow(1 - min(1., u * 6), 2)) * k; })}; for (double l : {-1., 1.}) tronco.push_back(fita(curva({T(0, 2.3), T(l * .3, 2.9), T(l * .75, 3.6)})[0], [&](double u) { return (.17 - .08 * u) * k; }));
+    { P c = m.tela(a.p); paint(fillM(elip(c.x, c.y + .02 * k, .55 * k, .55 * k * m.altCam / z)), cor(L(hex(0x6B4A38)))); }
+    paint(strokeM(tronco, tr * 2, true), cor(L(hex(0x3A2430)))); pinta(tronco, [=](double x, double y) { const double u = (x - T(0, 0).x) / k; C c = mix(hex(0xA87B58), hex(0x4A2E3C), sm(-.14, .15, u)); if (z < 14) c = mix(c, hex(0x3A2430), .35 * sm(.55, .7, noise(u * 24, y / k * 5, a.id))); return m.longe(c, z); });
+    const auto cs = copa(a, t); auto camada = [&](double raio, double dx, double dy, C c, int seed, double fol) { Path p; for (size_t i = 0; i < cs.size(); i++) { P o = m.tela(cs[i].first); const double kk = m.metro(cs[i].first), r = cs[i].second * raio * kk; Ln l; const int n = z < 25 ? 44 : 22; for (int j = 0; j < n; j++) { const double g = 2 * PI * j / n, f = 1 + fol * ((j % 2 ? .06 : -.05) + .09 * (hsh(j, (int)i, seed + a.id) - .5)); l.push_back({o.x + dx * r + cos(g) * r * f, o.y + dy * r + sin(g) * r * f}); } p.push_back(mesmoSentido(l)); } pinta(p, cor(L(c))); };
+    camada(1.035, 0, 0, hex(0x24402F), 1, 1.); camada(1, 0, 0, hex(0x356B45), 1, 1.); camada(.82, -.16, -.17, hex(0x4C8B4C), 2, 1.3); camada(.56, -.32, -.34, hex(0x77B154), 3, 1.6); camada(.28, -.62, -.62, hex(0xA6CF62), 4, 2.);
+    if (z < 22) { Path f, g; for (int i = 0; i < 90; i++) { auto& c = cs[i % cs.size()]; const double w = 2 * PI * hsh(i, a.id, 11), d = sqrt(hsh(i, a.id, 12)) * .9; P o = m.tela(c.first); const double kk = m.metro(c.first); (cos(w) + sin(w) < 0 ? f : g).push_back(mesmoSentido(elip(o.x + cos(w) * d * c.second * kk, o.y + sin(w) * d * c.second * kk, .085 * kk, .04 * kk, w * 3)[0])); } pinta(f, cor(L(hex(0xB9DB72, .75f)))); pinta(g, cor(L(hex(0x2C5A3E, .7f)))); }
+}

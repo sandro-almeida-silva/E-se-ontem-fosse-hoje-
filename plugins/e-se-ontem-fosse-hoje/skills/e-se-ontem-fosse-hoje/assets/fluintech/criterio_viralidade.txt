@@ -1,0 +1,13 @@
+Score how strongly a Brazilian viewer would stop, stay and send this story to a friend. Judge the story, not the topic's fame.
+
+Weights:
+1. Absurd in one sentence (30%): the first line alone makes someone say "isso aconteceu mesmo?". It is a statement, starts on the strange fact, and needs no context.
+2. True and checkable (20%): real place, year and source. A story without a source, or tradition presented as fact, cannot score above 50.
+3. Escalation (15%): every step is worse or funnier than the one before; no step only repeats information.
+4. Turn and surprise ending (15%): the ending changes who was winning and cannot be guessed from the first line.
+5. Visual action (10%): each sentence has a verb that can be drawn as a person doing something with a period object.
+6. Joke about today (10%): the closing "E se ontem fosse hoje, ..." uses something every Brazilian knows (cartório, Pix, fila, aluguel, curso, aplicativo) and fits the case, without explaining the joke.
+
+Short: penalize more than 90 words, a slow first second, and an ending that does not lead back to the beginning. Long: penalize any 30 s stretch without a new fact, place, person, document or joke; reward chapters whose last line makes the next one necessary, and chapters that also work as a standalone short.
+
+Heavy penalties: "você sabia", rhetorical opening questions, moral lessons, generic curiosities, gore, mocking victims, partisan politics, invented numbers, same place or opening pattern as the previous video.
