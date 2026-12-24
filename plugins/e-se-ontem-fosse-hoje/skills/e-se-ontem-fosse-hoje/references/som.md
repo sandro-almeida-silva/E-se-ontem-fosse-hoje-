@@ -17,13 +17,13 @@ A pessoa recusou efeito genérico ("whoosh", "plim", impacto de cinema). O som �
 3. Nada se repete idêntico: `Sorte` varia altura, força e tempo.
 4. O ambiente entra e sai em curva, para o corte não estalar.
 
-Prontos: `passo` (0 madeira, 1 pedra, 2 terra), `casco`, `moedaCai`, `papel`, `papelao`, `madeira`, `janelaBate`, `range`, `ferro`, `algema`, `arrasta`, `graos`, `guincho`, `patinhas`, `murmurio`, `grilos`, `vento`, `passarinho`, `sinoBonde`, `vapor`, `apito`, `corneta`, `assobio`. Um som novo nasce de `bate` (as frequências em que o objeto vibra) ou de `sopro` (ruído moldado).
+Prontos: `passo` (0 madeira, 1 pedra, 2 terra), `casco`, `moedaCai`, `papel`, `papelao`, `madeira`, `janelaBate`, `range`, `ferro`, `algema`, `arrasta`, `graos`, `guincho`, `patinhas`, `murmurio`, `grilos`, `vento`, `passarinho`, `sinoBonde`, `vapor`, `apito`, `corneta`, `assobio`. Em `nucleo/banda_e_mar.h` há mais: sanfona, metal, clarinete, caixa, bombo, triângulo, prato, palma, grave eletrônico; mar, onda, máquina de navio, buzina, gaivota, bolhas, carimbo, telefone, datilografia, martelo, solda, rádio, folia, câmera, salto. Um som novo nasce de `bate` (as frequências em que o objeto vibra) ou de `sopro` (ruído moldado).
 
 ## Música
 
 - Gênero do lugar e do ano, com melodia original.
 - O arranjo segue a história: segura no suspense, para no susto, volta na virada.
 - Em "E se ontem fosse hoje", a mesma melodia ganha batida de hoje.
-- Na longa, um tema por personagem ou lugar e pausas de verdade. Dez minutos do mesmo laço cansam.
+- Na longa, um tema por personagem ou lugar e pausas de verdade. Dez minutos do mesmo laço cansam. Cada plano deve usar uma pista curta, do tamanho dele, e não do vídeo inteiro: com 80 planos a memória acaba.
 
 Medir não é ouvir: avise que o som foi medido e peça que a pessoa ouça com fone e no celular.

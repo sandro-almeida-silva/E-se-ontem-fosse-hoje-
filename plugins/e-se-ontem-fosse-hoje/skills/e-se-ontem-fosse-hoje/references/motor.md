@@ -11,6 +11,7 @@ Aprenda pelo exemplo: `assets/motor/exemplo/historia.cpp` é o vídeo modelo int
 | `atores3d.h` | `Tipo3` (como é a pessoa), `Ator` (pose), `gente`, mãos, rosto, formigas |
 | `lugares3d.h` | Peças (`cx` caixa, `pl` plano, `telhado`, `casa`, `arvore`, `palmeira3`, `vela`, `banco`) e os lugares do modelo |
 | `detalhes3d.h` | Miudezas de época: azulejo, damasco, quadro, tinteiro, ampulheta, poço, carro de boi, galinha |
+| `mar3d.h` | Mar com ondas (`mar`, `boia` para o que flutua, `marDia`, `marTarde`, `marManha`, `marNublado`), navios de guerra, pesqueiro, jangada, bandeiras, fumaça, respingo, lagosta e canguru. Inclua depois de `atores3d.h` |
 | `raios3d.h`, `motor3d.h` | Luz, ar, lente, película e geometria; os ajustes estão em [cinema.md](cinema.md). Só mexa aqui para um defeito que vale para todos os vídeos |
 | `materiais.sh` | Lista do que se baixa. Objeto novo: acrescente a linha `nome repositório` e rode de novo |
 
@@ -63,3 +64,7 @@ Cada item é a palavra em que a cena começa, a função e como ela **sai** para
 - Perto demais: a câmera a menos de 1,2 cm de algo é acusada por `colide`.
 - Nas fusões, a cena continua sendo calculada um pouco além de `D` e antes de 0. Prenda as contas com `sm` ou `clamp`.
 - `-ffast-math` está ligado: não dependa de NaN ou infinito.
+- **Navio escuro:** casco contra o sol vira silhueta. Ponha `mu.sol` do lado da câmera depois de escolher a luz do mar.
+- **Texto cortado em placa:** `letras` corta o que passa de 800 pontos de largura. Use até 780 e aumente a peça, não a imagem.
+- **Ordem dos campos de `Mat`:** `traco` vem antes de `foto`; fora da ordem não compila.
+- **Relógio, telefone, microfone:** confira a época do modelo e a hora que a história pede.
