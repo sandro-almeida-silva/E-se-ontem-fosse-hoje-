@@ -1,4 +1,4 @@
-// Motor 3D do canal: malhas em metros, sol com sombra projetada, luzes, traco de tinta, foco, borrao e brilho. So C++, sem placa de video.
+// Motor 3D do canal: vetores, malhas em metros, materiais, a lista da cena e a camera. Quem ilumina e pinta e raios3d.h. So C++, sem placa de video.
 // Mundo: x para a direita, y para cima, z para quem ve. Uma pessoa de frente olha para +z; a mao direita dela fica em -x.
 #pragma once
 #include "base.h"
@@ -39,7 +39,8 @@ inline M Rz(double a) { const float c = (float)cos(a), s = (float)sin(a); return
 const double GR = PI / 180;
 
 // ---------- malhas ----------
-struct Malha { vector<V> p, n; vector<array<float, 2>> uv; vector<int> t; void vert(V a, V b, double u = 0, double v = 0) { p.push_back(a); n.push_back(b); uv.push_back({(float)u, (float)v}); } void quad(int a, int b, int c, int d) { for (int i : {a, b, c, a, c, d}) t.push_back(i); } };
+struct Foto;
+struct Malha { vector<V> p, n; vector<array<float, 2>> uv; vector<int> t; float sem = -1; V lo, hi; const Foto* corte = nullptr; void vert(V a, V b, double u = 0, double v = 0) { p.push_back(a); n.push_back(b); uv.push_back({(float)u, (float)v}); } void quad(int a, int b, int c, int d) { for (int i : {a, b, c, a, c, d}) t.push_back(i); } };
 typedef shared_ptr<Malha> Mp;
 inline Mp nova() { return make_shared<Malha>(); }
 // grade de pontos ligada; as normais saem da propria superficie
@@ -87,45 +88,28 @@ struct Tex { int w = 0, h = 0; vector<C> d; C em(double u, double v) const { if 
 typedef shared_ptr<Tex> Tp;
 inline Tp pinta(double w, double h, const function<void()>& f, double k = 1) {  // f desenha em 0..w, 0..h
     const Transf a = tf, b = base; const int X = min(W, (int)(w * k * SS)), Y = min(H, (int)(h * k * SS)); vector<C> g((size_t)X * Y); for (int y = 0; y < Y; y++) for (int x = 0; x < X; x++) { C& q = img[(size_t)y * W + x]; g[(size_t)y * X + x] = q; q = {0, 0, 0, 0}; }
-    tf = base = Transf{0, 0, k, 1, 1}; f(); Tp t = make_shared<Tex>(); t->w = X; t->h = Y; t->d.resize((size_t)X * Y); for (int y = 0; y < Y; y++) for (int x = 0; x < X; x++) { t->d[(size_t)y * X + x] = img[(size_t)y * W + x]; img[(size_t)y * W + x] = g[(size_t)y * X + x]; } tf = a; base = b; return t;
+    tf = base = Transf{0, 0, k, 1, 1}; f(); Tp t = make_shared<Tex>(); t->w = X; t->h = Y; t->d.resize((size_t)X * Y); for (int y = 0; y < Y; y++) for (int x = 0; x < X; x++) { C q = img[(size_t)y * W + x]; if (q.a > 1e-4f) { q.r /= q.a; q.g /= q.a; q.b /= q.a; } t->d[(size_t)y * X + x] = q; img[(size_t)y * W + x] = g[(size_t)y * X + x]; } tf = a; base = b; return t;
 }
 
 // ---------- materiais e lista da cena ----------
 enum Padrao { LISO, MADEIRA, REBOCO, TERRA, TELHA, PANO, PEDRA, AGUA, GRAMA, FARINHA3, LADRILHO, TIJOLO, AZULEJO };
-struct Mat { C cor = hex(0xffffff); int padrao = LISO; float brilho = .15f, luz = 0, rim = .25f, esc = 1; Tp tex; bool frente = false, traco = true; float fx = 1, fy = 1; Tp tex2; };  // frente: textura projetada de frente (rosto), em -fx..fx, -fy..fy da malha; luz: brilha sozinho
-struct Item { Mp m; M mt; Mat k; int grupo; bool sombra = true, visivel = true; };
+struct Mat { C cor = hex(0xffffff); int padrao = LISO; float brilho = .15f, luz = 0, rim = .25f, esc = 1; Tp tex; bool frente = false, traco = true; float fx = 1, fy = 1; Tp tex2; const Foto* foto = nullptr; float tam = 1, relevo = 1, tinge = 1, rep = 1, dens = 1, sujo = 0; bool porUv = false, folha = false, metal = false; };  // frente: textura projetada de frente (rosto), em -fx..fx, -fy..fy da malha; luz: brilha sozinho
+struct Item { Mp m; M mt; Mat k; int grupo; bool sombra = true, visivel = true, ator = false; };
 struct Luz { V p; C c; float raio; };
 struct Vidro { Mp m; M mt; function<C(double, double)> f; bool soma = true; };  // feixe de luz, fumaca: sem traco nem sombra
 struct Cam3 { V pos{0, 1.5f, 5}, alvo{0, 1.2f, 0}; double fov = 40, roll = 0, foco = 0, abre = 0; P borra{0, 0}; };  // foco 0 = no alvo; borra: rastro em px de 1080
 struct Mundo {
-    vector<Item> it; vector<Luz> luz; vector<Vidro> vd; int grupo = 0, prox = 1; V sol{-.4f, .8f, .45f}; C solC = hex(0xFFE9CC), ceu = hex(0xA6A2CC), chao = hex(0x7A5E74), nevoa = hex(0xBFD0D8, 0); float solF = .98f, ambF = .86f, fora = 1, enche = .16f, nevoa0 = 10, nevoa1 = 60, traco = 1; V somC; float somR = 5; function<C(V)> fundo; double bloom = .22;
+    vector<Item> it; vector<Luz> luz; vector<Vidro> vd; int grupo = 0, prox = 1; bool ator = false; double t = 0, ceuG = 0; float ceuF = 1, fundoF = 1, solK = 4, solR = .02f, ambK = .5f, luzK = 3, emiK = 2, tetoL = 6, nevoaK = 1, expo = .3f, feixeK = 1; V sol{-.4f, .8f, .45f}; C solC = hex(0xFFE9CC), ceu = hex(0xA6A2CC), chao = hex(0x7A5E74), nevoa = hex(0xBFD0D8, 0); float solF = .98f, ambF = .86f, fora = 1, enche = .16f, nevoa0 = 10, nevoa1 = 60, traco = 1; V somC; float somR = 5; function<C(V)> fundo; double bloom = .10;
     int abre() { return grupo = prox++; }
-    void poe(const Mp& m, const M& t, const Mat& k, bool s = true) { it.push_back({m, t, k, grupo, s}); }
+    void poe(const Mp& m, const M& t, const Mat& k, bool s = true) { it.push_back({m, t, k, grupo, s, true, ator}); }
 };
 inline Mundo mu;
+struct Atua { bool a = mu.ator; Atua() { mu.ator = true; } ~Atua() { mu.ator = a; } };  // so personagem ganha contorno
 struct Grupo { int a; Grupo() : a(mu.grupo) { mu.abre(); } ~Grupo() { mu.grupo = a; } };  // tudo que entra num Grupo ganha um contorno so
 inline void poe(const Mp& m, const M& t, const Mat& k, bool s = true) { mu.poe(m, t, k, s); }
 inline void soSombra(const Mp& m, const M& t) { mu.poe(m, t, {}); mu.it.back().visivel = false; }
 
 inline C vezes(C a, double k) { return {(float)(a.r * k), (float)(a.g * k), (float)(a.b * k), a.a}; }
-inline C pinta3(const Mat& k, V l, V n, float u, float v) {
-    C c = k.cor; const double e = k.esc; const V a{fabsf(n.x), fabsf(n.y), fabsf(n.z)}; double s, t; if (a.y > a.x && a.y > a.z) { s = l.x; t = l.z; } else if (a.x > a.z) { s = l.z; t = l.y; } else { s = l.x; t = l.y; } s *= e; t *= e; const C esc{.17f, .08f, .14f, 1};
-    switch (k.padrao) {
-        case MADEIRA: { const bool dt = k.esc < 0; if (dt) swap(s, t); s = fabs(s) < 1e6 ? s : 0; const double g = noise(s * 1.6 + 5, t * 26, 3) * .6 + noise(s * 5, t * 70, 4) * .4; c = mix(c, vezes(c, .62), sm(.35, .85, g) * .75); break; }
-        case REBOCO: c = mix(c, vezes(c, .80), .55 * fbm(s * 1.3 + 9, t * 1.3, 5) + .10 * noise(s * 14, t * 14, 6)); break;
-        case TERRA: { const double g = fbm(s * 2.2 + 3, t * 2.2, 7), h = noise(s * 21, t * 21, 8); c = mix(mix(c, vezes(c, .66), g * .8), vezes(c, 1.15), h > .84 ? .5 : 0); break; }
-        case TELHA: { const double f = fabs(s * 5 - floor(s * 5) - .5) * 2, g = t * 3 - floor(t * 3); c = mix(c, vezes(c, .55), sm(.5, 1, f) * .8 + sm(.82, 1, g) * .5); c = mix(c, vezes(c, .8), hsh((int)floor(s * 5), (int)floor(t * 3), 4) * .6); break; }
-        case PANO: { const double g = noise(s * 60, t * 60, 2); c = mix(c, vezes(c, .86), .5 * g + .4 * fbm(s * 5, t * 5, 3)); break; }
-        case PEDRA: case TIJOLO: { const double A = k.padrao == PEDRA ? .30 : .16, L = k.padrao == PEDRA ? .62 : .34; const int j = (int)floor(t / A); const double q = s / L + (j & 1) * .5; const double fx = q - floor(q), fy = t / A - j; const double b = min({fx * L, (1 - fx) * L, fy * A, (1 - fy) * A}); c = mix(vezes(c, .84 + .2 * hsh((int)floor(q), j, 3)), vezes(c, .5), 1 - sm(.006, .022, b)); c = mix(c, vezes(c, .8), .5 * fbm(s * 6, t * 6, 2)); break; }
-        case LADRILHO: { const double A = .42; const int i = (int)floor(s / A), j = (int)floor(t / A); const double fx = s / A - i, fy = t / A - j, b = min({fx, 1 - fx, fy, 1 - fy}) * A; c = mix(vezes(c, .82 + .24 * hsh(i, j, 6)), vezes(c, .45), 1 - sm(.004, .016, b)); c = mix(c, vezes(c, .8), .5 * fbm(s * 4, t * 4, 2)); break; }
-        case AGUA: { const double g = noise(s * 1.2, t * 5, 3); c = mix(c, hex(0xE8FBF4), sm(.72, .86, g) * .7); break; }
-        case GRAMA: { const double g = fbm(s * 1.4, t * 1.4, 3), h = noise(s * 16, t * 16, 5); c = mix(mix(c, vezes(c, .62), g), hex(0xC9C468), h > .8 ? .22 : 0); break; }
-        case AZULEJO: if (k.tex2) { const double A = .56; const C q = k.tex2->em(s / A - floor(s / A), t / A - floor(t / A)); const double b = min({s / .28 - floor(s / .28), t / .28 - floor(t / .28)}); c = b < .04 ? vezes(q, .72) : q; } break;
-        case FARINHA3: c = mix(c, hex(0xB58A48), noise(s * 90, t * 90, 5) > .72 ? .45 : 0); break;
-    }
-    if (k.tex) { C q; if (k.frente) q = l.z > 0 ? k.tex->em(.5 + .5 * l.x / k.fx, .5 - .5 * l.y / k.fy) : C{0, 0, 0, 0}; else q = k.tex->em(u, v); c = mix(c, C{q.r, q.g, q.b, 1}, q.a); }
-    c.a = 1; return c;
-}
 
 // ---------- desenho ----------
 struct Tri { V p[3], n[3], l[3]; float uv[3][2]; int it; V ln[3]; };
@@ -147,43 +131,4 @@ inline void projeta(Tela& t, const Vista& c, const V* p, int id, const function<
 }
 inline void borraCaixa(vector<C>& a, int w, int h, int r) { vector<C> t(max(w, h)); for (int k = 0; k < 2; k++) { for (int y = 0; y < h; y++) { C* q = &a[(size_t)y * w]; C s{0, 0, 0, 0}; auto ad = [&](const C& c, float m) { s.r += c.r * m; s.g += c.g * m; s.b += c.b * m; s.a += c.a * m; }; for (int x = -r; x < w; x++) { if (x + r < w) ad(q[x + r], 1); if (x - r - 1 >= 0) ad(q[x - r - 1], -1); if (x >= 0) t[x] = {s.r / (2 * r + 1), s.g / (2 * r + 1), s.b / (2 * r + 1), s.a / (2 * r + 1)}; } copy(t.begin(), t.begin() + w, q); }
         for (int x = 0; x < w; x++) { C s{0, 0, 0, 0}; auto ad = [&](const C& c, float m) { s.r += c.r * m; s.g += c.g * m; s.b += c.b * m; s.a += c.a * m; }; for (int y = -r; y < h; y++) { if (y + r < h) ad(a[(size_t)(y + r) * w + x], 1); if (y - r - 1 >= 0) ad(a[(size_t)(y - r - 1) * w + x], -1); if (y >= 0) t[y] = {s.r / (2 * r + 1), s.g / (2 * r + 1), s.b / (2 * r + 1), s.a / (2 * r + 1)}; } for (int y = 0; y < h; y++) a[(size_t)y * w + x] = t[y]; } } }
-
-// pinta o mundo 'mu' em img
-inline void revela(const Cam3& cam) {
-    const Vista c = vista(cam); static vector<Tri> tr; tr.clear(); static Tela g, s; g.ini(W, H); const int NS = TELA_L < 1080 ? 1536 : 3072; s.ini(NS, NS);
-    for (size_t q = 0; q < mu.it.size(); q++) { const Item& it = mu.it[q]; const Malha& m = *it.m; vector<V> P(m.p.size()), N(m.p.size()); for (size_t i = 0; i < P.size(); i++) { P[i] = pt(it.mt, m.p[i]); N[i] = nor(it.mt, m.n[i]); } for (size_t i = 0; i < m.t.size(); i += 3) { Tri t; for (int k = 0; k < 3; k++) { const int j = m.t[i + k]; t.p[k] = P[j]; t.n[k] = N[j]; t.l[k] = m.p[j]; t.ln[k] = m.n[j]; t.uv[k][0] = m.uv[j][0]; t.uv[k][1] = m.uv[j][1]; } t.it = (int)q; tr.push_back(t); } }
-    for (size_t i = 0; i < tr.size(); i++) if (mu.it[tr[i].it].visivel) projeta(g, c, tr[i].p, (int)i);
-    // sol
-    const V L = uni(mu.sol), sr = uni(cruz(L, fabs(L.y) > .98 ? V{0, 0, 1} : V{0, 1, 0})), su = cruz(sr, L); const double sk = NS / 2. / mu.somR; auto noSol = [&](V p) { const V d = p - mu.somC; return VP{NS / 2. + dot(d, sr) * sk, NS / 2. - dot(d, su) * sk, -dot(d, L), 0, 0}; };
-    for (size_t i = 0; i < tr.size(); i++) if (mu.it[tr[i].it].sombra) risca(s, noSol(tr[i].p[0]), noSol(tr[i].p[1]), noSol(tr[i].p[2]), (int)i, false);
-    // cor de cada ponto
-    static vector<V> po; po.assign((size_t)W * H, {}); static vector<V> no; no.assign((size_t)W * H, {}); const double foco = cam.foco > 0 ? cam.foco : len(cam.alvo - cam.pos);
-    for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { const size_t i = (size_t)y * W + x; const V rd = uni(c.f + c.r * ((x + .5 - c.cx) / c.k) + c.u * ((c.cy - y - .5) / c.k)); if (g.id[i] < 0) { img[i] = mu.fundo ? mu.fundo(rd) : hex(0x1A1420); continue; }
-        const Tri& t = tr[g.id[i]]; const Item& it = mu.it[t.it]; const float a = g.b[i][0], b = g.b[i][1], w = 1 - a - b; auto me = [&](const V* q) { return q[0] * w + q[1] * a + q[2] * b; }; const V p = me(t.p); V n = uni(me(t.n)); const V lo = me(t.l), ln = me(t.ln); if (dot(n, rd) > 0) n = -n; po[i] = p; no[i] = n;
-        const C al = pinta3(it.k, lo, ln, t.uv[0][0] * w + t.uv[1][0] * a + t.uv[2][0] * b, t.uv[0][1] * w + t.uv[1][1] * a + t.uv[2][1] * b); if (it.k.luz > .99f) { img[i] = {al.r * it.k.luz, al.g * it.k.luz, al.b * it.k.luz, 1}; continue; }
-        const float nl = dot(n, L); float lz = 0; if (nl > -.1f) { const VP q = noSol(p + n * (float)(mu.somR * .0035)); if (q.x < 2 || q.y < 2 || q.x > NS - 3 || q.y > NS - 3) lz = mu.fora; else { const float bias = (float)(mu.somR * .0022); float so = 0; const double rot = hsh(x & 3, y & 3, 5) * 6.28, cr = cos(rot), srr = sin(rot); for (int k = 0; k < 9; k++) { const double rr = sqrt((k + .5) / 9) * NS / 520., an = k * 2.4; const double ox = cos(an) * rr, oy = sin(an) * rr; const int X = (int)(q.x + ox * cr - oy * srr), Y = (int)(q.y + ox * srr + oy * cr); so += s.z[(size_t)clamp(Y, 0, NS - 1) * NS + clamp(X, 0, NS - 1)] > q.z - bias; } lz = so / 9; } }
-        const float d = (float)(.72 * sm(-.02, .30, nl) + .28 * sm(.25, .85, nl)) * lz * mu.solF, am = mu.ambF * (.62f + .38f * n.y); const C ab = mix(mu.chao, mu.ceu, .5 + .5 * n.y); float R = ab.r * am + mu.solC.r * d, G = ab.g * am + mu.solC.g * d, Bz = ab.b * am + mu.solC.b * d;
-        { const float k = mu.enche * (float)sm(.0, .9, -dot(n, rd)); R += k; G += k * .96f; Bz += k * .95f; }
-        for (auto& u : mu.luz) { const V q = u.p - p; const float di = len(q), at = (float)pow(max(0.f, 1 - di / u.raio), 1.6); if (at <= 0) continue; const float k = (float)sm(-.15, .55, dot(n, q) / di) * at * u.c.a; R += u.c.r * k; G += u.c.g * k; Bz += u.c.b * k; }
-        const V hv = uni(L - rd); const float sp = it.k.brilho * (float)sm(.90, .985, dot(n, hv)) * (.35f + .65f * lz), ri = it.k.rim * powf(1 - min(1.f, fabsf(dot(n, rd))), 3) * (.35f + .65f * max(0.f, n.y + .3f)); C o{al.r * R + sp + ri * .9f * mu.solC.r, al.g * G + sp + ri * .9f * mu.solC.g, al.b * Bz + sp + ri * .9f * mu.solC.b, 1}; if (it.k.luz > 0) o = {o.r + al.r * it.k.luz, o.g + al.g * it.k.luz, o.b + al.b * it.k.luz, 1};
-        if (mu.nevoa.a > 0) { const float k = mu.nevoa.a * (float)sm(mu.nevoa0, mu.nevoa1, g.z[i]); o.r += (mu.nevoa.r - o.r) * k; o.g += (mu.nevoa.g - o.g) * k; o.b += (mu.nevoa.b - o.b) * k; } img[i] = o; }
-    // cantos escuros (oclusao), em 1/3 do tamanho
-    { const int e = 3, aw = W / e, ah = H / e; vector<C> ao((size_t)aw * ah); const float R = (float)(foco * .055); for (int y = 0; y < ah; y++) for (int x = 0; x < aw; x++) { const int X = x * e + 1, Y = y * e + 1; const size_t i = (size_t)Y * W + X; C& o = ao[(size_t)y * aw + x]; o = {1, 0, 0, 0}; if (g.id[i] < 0) continue; const float z = g.z[i], pr = (float)min(90. * SS, R * c.k / z); float s0 = 0; const double rot = hsh(x & 3, y & 3, 9) * 6.28; for (int k = 0; k < 12; k++) { const double an = rot + k * 2.399, rr = pr * sqrt((k + .5) / 12); const int xx = (int)(X + cos(an) * rr), yy = (int)(Y + sin(an) * rr); if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const size_t j = (size_t)yy * W + xx; if (g.id[j] < 0) continue; const V d = po[j] - po[i]; const float dl = len(d); if (dl < 1e-6f || dl > R * 1.6f) continue; s0 += max(0.f, dot(no[i], d) / dl - .12f) * (1 - dl / (R * 1.6f)); } o.r = max(.35f, 1 - s0 / 12 * 2.1f); }
-      borraCaixa(ao, aw, ah, 2); for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { const size_t i = (size_t)y * W + x; if (g.id[i] < 0 || mu.it[tr[g.id[i]].it].k.luz > .99f) continue; const float k = ao[(size_t)min(ah - 1, y / e) * aw + min(aw - 1, x / e)].r; C& o = img[i]; o.r *= k; o.g *= .06f + .94f * k; o.b *= .10f + .90f * k; } }
-    // traco de tinta: nasce fora da silhueta de quem esta na frente, mais fino longe
-    { static vector<float> tz; tz.assign((size_t)W * H, 0); const double bpx = 4.6 * mu.traco * SS * TELA_L / 1080.; float cs[12], sn[12]; for (int k = 0; k < 12; k++) { cs[k] = (float)cos(k * PI / 6); sn[k] = (float)sin(k * PI / 6); }
-      for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { const size_t i = (size_t)y * W + x; const float z = g.z[i]; const int gi = g.id[i] < 0 ? -1 : mu.it[tr[g.id[i]].it].grupo; float ma = 0; for (int an = 0; an < 3; an++) { const float r = (float)(bpx * 1.35 * (an + 1) / 3); for (int k = 0; k < 12; k++) { const int X = x + (int)lroundf(cs[k] * r), Y = y + (int)lroundf(sn[k] * r); if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const size_t j = (size_t)Y * W + X; if (g.id[j] < 0 || g.z[j] >= z) continue; const Item& q = mu.it[tr[g.id[j]].it]; if (!q.k.traco) continue; const float zj = g.z[j]; const bool outro = q.grupo != gi; if (outro ? (z - zj < zj * .004f) : (z - zj < zj * .035f)) continue; const float lim = (float)(bpx * clamp(foco / zj, .30, 1.35)) * (outro ? 1 : .6f); ma = max(ma, clamp(lim - r + 1.2f, 0.f, 1.f)); } } tz[i] = ma; }
-      for (size_t i = 0; i < tz.size(); i++) if (tz[i] > 0) { C& o = img[i]; const float k = tz[i] * .93f; o.r += (.115f - o.r) * k; o.g += (.065f - o.g) * k; o.b += (.095f - o.b) * k; } }
-    // feixes, fumaca, brilhos
-    for (auto& v : mu.vd) { const Malha& m = *v.m; for (size_t i = 0; i < m.t.size(); i += 3) { V p[3]; const array<float, 2>* q[3]; for (int k = 0; k < 3; k++) { p[k] = pt(v.mt, m.p[m.t[i + k]]); q[k] = &m.uv[m.t[i + k]]; } const function<void(int, int, float, double, double)> f = [&](int x, int y, float z, double a, double b) { const double w = 1 - a - b; C k = v.f((*q[0])[0] * w + (*q[1])[0] * a + (*q[2])[0] * b, (*q[0])[1] * w + (*q[1])[1] * a + (*q[2])[1] * b); const size_t j = (size_t)y * W + x; k.a *= (float)clamp((g.z[j] - z) / (foco * .03), 0., 1.); C& o = img[j]; if (v.soma) { o.r += k.r * k.a; o.g += k.g * k.a; o.b += k.b * k.a; } else { o.r += (k.r - o.r) * k.a; o.g += (k.g - o.g) * k.a; o.b += (k.b - o.b) * k.a; } }; projeta(g, c, p, 0, &f); } }
-    // foco: longe e perto demais desfocam
-    const int hw = W / 2, hh = H / 2; if (cam.abre > 0) { static vector<C> q; q.resize((size_t)hw * hh); vector<float> co((size_t)hw * hh); const double mx = 15. * TELA_L / 1080; for (int y = 0; y < hh; y++) for (int x = 0; x < hw; x++) { C o{0, 0, 0, 0}; float z = FLT_MAX; for (int j = 0; j < 4; j++) { const size_t i = (size_t)(y * 2 + j / 2) * W + x * 2 + j % 2; const C& k = img[i]; o.r += k.r / 4; o.g += k.g / 4; o.b += k.b / 4; z = min(z, g.z[i]); } q[(size_t)y * hw + x] = o; const double d = z > 1e6 ? 1 : fabs(z - foco) / z; co[(size_t)y * hw + x] = (float)min(mx, max(0., d - .10) * cam.abre * TELA_L / 1080 * 20); }
-        for (int y = 0; y < hh; y++) for (int x = 0; x < hw; x++) { const size_t i = (size_t)y * hw + x; const float r0 = co[i]; C o = q[i]; float so = 1; const double rot = hsh(x & 3, y & 3, 2) * 6.28; for (int k = 0; k < 22; k++) { const double rr = mx * sqrt((k + .5) / 22), an = rot + k * 2.399; const int X = (int)(x + cos(an) * rr), Y = (int)(y + sin(an) * rr); if (X < 0 || Y < 0 || X >= hw || Y >= hh) continue; const size_t j = (size_t)Y * hw + X; const float cj = min(co[j], g.z[(size_t)Y * 2 * W + X * 2] > g.z[(size_t)y * 2 * W + x * 2] ? r0 : 1e9f); if (cj + .7f < rr) continue; o.r += q[j].r; o.g += q[j].g; o.b += q[j].b; so++; } o = {o.r / so, o.g / so, o.b / so, 1}; const float m = max(clamp(r0 / 1.6f, 0.f, 1.f), so > 9 ? 1.f : so / 14); if (m > .02f) for (int j = 0; j < 4; j++) { C& d = img[(size_t)(y * 2 + j / 2) * W + x * 2 + j % 2]; d.r += (o.r - d.r) * m; d.g += (o.g - d.g) * m; d.b += (o.b - d.b) * m; } } }
-    // brilho das luzes
-    { const int e = 8, bw = W / e, bh = H / e; vector<C> q((size_t)bw * bh); for (int y = 0; y < bh; y++) for (int x = 0; x < bw; x++) { C o{0, 0, 0, 0}; for (int j = 0; j < 4; j++) { const C& k = img[(size_t)(y * e + 2 + j / 2 * 4) * W + x * e + 2 + j % 2 * 4]; const float l = max({k.r, k.g, k.b}), f = max(0.f, l - .86f) / max(l, .01f); o.r += min(3.f, k.r) * f / 4; o.g += min(3.f, k.g) * f / 4; o.b += min(3.f, k.b) * f / 4; } q[(size_t)y * bw + x] = o; } borraCaixa(q, bw, bh, max(2, bw / 26)); for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { const double fx = clamp(x / (double)e - .5, 0., bw - 1.001), fy = clamp(y / (double)e - .5, 0., bh - 1.001); const int X = (int)fx, Y = (int)fy; const float a = (float)(fx - X), b = (float)(fy - Y); const C &k0 = q[(size_t)Y * bw + X], &k1 = q[(size_t)Y * bw + min(bw - 1, X + 1)], &k2 = q[(size_t)min(bh - 1, Y + 1) * bw + X], &k3 = q[(size_t)min(bh - 1, Y + 1) * bw + min(bw - 1, X + 1)]; const float m = (float)mu.bloom * 4; C& o = img[(size_t)y * W + x]; o.r += m * ((k0.r * (1 - a) + k1.r * a) * (1 - b) + (k2.r * (1 - a) + k3.r * a) * b); o.g += m * ((k0.g * (1 - a) + k1.g * a) * (1 - b) + (k2.g * (1 - a) + k3.g * a) * b); o.b += m * ((k0.b * (1 - a) + k1.b * a) * (1 - b) + (k2.b * (1 - a) + k3.b * a) * b); } }
-    // rastro do movimento rapido de camera
-    if (hypot(cam.borra.x, cam.borra.y) > 3) { const vector<C> a = img; const double bx = cam.borra.x * SS * TELA_L / 1080., by = cam.borra.y * SS * TELA_L / 1080.; const int n = 24; for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { C o{0, 0, 0, 1}; for (int k = 0; k < n; k++) { const double u = (k + hsh(x & 3, y & 3)) / n - .5; const int X = clamp((int)(x + bx * u), 0, W - 1), Y = clamp((int)(y + by * u), 0, H - 1); const C& q = a[(size_t)Y * W + X]; o.r += q.r / n; o.g += q.g / n; o.b += q.b / n; } img[(size_t)y * W + x] = o; } }
-    // curva final: segura o claro, cantos escuros
-    for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { C& o = img[(size_t)y * W + x]; const double u = (x - W / 2.) / (W / 2.), v = (y - c.cy) / (H / 2.); const float k = 1 - (float)(sm(.65, 1.5, sqrt(u * u * .8 + v * v)) * .40); auto f = [&](float q) { q = max(0.f, q * k); return q < .7f ? q : .7f + .3f * (1 - expf(-(q - .7f) / .3f)); }; const float l = .3f * o.r + .59f * o.g + .11f * o.b, sa = 1.13f; o = {f(l + (o.r - l) * sa), f(l + (o.g - l) * sa), f(l + (o.b - l) * sa), 1}; }
-}
 }  // namespace m3

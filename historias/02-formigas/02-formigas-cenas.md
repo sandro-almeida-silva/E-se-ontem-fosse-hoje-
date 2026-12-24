@@ -26,9 +26,11 @@ Roteiro: [02-formigas-roteiro.txt](02-formigas-roteiro.txt). Tempos: [02-formiga
 
 ## Regras para todas as cenas
 
-- Cenário em metros, com luz do sol e sombra projetada. Nenhuma cena repete a posição de câmera da anterior.
+- Cenário realista e sem contorno: luz calculada por raios (sol, céu, velas, rebatida e reflexo), texturas fotografadas, telha por telha, vegetação e objetos escaneados. Materiais do Poly Haven (domínio público, CC0), baixados por `codigo3d/materiais.sh`; não ficam no repositório.
+- Personagens em desenho: cabeça de bola, corpo curto, braços e pernas palito, contorno e traços do rosto finos. Só eles têm contorno.
+- Cenário em metros. Nenhuma cena repete a posição de câmera da anterior.
 - Gente com 1,6 a 1,8 m. Formigas com 4 a 6 cm junto de gente (a saúva de verdade tem até 1,5 cm; foi aumentada só para ser vista) e até 8 cm perto do formigueiro.
-- Braço sem emenda no cotovelo. Mão com cinco dedos e polegar calculado pelo lado da mão.
+- Mão com cinco dedos e polegar calculado pelo lado da mão.
 - Rostos e placas acima da faixa da legenda.
 
 ## O que é inventado

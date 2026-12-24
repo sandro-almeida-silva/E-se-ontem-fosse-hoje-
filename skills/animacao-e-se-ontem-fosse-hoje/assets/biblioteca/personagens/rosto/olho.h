@@ -12,7 +12,7 @@ struct Olho {
     double pupila = 1;    // tamanho da pupila
     double ox = 0, oy = 0;  // direcao do olhar (-1 a 1)
 };
-struct EstiloOlho { double rx, ry, prx, pry; bool contorno; };  // contorno: olho branco com traco em volta
+struct EstiloOlho { double rx, ry, prx, pry; bool contorno; double fio = 1; };  // contorno: olho branco com traco em volta; fio: grossura desse traco
 
 // lado: -1 = olho da esquerda da imagem, +1 = da direita
 inline void olho(P c, EstiloOlho s, const Olho& o, double lado) {
@@ -24,10 +24,10 @@ inline void olho(P c, EstiloOlho s, const Olho& o, double lado) {
         double m = s.ry * o.arco * (.3 - .8 * (1 - u * u));
         up.push_back({c.x + u * rx, c.y + a + (m - a) * f}); lo.push_back({c.x + u * rx, c.y + b + (m - b) * f}); mid.push_back({c.x + u * rx, c.y + m});
     }
-    auto ponta = [](double t) { return 12 * (.5 + .5 * fino(t)); };
+    auto ponta = [&](double t) { return 12 * s.fio * (.5 + .5 * fino(t)); };
     if (f > .88) { paint(strokeM({mid}, ponta), cor(TINTA)); return; }
     Path p{up}; p[0].insert(p[0].end(), lo.rbegin(), lo.rend()); Mask m = fillM(p);
-    if (s.contorno) paint(strokeM(p, 17 * (traco < 1 ? .5 + .5 * traco : 1), true), cor(TINTA));
+    if (s.contorno) paint(strokeM(p, 17 * s.fio * (traco < 1 ? .5 + .5 * traco : 1), true), cor(TINTA));
     paint(m, cor(hex(0xFFFAF0, s.contorno ? 1.f : (float)clamp(.25 + (ab - 1) * 2.4, 0., .95))));
     const double t = clamp(o.pupila, .2, 1.6), px = c.x + o.ox * s.rx * .5, py = c.y + o.oy * s.ry * .5;
     paint(cut(fillM(elip(px, py, s.prx * t, s.pry * t)), m), cor(TINTA));
