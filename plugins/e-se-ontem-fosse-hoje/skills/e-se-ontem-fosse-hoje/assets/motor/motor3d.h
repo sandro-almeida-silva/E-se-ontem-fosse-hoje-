@@ -92,14 +92,14 @@ inline Tp pinta(double w, double h, const function<void()>& f, double k = 1) {  
 }
 
 // ---------- materiais e lista da cena ----------
-enum Padrao { LISO, MADEIRA, REBOCO, TERRA, TELHA, PANO, PEDRA, AGUA, GRAMA, FARINHA3, LADRILHO, TIJOLO, AZULEJO };
+enum Padrao { LISO, MADEIRA, REBOCO, TERRA, TELHA, PANO, PEDRA, AGUA, GRAMA, FARINHA3, LADRILHO, TIJOLO, AZULEJO, MAR };
 struct Mat { C cor = hex(0xffffff); int padrao = LISO; float brilho = .15f, luz = 0, rim = .25f, esc = 1; Tp tex; bool frente = false, traco = true; float fx = 1, fy = 1; Tp tex2; const Foto* foto = nullptr; float tam = 1, relevo = 1, tinge = 1, rep = 1, dens = 1, sujo = 0; bool porUv = false, folha = false, metal = false; };  // frente: textura projetada de frente (rosto), em -fx..fx, -fy..fy da malha; luz: brilha sozinho
 struct Item { Mp m; M mt; Mat k; int grupo; bool sombra = true, visivel = true, ator = false; };
 struct Luz { V p; C c; float raio; };
 struct Vidro { Mp m; M mt; function<C(double, double)> f; bool soma = true; };  // feixe de luz, fumaca: sem traco nem sombra
 struct Cam3 { V pos{0, 1.5f, 5}, alvo{0, 1.2f, 0}; double fov = 40, roll = 0, foco = 0, abre = 0; P borra{0, 0}; V vp{0, 0, 0}, va{0, 0, 0}; double vf = 0; };  // foco 0 = no alvo; borra: rastro em px de 1080; vp, va, vf: quanto a camera anda com o obturador aberto
 struct Mundo {
-    vector<Item> it; vector<Luz> luz; vector<Vidro> vd; int grupo = 0, prox = 1; bool ator = false; double t = 0, ceuG = 0; float ceuF = 1, fundoF = 1, solK = 4, solR = .02f, ambK = .5f, luzK = 3, emiK = 2, tetoL = 6, nevoaK = 1, expo = .3f, feixeK = 1; V sol{-.4f, .8f, .45f}; C solC = hex(0xFFE9CC), ceu = hex(0xA6A2CC), chao = hex(0x7A5E74), nevoa = hex(0xBFD0D8, 0); float solF = .98f, ambF = .86f, fora = 1, enche = .16f, nevoa0 = 10, nevoa1 = 60, traco = 1; V somC; float somR = 5; function<C(V)> fundo; double bloom = .10; float ar = .010f, arLonge = 30, poeira = 0, grao = .020f, pelicula = 1, vulto = 0, desfoca = 0, clarao = 0;  // ar: poeira que mostra a luz; poeira: graos soltos no feixe; vulto, desfoca, clarao: passagens
+    vector<Item> it; vector<Luz> luz; vector<Vidro> vd; int grupo = 0, prox = 1; bool ator = false; double t = 0, ceuG = 0; float ceuF = 1, fundoF = 1, solK = 4, solR = .02f, ambK = .5f, luzK = 3, emiK = 2, tetoL = 6, nevoaK = 1, expo = .3f, feixeK = 1; V sol{-.4f, .8f, .45f}; C solC = hex(0xFFE9CC), ceu = hex(0xA6A2CC), chao = hex(0x7A5E74), nevoa = hex(0xBFD0D8, 0); float solF = .98f, ambF = .86f, fora = 1, enche = .16f, nevoa0 = 10, nevoa1 = 60, traco = 1; V somC; float somR = 5; function<C(V)> fundo; double bloom = .10; float ar = .010f, arLonge = 30, poeira = 0, grao = .020f, pelicula = 1, vulto = 0, desfoca = 0, clarao = 0, caustica = 0; V ceuT{1, 1, 1};  // ceuT: cor do ceu na hora do dia; caustica: luz de fundo do mar (0 a 1); ar: poeira que mostra a luz; poeira: graos soltos no feixe; vulto, desfoca, clarao: passagens
     int abre() { return grupo = prox++; }
     void poe(const Mp& m, const M& t, const Mat& k, bool s = true) { it.push_back({m, t, k, grupo, s, true, ator}); }
 };
