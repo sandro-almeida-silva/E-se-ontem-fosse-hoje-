@@ -27,7 +27,8 @@ Roteiro: [02-formigas-roteiro.txt](02-formigas-roteiro.txt). Tempos: [02-formiga
 ## Regras para todas as cenas
 
 - Cenário realista e sem contorno: luz calculada por raios (sol, céu, velas, rebatida e reflexo), texturas fotografadas, telha por telha, vegetação e objetos escaneados. Materiais do Poly Haven (domínio público, CC0), baixados por `codigo3d/materiais.sh`; não ficam no repositório.
-- Personagens em desenho: cabeça de bola, corpo curto, braços e pernas palito, contorno e traços do rosto finos. Só eles têm contorno.
+- Personagens em desenho: cabeça de bola maior que o corpo, corpo de cápsula magra que acaba acima do joelho, braços e pernas de palito à vista (3 cm de grossura), manga curta e justa. Boca de linha fina, sem lábio; nariz e orelhas pequenos, da cor da pele. Só eles têm contorno.
+- Detalhes de época (1713), em `codigo3d/detalhes3d.h`: azulejo de tapete azul e amarelo, damasco com franja, tinteiro com pena, lacre, ampulheta, quadros de moldura entalhada, gradil torneado, reboco caído com pedra à mostra, cantaria, gelosias, calçamento, poço, carro de boi, galinhas, réstias de cebola, peneira e pilão. Hoje: azulejo de fachada, pastas, carimbo, senha, fiação e poste.
 - Cenário em metros. Nenhuma cena repete a posição de câmera da anterior.
 - Gente com 1,6 a 1,8 m. Formigas com 4 a 6 cm junto de gente (a saúva de verdade tem até 1,5 cm; foi aumentada só para ser vista) e até 8 cm perto do formigueiro.
 - Mão com cinco dedos e polegar calculado pelo lado da mão.

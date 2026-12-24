@@ -65,7 +65,7 @@ if __name__=='__main__':
     for t in sorted(glob.glob(S+'/*/1k')):
         n=t.split('/')[-2]
         if glob.glob(t+'/*.gltf'): continue
-        fs=glob.glob(t+'/*.jpg')+glob.glob(t+'/*.png'); dd=acha(fs,'_diff_') or acha(fs,'_col'); no=acha(fs,'_nor_gl_'); ro=acha(fs,'_rough_'); ar=acha(fs,'_arm_')
+        fs=glob.glob(t+'/*.jpg')+glob.glob(t+'/*.png'); dd=acha(fs,'_diff_') or acha(fs,'_albedo_') or acha(fs,'_col'); no=acha(fs,'_nor_gl_'); ro=acha(fs,'_rough_'); ar=acha(fs,'_arm_')
         if dd: J.append((n,dd,no,ro or ar,1))
         else: print('sem cor',n,fs)
     with ProcessPoolExecutor(4) as e: list(e.map(tex,J))
