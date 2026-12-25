@@ -30,16 +30,16 @@ Descubra em que etapa a pessoa está e siga dali. Se ela pedir várias de uma ve
 |---|---|---|---|
 | 1 | História | um caso real por vez, com fonte e o que é dúvida | [roteiro.md](references/roteiro.md) |
 | 2 | Roteiro | texto, número de palavras, fato × dúvida × invenção | [roteiro.md](references/roteiro.md) |
-| 3 | Cenas | tabela com ação, expressão, lugar, câmera e passagem | [roteiro.md](references/roteiro.md), [camera.md](references/camera.md) |
+| 3 | Cenas | tabela com ação, expressão, lugar, tamanho, luz, detalhes reais, câmera e passagem | [roteiro.md](references/roteiro.md), [camera.md](references/camera.md), [trailer.md](references/trailer.md) |
 | 4 | Narração | texto limpo para gravar ou gerar; depois, o segundo de cada palavra | [producao.md](references/producao.md) |
 | 5 | Animação | rascunho com metade do tamanho | [visual.md](references/visual.md), [cinema.md](references/cinema.md), [camera.md](references/camera.md), [motor.md](references/motor.md) |
-| 6 | Crítica | defeitos corrigidos, no máximo duas rodadas | [correcoes.md](references/correcoes.md) |
+| 6 | Crítica | `variedade.py` aprovado e defeitos corrigidos, no máximo duas rodadas | [correcoes.md](references/correcoes.md), [trailer.md](references/trailer.md) |
 | 7 | Final | uma cena por arquivo, vídeo mudo, trilha, efeitos e mixagem | [som.md](references/som.md), [producao.md](references/producao.md) |
 | 8 | Postagem | título, descrição, legenda do Instagram, hashtags e prompt da thumbnail | [postagem.md](references/postagem.md) |
 
 Para produzir ou configurar pelo Fluintech, leia [fluintech.md](references/fluintech.md).
 
-## O visual em sete regras
+## O visual em oito regras
 
 Cada uma nasceu de uma reprovação. Os detalhes estão em [visual.md](references/visual.md).
 
@@ -50,6 +50,7 @@ Cada uma nasceu de uma reprovação. Os detalhes estão em [visual.md](reference
 5. **Escala de verdade.** Tudo em metros. Formiga ao lado de gente é pequena; para ela aparecer, a câmera é que se aproxima.
 6. **Câmera de cinema.** De longe, de perto, de cima, rente ao chão, entrando e saindo. Nunca parada de frente, nunca igual à cena anterior.
 7. **Corpo vivo.** Cada pessoa com pose, gesto e expressão próprios. Mão com cinco dedos e polegar do lado certo. Sem junta de boneco.
+8. **Cara de trailer.** Ritmo em ondas, preto de verdade no quadro, tamanhos que se alternam e cinco detalhes reais por cena. Nenhum vídeo repete o anterior. Leia [trailer.md](references/trailer.md).
 
 ## Regras que valem sempre
 

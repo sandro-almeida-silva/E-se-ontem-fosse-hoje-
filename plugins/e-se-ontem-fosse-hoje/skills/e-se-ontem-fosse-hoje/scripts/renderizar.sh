@@ -1,5 +1,5 @@
 #!/bin/bash
-# renderizar.sh PASTA prova t1 t2 ... | rascunho | final | folha | colide | medir | compila
+# renderizar.sh PASTA prova t1 t2 ... | rascunho | final | folha | colide | medir | camera | compila
 #   PASTA: pasta da historia, com historia.cpp e tempos.h (criada por nova_historia.py)
 #   FORMATO=9x16 (padrao, historia curta) ou 16x9 (historia longa)      CHEIO=1: provas em tamanho final
 #   TRABALHO: arquivos temporarios e videos     MATERIAIS: pasta dos materiais baixados     QUADROS: quadros por parte (8)
@@ -15,6 +15,7 @@ png() { ffmpeg -nostdin -v error -y -i "$1" "${1%.ppm}.png" && rm "$1"; }; expor
 case $modo in
 compila) echo "$E"; exit;;
 medir) "$E" medir; exit;;
+camera) for ((p=0;p<N;p++)); do "$E" camera $p $N > "$T/camera-$p.txt" & done; wait; for ((p=0;p<N;p++)); do cat "$T/camera-$p.txt"; done | sort -n; exit;;
 prova) rm -rf "$T/prova"; mkdir -p "$T/prova"; printf '%s\n' "$@" | xargs -P $N -I{} bash -c '"$E" quadro "$T/prova/{}.ppm" {} && png "$T/prova/{}.ppm"'; echo "quadros em $T/prova"; exit;;
 colide) for ((p=0;p<N;p++)); do "$E" colide $p $N & done; wait; echo "colisao: conferida (nada acima = camera livre)"; exit;;
 folha) # um quadro a cada $1 (12) em folhas de 24 miniaturas: folha-1.png, folha-2.png...

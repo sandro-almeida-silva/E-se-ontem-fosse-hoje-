@@ -22,7 +22,8 @@ O motor já aplica o básico sozinho. Seu trabalho é dirigir: escolher a hora d
 2. **Claro e escuro no mesmo quadro.** Rosto na luz e fundo na sombra, ou o contrário. Se tudo está visível por igual, falta sombra.
 3. **Hora do dia escolhida.** Manhã: sol baixo e ar frio. Meio-dia: só quando o calor é assunto. Fim de tarde: sol laranja, quase deitado. Noite: vela ou lampião e lua azulada na janela.
 4. **Interior tem entrada de luz.** Janela, porta ou fresta que se vê ou se entende. Depois dela vêm a poeira e o desenho no chão.
-5. **Névoa é tempero.** Se o contraste do fundo some, diminua `mu.ar`. No teste do modelo, .055 numa sala deixou tudo leitoso.
+5. **Preto existe.** Na Lagosta, 47 de 79 cenas saíram sem nenhum preto, e a imagem ficou creme. Baixe `mu.expo`, `mu.ambK` e `mu.enche` até a sombra fechar, e só então acenda o que importa.
+6. **Névoa é tempero.** Se o contraste do fundo some, diminua `mu.ar`. No teste do modelo, .055 numa sala deixou tudo leitoso.
 
 ## Dirigir os objetos
 

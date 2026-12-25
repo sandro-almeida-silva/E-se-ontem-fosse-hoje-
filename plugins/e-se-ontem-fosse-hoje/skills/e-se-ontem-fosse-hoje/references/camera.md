@@ -9,7 +9,8 @@ Veja `assets/referencia/04-camera.jpg`. O que foi reprovado: câmera sempre de f
 3. **Muda de verdade a cada cena**: a distância, a altura ou o lado. De preferência, dois dos três.
 4. **Revela.** Todo movimento mostra algo que não se via no começo.
 5. **Continua.** O começo de uma cena aproveita a direção do fim da anterior.
-6. **Não atravessa nada.** Rode `colide` depois de mexer na câmera ou no cenário.
+6. **Não vive de chegar perto.** Na Lagosta, 58% das cenas só se aproximavam, quase sempre de frente. O limite é 40%, e `variedade.py` mede; veja [trailer.md](trailer.md).
+7. **Não atravessa nada.** Rode `colide` depois de mexer na câmera ou no cenário.
 
 ## Repertório
 

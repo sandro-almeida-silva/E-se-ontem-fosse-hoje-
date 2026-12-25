@@ -41,6 +41,7 @@ Na longa, ponha cada capítulo em um arquivo (`cap01.h`, `cap02.h`...) incluído
 <skill>/scripts/renderizar.sh PASTA folha 12              # um quadro a cada 12, em folhas
 <skill>/scripts/renderizar.sh PASTA colide                # câmera dentro de objeto
 <skill>/scripts/renderizar.sh PASTA rascunho              # metade do tamanho
+python3 <skill>/scripts/variedade.py PASTA [rascunho.mp4] # câmera, lugar, ritmo e luz se repetem?
 ```
 
 Para a longa, ponha `FORMATO=16x9` na frente de cada comando. Faça o rascunho, a crítica e só então o final.
@@ -55,10 +56,16 @@ Para a longa, ponha `FORMATO=16x9` na frente de cada comando. Faça o rascunho, 
 
 Compilado no modo otimizado, usa todos os núcleos, grava cada cena em um arquivo e continua de onde parou. Rode em segundo plano.
 
-**Tempo.** Medido em 4 núcleos, no tribunal cheio: perto de 7 s por quadro em 1920×1080. Uma curta de 39 s leva de uma a duas horas. Cinco minutos de vídeo longo são 7.200 quadros, cerca de 13 horas em 4 núcleos ou 3 a 4 em 16. Diga isso à pessoa antes de começar uma longa e ofereça os caminhos: renderizar por capítulos, usar uma máquina maior ou produzir a longa no Fluintech.
+**Tempo.** Medido em 4 núcleos, no tribunal cheio: perto de 7 s por quadro em 1920×1080. Uma curta de 39 s leva de uma a duas horas. Cinco minutos de vídeo longo são 7.200 quadros, cerca de 13 horas em 4 núcleos ou 3 a 4 em 16. A Guerra da Lagosta (3min39s, 79 cenas, 5.249 quadros) levou de 8 a 9 horas em 4 núcleos. Diga isso à pessoa antes de começar uma longa e ofereça os caminhos: renderizar por capítulos, usar uma máquina maior ou produzir a longa no Fluintech.
+
+**O que atrapalha um render longo:**
+- **Não toque no código durante o render.** Mudou um `.h` ou `.cpp` da história ou do motor, tudo é refeito, inclusive por causa do `som.cpp`. Termine o som antes.
+- **Limite do ambiente.** Na nuvem, uma tarefa em segundo plano pode ser encerrada depois de 2 horas. O mesmo comando continua das partes prontas. Avise a pessoa a cada etapa, com quanto falta.
+- **Memória.** Cena com muitas cópias (uma pilha de 95 lagostas) usou 4 GB por parte. O script refaz de 2 em 2 o que cair. "Error submitting packet" é só consequência da queda.
+- **Conferência no fim.** Compare as mudanças bruscas de `conferir.sh` com os inícios em `q.txt`. `cortes.json` guarda número de palavra, e não segundos.
 
 ## 6. Entregar
 
-Mostre o vídeo com duração, volume medido, o que é inventado e o que não foi conferido. Se passar do limite de envio, faça uma cópia leve com `-crf 23`. Junto, entregue o pacote de [postagem.md](postagem.md).
+Mostre o vídeo com duração, volume medido, o que é inventado e o que não foi conferido. Se passar do limite de envio, faça uma cópia leve (`-crf 21 -maxrate 14M -bufsize 28M`: 1,3 GB viraram 315 MB no mesmo tamanho de tela). Junto, entregue o pacote de [postagem.md](postagem.md).
 
-No repositório do canal, só com a **aprovação explícita** do vídeo final: um commit que marca a história como feita em `historias/ROADMAP.md` e inclui roteiro, narração, cenas, tempos, código, vídeo final e vídeos por cena. A gravação bruta fica de fora.
+No repositório do canal, só com a **aprovação explícita** do vídeo final: um commit que marca a história como feita em `historias/ROADMAP.md` e inclui roteiro, narração, cenas, tempos, código, vídeo final e vídeos por cena. A gravação bruta fica de fora. O GitHub recusa arquivo acima de 100 MB: para a longa, guarde uma cópia em 1920×1080 abaixo disso e avise que o original ficou só com a pessoa. Anote o vídeo em `historias/VARIEDADE.md`.
