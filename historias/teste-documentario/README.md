@@ -40,3 +40,10 @@ Lembrete: Shorts pagam parecido em qualquer nicho. Este teste mede se o público
 ## Roteiros
 
 Os textos finais estão em `roteiros.md`, e as fontes conferidas em `fontes.md`.
+
+## Estado em 27/12/2026
+
+- Produções 33, 36 e 35 no canal 6: roteiro e elenco aprovados, storyboard escrito, criticado e desenhado, esperando a revisão do Sandro na interface.
+- O vocabulário do storyboard não tem arremesso, queda, quebra, gente saindo de cena, caminhão nem água. Essas cenas usam o mais próximo (objeto atravessando, estrelas na cabeça, objeto tremendo com clarão).
+- Brief do canal 6 com as duas linhas: casos absurdos do Brasil e "ontem resolvia melhor".
+- Voz (ensaio), filmagem e publicação são do Sandro.
