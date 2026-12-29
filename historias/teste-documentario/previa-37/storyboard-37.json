@@ -1,0 +1,1308 @@
+{
+ "formato": "historia",
+ "kids": false,
+ "visual": "palito",
+ "epoca": "imperio",
+ "gapS": 0.2,
+ "source": "",
+ "brand": {
+  "name": "E SE ONTEM FOSSE HOJE?",
+  "tag": "O DELEGADO LEVOU PEDRADAS. NÃO"
+ },
+ "title": "O delegado levou pedradas. Não era pedra",
+ "items": [
+  {
+   "id": "s1a",
+   "kind": "voice",
+   "group": "s1",
+   "gap": 0.2,
+   "text": "No relatório, o delegado levou pedradas.",
+   "speaker": "narrador",
+   "nome": "Narrador",
+   "mood": "neutral",
+   "keys": []
+  },
+  {
+   "id": "s2a",
+   "kind": "voice",
+   "group": "s2",
+   "gap": 0.2,
+   "text": "Não era pedra.",
+   "speaker": "narrador",
+   "nome": "Narrador",
+   "mood": "neutral",
+   "keys": []
+  },
+  {
+   "id": "s3a",
+   "kind": "voice",
+   "group": "s3",
+   "gap": 0.2,
+   "text": "Paraíba, mil oitocentos e setenta e quatro.",
+   "speaker": "narrador",
+   "nome": "Narrador",
+   "mood": "neutral",
+   "keys": []
+  },
+  {
+   "id": "s4a",
+   "kind": "voice",
+   "group": "s4",
+   "gap": 0.2,
+   "text": "O Império impôs metro e quilo ao feirante.",
+   "speaker": "narrador",
+   "nome": "Narrador",
+   "mood": "neutral",
+   "keys": []
+  },
+  {
+   "id": "s5a",
+   "kind": "voice",
+   "group": "s5",
+   "gap": 0.2,
+   "text": "Pagava balança nova e até o lugar na feira.",
+   "speaker": "narrador",
+   "nome": "Narrador",
+   "mood": "neutral",
+   "keys": []
+  },
+  {
+   "id": "s6a",
+   "kind": "voice",
+   "group": "s6",
+   "gap": 0.2,
+   "text": "Em Campina Grande, o povo quebrou balanças.",
+   "speaker": "narrador",
+   "nome": "Narrador",
+   "mood": "neutral",
+   "keys": []
+  },
+  {
+   "id": "s7a",
+   "kind": "voice",
+   "group": "s7",
+   "gap": 0.2,
+   "text": "Nascia o Quebra-Quilos.",
+   "speaker": "narrador",
+   "nome": "Narrador",
+   "mood": "neutral",
+   "keys": []
+  },
+  {
+   "id": "s8a",
+   "kind": "voice",
+   "group": "s8",
+   "gap": 0.2,
+   "text": "O delegado chegou com soldados.",
+   "speaker": "narrador",
+   "nome": "Narrador",
+   "mood": "neutral",
+   "keys": []
+  },
+  {
+   "id": "s9a",
+   "kind": "voice",
+   "group": "s9",
+   "gap": 0.2,
+   "text": "Jogaram nele um tijolo de rapadura.",
+   "speaker": "narrador",
+   "nome": "Narrador",
+   "mood": "neutral",
+   "keys": []
+  },
+  {
+   "id": "s10a",
+   "kind": "voice",
+   "group": "s10",
+   "gap": 0.2,
+   "text": "E a feira inteira fez o mesmo.",
+   "speaker": "narrador",
+   "nome": "Narrador",
+   "mood": "neutral",
+   "keys": []
+  },
+  {
+   "id": "s11a",
+   "kind": "voice",
+   "group": "s11",
+   "gap": 0.2,
+   "text": "O delegado caiu desacordado.",
+   "speaker": "narrador",
+   "nome": "Narrador",
+   "mood": "neutral",
+   "keys": []
+  },
+  {
+   "id": "s12a",
+   "kind": "voice",
+   "group": "s12",
+   "gap": 0.2,
+   "text": "Nos papéis, a rapadura virou pedra.",
+   "speaker": "narrador",
+   "nome": "Narrador",
+   "mood": "neutral",
+   "keys": []
+  },
+  {
+   "id": "s13a",
+   "kind": "voice",
+   "group": "s13",
+   "gap": 0.2,
+   "text": "E se ontem fosse hoje,",
+   "speaker": "narrador",
+   "nome": "Narrador",
+   "mood": "neutral",
+   "keys": []
+  },
+  {
+   "id": "s14a",
+   "kind": "voice",
+   "group": "s14",
+   "gap": 0.2,
+   "text": "a rapadura viralizava antes do relatório sair.",
+   "speaker": "narrador",
+   "nome": "Narrador",
+   "mood": "neutral",
+   "keys": []
+  }
+ ],
+ "cenas": [
+  {
+   "group": "s1",
+   "tipo": "historia",
+   "parte": "Absurdo",
+   "params": {
+    "lugar": "salao",
+    "hora": "noite",
+    "personagens": [
+     {
+      "id": "delegado",
+      "nome": "Delegado",
+      "humor": "tired",
+      "entrada": "ja_esta",
+      "vira": "angry"
+     }
+    ],
+    "objeto": "carta"
+   },
+   "rotulos": [
+    {
+     "at": "relatório",
+     "texto": "RELATÓRIO OFICIAL, 1874",
+     "cor": "amarelo"
+    }
+   ],
+   "virada": "pedradas",
+   "passagem": "foco",
+   "direcao": {
+    "camera": {
+     "mov": "revelar",
+     "foco": "delegado",
+     "altura": "alta",
+     "lente": "acao",
+     "inclinacao": 0
+    },
+    "cinema": {
+     "energia": "contida",
+     "batidas": [
+      {
+       "quem": "delegado",
+       "na_palavra": "levou",
+       "gesto": "susto",
+       "expressao": "assustado"
+      }
+     ],
+     "luz": "abajur",
+     "cor": "tenso",
+     "planos": [
+      {
+       "na_palavra": "No",
+       "plano": "detalhe",
+       "movimento": "empurra",
+       "altura": "alta"
+      },
+      {
+       "na_palavra": "delegado",
+       "plano": "close",
+       "movimento": "nervoso",
+       "foco": "delegado",
+       "altura": "olhos"
+      }
+     ]
+    },
+    "escrita": true
+   },
+   "objeto_at": "relatório"
+  },
+  {
+   "group": "s2",
+   "tipo": "historia",
+   "parte": "Absurdo",
+   "params": {
+    "lugar": "loja",
+    "hora": "dia",
+    "personagens": [
+     {
+      "id": "feirante",
+      "nome": "Feirante",
+      "humor": "smug",
+      "entrada": "ja_esta",
+      "segura": "biscoito"
+     }
+    ],
+    "objeto": "biscoito"
+   },
+   "rotulos": [],
+   "virada": "pedra",
+   "passagem": "corte",
+   "direcao": {
+    "camera": {
+     "mov": "tensao",
+     "foco": "feirante",
+     "altura": "baixa",
+     "lente": "rosto",
+     "inclinacao": 0
+    },
+    "cinema": {
+     "energia": "contida",
+     "batidas": [],
+     "luz": "contraluz",
+     "cor": "quente",
+     "planos": [
+      {
+       "na_palavra": "Não",
+       "plano": "detalhe",
+       "movimento": "empurra"
+      }
+     ]
+    },
+    "escrita": true
+   }
+  },
+  {
+   "group": "s3",
+   "tipo": "historia",
+   "parte": "Lugar e ano",
+   "params": {
+    "lugar": "vila",
+    "hora": "dia",
+    "personagens": [
+     {
+      "id": "feirante2",
+      "nome": "Feirante",
+      "humor": "tired",
+      "entrada": "chega"
+     }
+    ]
+   },
+   "rotulos": [
+    {
+     "at": "Paraíba",
+     "texto": "PARAÍBA, 1874",
+     "cor": "amarelo"
+    }
+   ],
+   "virada": "Paraíba",
+   "passagem": "vulto",
+   "direcao": {
+    "camera": {
+     "mov": "deslizar",
+     "foco": "feirante2",
+     "altura": "alta",
+     "lente": "lugar",
+     "inclinacao": 0
+    },
+    "cinema": {
+     "energia": "natural",
+     "batidas": [],
+     "luz": "suave",
+     "cor": "dourado",
+     "planos": [
+      {
+       "na_palavra": "Paraíba",
+       "plano": "geral",
+       "movimento": "varre",
+       "altura": "alta",
+       "angulo": "tres_quartos"
+      }
+     ]
+    },
+    "escrita": true
+   }
+  },
+  {
+   "group": "s4",
+   "tipo": "historia",
+   "parte": "Problema",
+   "params": {
+    "lugar": "loja",
+    "hora": "dia",
+    "personagens": [
+     {
+      "id": "soldado",
+      "nome": "Soldado",
+      "humor": "proud",
+      "entrada": "chega"
+     },
+     {
+      "id": "feirante",
+      "nome": "Feirante",
+      "humor": "thinking",
+      "entrada": "ja_esta"
+     }
+    ],
+    "objeto": "balanca"
+   },
+   "rotulos": [
+    {
+     "at": "quilo",
+     "texto": "METRO E QUILO",
+     "cor": "amarelo"
+    }
+   ],
+   "virada": "quilo",
+   "passagem": "chicote",
+   "direcao": {
+    "camera": {
+     "mov": "subir",
+     "foco": "feirante",
+     "altura": "baixa",
+     "lente": "acao",
+     "inclinacao": 0
+    },
+    "cinema": {
+     "energia": "contida",
+     "batidas": [
+      {
+       "quem": "soldado",
+       "na_palavra": "impôs",
+       "gesto": "alcancar",
+       "alvo": "feirante",
+       "expressao": "orgulhoso"
+      },
+      {
+       "quem": "feirante",
+       "na_palavra": "quilo",
+       "gesto": "recuar",
+       "expressao": "preocupado"
+      }
+     ],
+     "luz": "suave",
+     "cor": "natural",
+     "planos": [
+      {
+       "na_palavra": "O",
+       "plano": "conjunto",
+       "movimento": "varre",
+       "altura": "baixa",
+       "angulo": "lado"
+      },
+      {
+       "na_palavra": "metro",
+       "plano": "detalhe",
+       "movimento": "empurra"
+      }
+     ]
+    },
+    "escrita": true
+   },
+   "objeto_at": "metro"
+  },
+  {
+   "group": "s5",
+   "tipo": "historia",
+   "parte": "Problema",
+   "params": {
+    "lugar": "vila",
+    "hora": "tarde",
+    "personagens": [
+     {
+      "id": "feirante2",
+      "nome": "Feirante",
+      "humor": "suspicious",
+      "entrada": "ja_esta",
+      "segura": "moeda"
+     },
+     {
+      "id": "soldado",
+      "nome": "Soldado",
+      "humor": "smug",
+      "entrada": "ja_esta"
+     }
+    ],
+    "objeto": "moeda"
+   },
+   "rotulos": [],
+   "virada": "feira",
+   "passagem": "foco",
+   "direcao": {
+    "camera": {
+     "mov": "aproximar",
+     "foco": "feirante2",
+     "altura": "olhos",
+     "lente": "rosto",
+     "inclinacao": 0
+    },
+    "cinema": {
+     "energia": "natural",
+     "batidas": [
+      {
+       "quem": "feirante2",
+       "na_palavra": "Pagava",
+       "gesto": "alcancar",
+       "alvo": "soldado",
+       "expressao": "bravo"
+      },
+      {
+       "quem": "soldado",
+       "na_palavra": "balança",
+       "gesto": "alcancar",
+       "alvo": "feirante2",
+       "expressao": "debochado"
+      }
+     ],
+     "luz": "suave",
+     "cor": "natural",
+     "planos": [
+      {
+       "na_palavra": "Pagava",
+       "plano": "conjunto",
+       "movimento": "empurra",
+       "angulo": "lado"
+      },
+      {
+       "na_palavra": "até",
+       "plano": "detalhe",
+       "movimento": "empurra"
+      }
+     ]
+    },
+    "escrita": true
+   },
+   "objeto_at": "balança"
+  },
+  {
+   "group": "s6",
+   "tipo": "historia",
+   "parte": "Problema",
+   "params": {
+    "lugar": "vila",
+    "hora": "tarde",
+    "personagens": [
+     {
+      "id": "feirante2",
+      "nome": "Feirante",
+      "humor": "tantrum",
+      "entrada": "ja_esta",
+      "gesto": "apontar"
+     },
+     {
+      "id": "feirante",
+      "nome": "Feirante",
+      "humor": "angry",
+      "entrada": "chega",
+      "vira": "tantrum",
+      "segura": "martelo"
+     }
+    ],
+    "objeto": "balanca",
+    "acao": "tremer"
+   },
+   "rotulos": [
+    {
+     "at": "Campina",
+     "texto": "CAMPINA GRANDE",
+     "cor": "amarelo"
+    }
+   ],
+   "virada": "quebrou",
+   "passagem": "clarao",
+   "direcao": {
+    "camera": {
+     "mov": "acompanhar",
+     "foco": "feirante",
+     "altura": "olhos",
+     "lente": "acao",
+     "inclinacao": 0
+    },
+    "cinema": {
+     "energia": "exagerada",
+     "batidas": [
+      {
+       "quem": "feirante",
+       "na_palavra": "Campina",
+       "gesto": "correr",
+       "expressao": "furioso"
+      },
+      {
+       "quem": "feirante2",
+       "na_palavra": "povo",
+       "gesto": "comemorar",
+       "expressao": "furioso"
+      }
+     ],
+     "luz": "contraluz",
+     "cor": "tenso",
+     "planos": [
+      {
+       "na_palavra": "Em",
+       "plano": "conjunto",
+       "movimento": "empurra",
+       "altura": "olhos"
+      },
+      {
+       "na_palavra": "povo",
+       "plano": "detalhe",
+       "movimento": "nervoso"
+      }
+     ]
+    },
+    "escrita": true
+   },
+   "objeto_at": "balanças"
+  },
+  {
+   "group": "s7",
+   "tipo": "historia",
+   "parte": "Problema",
+   "params": {
+    "lugar": "vila",
+    "hora": "tarde",
+    "personagens": [
+     {
+      "id": "feirante2",
+      "nome": "Feirante",
+      "humor": "proud",
+      "entrada": "ja_esta"
+     },
+     {
+      "id": "feirante",
+      "nome": "Feirante",
+      "humor": "excited",
+      "entrada": "ja_esta",
+      "gesto": "comemorar"
+     }
+    ],
+    "objeto": "pessoas"
+   },
+   "rotulos": [
+    {
+     "at": "Quebra-Quilos",
+     "texto": "QUEBRA-QUILOS",
+     "cor": "amarelo"
+    }
+   ],
+   "virada": "Quebra-Quilos",
+   "passagem": "escuro",
+   "direcao": {
+    "camera": {
+     "mov": "revelar",
+     "foco": "feirante2",
+     "altura": "alta",
+     "lente": "lugar",
+     "inclinacao": 0
+    },
+    "cinema": {
+     "energia": "exagerada",
+     "batidas": [],
+     "luz": "contraluz",
+     "cor": "dourado",
+     "planos": [
+      {
+       "na_palavra": "Nascia",
+       "plano": "geral",
+       "movimento": "recua",
+       "altura": "alta"
+      }
+     ]
+    },
+    "escrita": true
+   },
+   "objeto_at": "Nascia"
+  },
+  {
+   "group": "s8",
+   "tipo": "historia",
+   "parte": "Virada",
+   "params": {
+    "lugar": "vila",
+    "hora": "tarde",
+    "personagens": [
+     {
+      "id": "delegado",
+      "nome": "Delegado",
+      "humor": "proud",
+      "entrada": "chega"
+     },
+     {
+      "id": "soldado",
+      "nome": "Soldado",
+      "humor": "focus",
+      "entrada": "chega"
+     }
+    ]
+   },
+   "rotulos": [],
+   "virada": "soldados",
+   "passagem": "vulto",
+   "direcao": {
+    "camera": {
+     "mov": "subir",
+     "foco": "delegado",
+     "altura": "baixa",
+     "lente": "acao",
+     "inclinacao": 0
+    },
+    "cinema": {
+     "energia": "natural",
+     "batidas": [],
+     "luz": "contraluz",
+     "cor": "frio",
+     "planos": [
+      {
+       "na_palavra": "delegado",
+       "plano": "conjunto",
+       "movimento": "varre",
+       "altura": "baixa",
+       "angulo": "lado"
+      },
+      {
+       "na_palavra": "chegou",
+       "plano": "close",
+       "movimento": "empurra",
+       "altura": "baixa",
+       "angulo": "tres_quartos",
+       "foco": "delegado"
+      }
+     ]
+    },
+    "escrita": true
+   }
+  },
+  {
+   "group": "s9",
+   "tipo": "historia",
+   "parte": "Virada",
+   "params": {
+    "lugar": "loja",
+    "hora": "tarde",
+    "personagens": [
+     {
+      "id": "feirante",
+      "nome": "Feirante",
+      "humor": "focus",
+      "entrada": "ja_esta",
+      "vira": "smug"
+     },
+     {
+      "id": "delegado",
+      "nome": "Delegado",
+      "humor": "proud",
+      "entrada": "ja_esta",
+      "vira": "scared"
+     }
+    ],
+    "objeto": "biscoito"
+   },
+   "rotulos": [
+    {
+     "at": "rapadura",
+     "texto": "TIJOLO DE RAPADURA",
+     "cor": "amarelo"
+    }
+   ],
+   "virada": "rapadura",
+   "passagem": "chicote",
+   "direcao": {
+    "camera": {
+     "mov": "aproximar",
+     "foco": "delegado",
+     "altura": "olhos",
+     "lente": "acao",
+     "inclinacao": 0
+    },
+    "cinema": {
+     "energia": "exagerada",
+     "batidas": [
+      {
+       "quem": "feirante",
+       "na_palavra": "Jogaram",
+       "gesto": "arremessar",
+       "alvo": "delegado",
+       "expressao": "concentrado"
+      },
+      {
+       "quem": "delegado",
+       "na_palavra": "rapadura",
+       "gesto": "susto",
+       "expressao": "assustado"
+      }
+     ],
+     "luz": "contraluz",
+     "cor": "quente",
+     "planos": [
+      {
+       "na_palavra": "Jogaram",
+       "plano": "conjunto",
+       "movimento": "varre",
+       "altura": "olhos",
+       "angulo": "lado"
+      },
+      {
+       "na_palavra": "tijolo",
+       "plano": "medio",
+       "movimento": "nervoso",
+       "foco": "delegado"
+      }
+     ]
+    },
+    "escrita": true
+   },
+   "objeto_at": "Jogaram"
+  },
+  {
+   "group": "s10",
+   "tipo": "historia",
+   "parte": "Virada",
+   "params": {
+    "lugar": "vila",
+    "hora": "tarde",
+    "personagens": [
+     {
+      "id": "feirante2",
+      "nome": "Feirante",
+      "humor": "excited",
+      "entrada": "ja_esta"
+     },
+     {
+      "id": "feirante",
+      "nome": "Feirante",
+      "humor": "laugh",
+      "entrada": "ja_esta"
+     },
+     {
+      "id": "delegado",
+      "nome": "Delegado",
+      "humor": "scared",
+      "entrada": "ja_esta",
+      "vira": "desperate"
+     }
+    ],
+    "objeto": "biscoito"
+   },
+   "rotulos": [],
+   "virada": "mesmo",
+   "passagem": "corte",
+   "direcao": {
+    "camera": {
+     "mov": "revelar",
+     "foco": "delegado",
+     "altura": "alta",
+     "lente": "lugar",
+     "inclinacao": 0
+    },
+    "cinema": {
+     "energia": "exagerada",
+     "batidas": [
+      {
+       "quem": "feirante2",
+       "na_palavra": "E",
+       "gesto": "arremessar",
+       "alvo": "delegado",
+       "expressao": "animado"
+      },
+      {
+       "quem": "feirante",
+       "na_palavra": "E",
+       "gesto": "arremessar",
+       "alvo": "delegado",
+       "expressao": "gargalhada"
+      }
+     ],
+     "luz": "contraluz",
+     "cor": "quente",
+     "planos": [
+      {
+       "na_palavra": "E",
+       "plano": "geral",
+       "movimento": "recua",
+       "altura": "alta",
+       "angulo": "tres_quartos"
+      }
+     ]
+    },
+    "escrita": true
+   },
+   "objeto_at": "feira"
+  },
+  {
+   "group": "s11",
+   "tipo": "historia",
+   "parte": "Final",
+   "params": {
+    "lugar": "vila",
+    "hora": "tarde",
+    "personagens": [
+     {
+      "id": "delegado",
+      "nome": "Delegado",
+      "humor": "scared",
+      "entrada": "ja_esta"
+     },
+     {
+      "id": "soldado",
+      "nome": "Soldado",
+      "humor": "surprised",
+      "entrada": "ja_esta"
+     }
+    ],
+    "efeito_em": {
+     "tipo": "tontura",
+     "alvo": "delegado",
+     "parte": "cabeca"
+    }
+   },
+   "rotulos": [],
+   "virada": "desacordado",
+   "passagem": "foco",
+   "direcao": {
+    "camera": {
+     "mov": "tensao",
+     "foco": "delegado",
+     "altura": "alta",
+     "lente": "acao",
+     "inclinacao": 0
+    },
+    "cinema": {
+     "energia": "exagerada",
+     "batidas": [
+      {
+       "quem": "delegado",
+       "na_palavra": "caiu",
+       "gesto": "desmaiar"
+      },
+      {
+       "quem": "soldado",
+       "na_palavra": "desacordado",
+       "gesto": "recuar",
+       "expressao": "preocupado"
+      }
+     ],
+     "luz": "suave",
+     "cor": "tenso",
+     "planos": [
+      {
+       "na_palavra": "O",
+       "plano": "conjunto",
+       "movimento": "empurra",
+       "altura": "alta"
+      }
+     ]
+    },
+    "escrita": true
+   },
+   "efeito_em_at": "desacordado"
+  },
+  {
+   "group": "s12",
+   "tipo": "historia",
+   "parte": "Final",
+   "params": {
+    "lugar": "salao",
+    "hora": "noite",
+    "personagens": [
+     {
+      "id": "soldado",
+      "nome": "Soldado",
+      "humor": "focus",
+      "entrada": "ja_esta",
+      "vira": "smug",
+      "segura": "lapis"
+     }
+    ],
+    "objeto": "carta"
+   },
+   "rotulos": [
+    {
+     "at": "pedra",
+     "texto": "\"PEDRADAS\"",
+     "cor": "amarelo"
+    }
+   ],
+   "virada": "pedra",
+   "passagem": "clarao",
+   "direcao": {
+    "camera": {
+     "mov": "aproximar",
+     "foco": "soldado",
+     "altura": "olhos",
+     "lente": "acao",
+     "inclinacao": 0
+    },
+    "cinema": {
+     "energia": "contida",
+     "batidas": [],
+     "luz": "abajur",
+     "cor": "quente",
+     "planos": [
+      {
+       "na_palavra": "Nos",
+       "plano": "medio",
+       "movimento": "empurra",
+       "foco": "soldado"
+      },
+      {
+       "na_palavra": "rapadura",
+       "plano": "detalhe",
+       "movimento": "empurra",
+       "altura": "alta"
+      }
+     ]
+    },
+    "escrita": true
+   },
+   "objeto_at": "papéis"
+  },
+  {
+   "group": "s13",
+   "tipo": "historia",
+   "parte": "Fecho",
+   "params": {
+    "lugar": "cidade",
+    "hora": "dia",
+    "personagens": [
+     {
+      "id": "feirante",
+      "nome": "Feirante",
+      "humor": "excited",
+      "entrada": "ja_esta",
+      "segura": "celular"
+     },
+     {
+      "id": "feirante2",
+      "nome": "Feirante",
+      "humor": "excited",
+      "entrada": "ja_esta",
+      "segura": "celular"
+     },
+     {
+      "id": "soldado",
+      "nome": "Soldado",
+      "humor": "surprised",
+      "entrada": "ja_esta",
+      "segura": "celular"
+     }
+    ],
+    "objeto": "celular"
+   },
+   "rotulos": [],
+   "virada": "hoje",
+   "passagem": "clarao",
+   "direcao": {
+    "camera": {
+     "mov": "deslizar",
+     "foco": "feirante",
+     "altura": "alta",
+     "lente": "lugar",
+     "inclinacao": 0
+    },
+    "cinema": {
+     "energia": "natural",
+     "batidas": [
+      {
+       "quem": "feirante",
+       "na_palavra": "hoje",
+       "gesto": "apontar",
+       "expressao": "animado"
+      },
+      {
+       "quem": "feirante2",
+       "na_palavra": "hoje",
+       "gesto": "apontar",
+       "expressao": "animado"
+      }
+     ],
+     "luz": "festa",
+     "cor": "natural",
+     "planos": [
+      {
+       "na_palavra": "E",
+       "plano": "geral",
+       "movimento": "recua",
+       "altura": "alta"
+      }
+     ]
+    },
+    "escrita": true
+   },
+   "epoca": "hoje"
+  },
+  {
+   "group": "s14",
+   "tipo": "historia",
+   "parte": "Fecho",
+   "params": {
+    "lugar": "cidade",
+    "hora": "dia",
+    "personagens": [
+     {
+      "id": "feirante",
+      "nome": "Feirante",
+      "humor": "happy",
+      "entrada": "ja_esta",
+      "segura": "celular"
+     },
+     {
+      "id": "delegado",
+      "nome": "Delegado",
+      "humor": "ashamed",
+      "entrada": "ja_esta",
+      "segura": "biscoito"
+     }
+    ],
+    "objeto": "celular"
+   },
+   "rotulos": [],
+   "virada": "viralizava",
+   "passagem": "chicote",
+   "direcao": {
+    "camera": {
+     "mov": "aproximar",
+     "foco": "feirante",
+     "altura": "olhos",
+     "lente": "rosto",
+     "inclinacao": 0
+    },
+    "cinema": {
+     "energia": "exagerada",
+     "batidas": [
+      {
+       "quem": "feirante",
+       "na_palavra": "viralizava",
+       "gesto": "rir",
+       "expressao": "gargalhada"
+      }
+     ],
+     "luz": "festa",
+     "cor": "quente",
+     "planos": [
+      {
+       "na_palavra": "a",
+       "plano": "conjunto",
+       "movimento": "empurra"
+      },
+      {
+       "na_palavra": "antes",
+       "plano": "detalhe",
+       "movimento": "empurra"
+      }
+     ]
+    },
+    "escrita": true
+   },
+   "objeto_at": "rapadura",
+   "epoca": "hoje"
+  }
+ ],
+ "elenco": {
+  "feirante": {
+   "nome": "Feirante",
+   "look": {
+    "idade": "adulto",
+    "genero": "masculino",
+    "estilo": "curto",
+    "cabelo": "#7A3B1E",
+    "pele": "#E9A982",
+    "roupa": "#38A3F1",
+    "detalhe": null,
+    "capuz": false,
+    "sardas": false,
+    "chapeu": null,
+    "bigode": false,
+    "montagem": {
+     "estilo": "palito",
+     "acabamento": "cinema",
+     "pessoa": "marina",
+     "objeto": "morango",
+     "palito": "com_pele",
+     "idade": "adulto",
+     "rosto": "oval",
+     "nariz": "reto",
+     "sobrancelha": "media",
+     "oculos": "nenhum",
+     "estampa": "lisa",
+     "cor_olhos": "castanho",
+     "genero": "masculino",
+     "porte": "esguio",
+     "cilios": "sem",
+     "sardas": "poucas",
+     "cabelo": "curto",
+     "barba": "por_fazer",
+     "roupa": "camisa",
+     "baixo": "calcao",
+     "sapato": "descalco",
+     "chapeu": "palha",
+     "acessorio": "nenhum",
+     "cor_pele": "escura",
+     "cor_cabelo": "preto",
+     "cor_roupa": "bege",
+     "cor_detalhe": "branco",
+     "cor_baixo": "marrom",
+     "cor_sapato": "branco"
+    }
+   }
+  },
+  "feirante2": {
+   "nome": "Feirante",
+   "look": {
+    "idade": "adulto",
+    "genero": "feminino",
+    "estilo": "curto",
+    "cabelo": "#7A3B1E",
+    "pele": "#E9A982",
+    "roupa": "#38A3F1",
+    "detalhe": null,
+    "capuz": false,
+    "sardas": false,
+    "chapeu": null,
+    "bigode": false,
+    "montagem": {
+     "estilo": "palito",
+     "acabamento": "cinema",
+     "pessoa": "marina",
+     "objeto": "morango",
+     "palito": "com_pele",
+     "idade": "adulto",
+     "rosto": "oval",
+     "nariz": "reto",
+     "sobrancelha": "media",
+     "oculos": "nenhum",
+     "estampa": "lisa",
+     "cor_olhos": "castanho",
+     "genero": "feminino",
+     "porte": "medio",
+     "cilios": "com",
+     "sardas": "poucas",
+     "cabelo": "coque",
+     "barba": "nenhuma",
+     "roupa": "vestido",
+     "baixo": "calca",
+     "sapato": "descalco",
+     "chapeu": "lenco",
+     "acessorio": "avental",
+     "cor_pele": "parda",
+     "cor_cabelo": "castanho_escuro",
+     "cor_roupa": "musgo",
+     "cor_detalhe": "branco",
+     "cor_baixo": "marinho",
+     "cor_sapato": "branco"
+    }
+   }
+  },
+  "delegado": {
+   "nome": "Delegado",
+   "look": {
+    "idade": "adulto",
+    "genero": "masculino",
+    "estilo": "curto",
+    "cabelo": "#7A3B1E",
+    "pele": "#E9A982",
+    "roupa": "#38A3F1",
+    "detalhe": null,
+    "capuz": false,
+    "sardas": false,
+    "chapeu": null,
+    "bigode": false,
+    "montagem": {
+     "estilo": "palito",
+     "acabamento": "cinema",
+     "pessoa": "marina",
+     "objeto": "morango",
+     "palito": "com_pele",
+     "idade": "adulto",
+     "rosto": "oval",
+     "nariz": "reto",
+     "sobrancelha": "media",
+     "oculos": "nenhum",
+     "estampa": "lisa",
+     "cor_olhos": "castanho",
+     "genero": "masculino",
+     "porte": "redondo",
+     "cilios": "sem",
+     "sardas": "nenhuma",
+     "cabelo": "lateral",
+     "barba": "bigode",
+     "roupa": "terno",
+     "baixo": "calca",
+     "sapato": "bota",
+     "chapeu": "coco",
+     "acessorio": "gravata",
+     "cor_pele": "clara",
+     "cor_cabelo": "castanho_escuro",
+     "cor_roupa": "preto",
+     "cor_detalhe": "vinho",
+     "cor_baixo": "preto",
+     "cor_sapato": "preto"
+    }
+   }
+  },
+  "soldado": {
+   "nome": "Soldado",
+   "look": {
+    "idade": "adulto",
+    "genero": "masculino",
+    "estilo": "curto",
+    "cabelo": "#7A3B1E",
+    "pele": "#E9A982",
+    "roupa": "#38A3F1",
+    "detalhe": null,
+    "capuz": false,
+    "sardas": false,
+    "chapeu": null,
+    "bigode": false,
+    "montagem": {
+     "estilo": "palito",
+     "acabamento": "cinema",
+     "pessoa": "marina",
+     "objeto": "morango",
+     "palito": "com_pele",
+     "idade": "adulto",
+     "rosto": "oval",
+     "nariz": "reto",
+     "sobrancelha": "media",
+     "oculos": "nenhum",
+     "estampa": "lisa",
+     "cor_olhos": "castanho",
+     "genero": "masculino",
+     "porte": "medio",
+     "cilios": "sem",
+     "sardas": "nenhuma",
+     "cabelo": "curto",
+     "barba": "nenhuma",
+     "roupa": "colete",
+     "baixo": "calca",
+     "sapato": "bota",
+     "chapeu": "quepe",
+     "acessorio": "nenhum",
+     "cor_pele": "media",
+     "cor_cabelo": "castanho",
+     "cor_roupa": "marinho",
+     "cor_detalhe": "vermelho",
+     "cor_baixo": "branco",
+     "cor_sapato": "preto"
+    }
+   }
+  }
+ },
+ "avisos": [],
+ "paleta": {
+  "accent": "#F5B700",
+  "accent2": "#00D26A",
+  "destaque": "#3DFF6E",
+  "captionSize": 76,
+  "captionUpper": true,
+  "captionType": "phrase",
+  "captionPosition": "bottom_safe",
+  "captionMaxWords": 3
+ }
+}
